@@ -54,7 +54,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .tabpage{display:none}.tabpage.active{display:block;animation:fade .3s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* Stats + charts */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:22px}
 .stat{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 18px 38px -18px rgba(0,0,0,.7);position:relative;overflow:hidden}
 .stat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
 .stat .ic{width:40px;height:40px;border-radius:11px;background:rgba(255,180,0,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
@@ -87,6 +87,11 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
 .b-Learning{background:rgba(96,165,250,.16);color:#93C5FD}
 .b-Completed{background:rgba(52,211,153,.16);color:#6EE7B7}
 .b-Certified{background:rgba(255,180,0,.18);color:var(--gold2)}
+.b-Pending{background:rgba(251,191,36,.16);color:#FCD34D}
+.b-Approved{background:rgba(52,211,153,.16);color:#6EE7B7}
+.b-Rejected{background:rgba(248,113,113,.16);color:#FCA5A5}
+.navbadge{margin-left:auto;background:#DC2626;color:#fff;font-size:11px;font-weight:900;min-width:21px;height:21px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.tabbar .navbadge{margin-left:2px}
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(3,6,16,.78);backdrop-filter:blur(4px);z-index:150;display:flex;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
 .modal .box{width:100%;max-width:560px;margin:auto}
@@ -170,6 +175,7 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
         <div class="stats" id="dashStats"></div>
         <div class="card"><h2>Quick Actions</h2><div class="quick" style="margin-top:14px">
           <button class="btn btn-gold" onclick="openStudentForm()">Add Student</button>
+          <button class="btn btn-outline" onclick="showTab('registrations')">Registrations</button>
           <button class="btn btn-outline" onclick="showTab('content')">Edit Content</button>
           <a class="btn btn-outline" href="index.html" target="_blank">View Site</a>
           <button class="btn btn-outline" onclick="exportJSON()">Export</button>
@@ -203,13 +209,30 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
             <div><label>Search</label><input type="search" id="stuSearch" placeholder="Search name, phone or notes" oninput="renderStudents()"></div>
             <div><label>Filter by Course</label><select id="stuFilterCourse" onchange="renderStudents()"></select></div>
             <div><label>Filter by Status</label><select id="stuFilterStatus" onchange="renderStudents()">
-              <option value="">All Statuses</option><option>Learning</option><option>Completed</option><option>Certified</option></select></div>
+              <option value="">All Statuses</option><option>Pending</option><option>Learning</option><option>Completed</option><option>Certified</option><option>Rejected</option></select></div>
           </div>
           <div class="row" style="margin:0 0 18px">
             <button class="btn btn-gold" onclick="openStudentForm()">Add Student</button>
             <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
           </div>
           <div id="stuList"></div>
+        </div>
+      </section>
+
+
+      <!-- REGISTRATIONS -->
+      <section class="tabpage" id="tab-registrations">
+        <div class="stats" id="regStats"></div>
+        <div class="note">Online registration submissions from the website form. Approve a registration to move the student to <b>Learning</b> status. Submissions are stored in this browser only until a backend is connected.</div>
+        <div class="card">
+          <h2>Registration Submissions</h2><p class="sub">Review, approve or reject new online registrations.</p>
+          <div class="toolbar" style="margin-top:16px">
+            <div><label>Search</label><input type="search" id="regSearch" placeholder="Search name, phone, email, city" oninput="renderRegistrations()"></div>
+            <div><label>Filter by Status</label><select id="regFilterStatus" onchange="renderRegistrations()">
+              <option value="">All Statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
+            <div><label>&nbsp;</label><button class="btn btn-outline" style="width:100%" onclick="exportRegsCSV()">Export CSV</button></div>
+          </div>
+          <div id="regList"></div>
         </div>
       </section>
 
@@ -269,9 +292,13 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
     <div class="formgrid">
       <div><label>Full Name *</label><input type="text" id="stuName" placeholder="Student name"></div>
       <div><label>Phone / WhatsApp</label><input type="tel" id="stuPhone" placeholder="03xx xxxxxxx"></div>
+      <div><label>Email</label><input type="email" id="stuEmail" placeholder="student@example.com"></div>
+      <div><label>City</label><input type="text" id="stuCity" placeholder="City"></div>
       <div><label>Course</label><select id="stuCourse"></select></div>
-      <div><label>Status</label><select id="stuStatus"><option>Learning</option><option>Completed</option><option>Certified</option></select></div>
+      <div><label>Status</label><select id="stuStatus"><option>Pending</option><option>Learning</option><option>Completed</option><option>Certified</option><option>Rejected</option></select></div>
       <div><label>Join Date</label><input type="date" id="stuJoined"></div>
+      <div><label>Certificate ID</label><input type="text" id="stuCertId" placeholder="e.g. LWS-2026-001"></div>
+      <div><label>Certificate Date</label><input type="date" id="stuCertDate"></div>
     </div>
     <label>Notes</label><textarea rows="3" id="stuNotes" placeholder="Any notes about this student"></textarea>
     <p id="stuErr" style="color:#F87171;margin-top:10px;font-size:14px"></p>
@@ -282,10 +309,18 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
   </div>
 </div>
 
+
+<div class="modal hidden" id="regModal">
+  <div class="card box">
+    <h2>Registration <span>Details</span></h2>
+    <div id="regDetail" style="margin-top:14px"></div>
+    <div class="row"><button class="btn btn-ghost" style="flex:1" onclick="document.getElementById('regModal').classList.add('hidden')">Close</button></div>
+  </div>
+</div>
 <div class="toast" id="toast">Saved</div>
 <script>
 const KEY='lws_cms_v1', PWKEY='lws_admin_pw', UNKEY='lws_admin_un';
-const STUKEY='lws_students_v1', ANAKEY='lws_analytics_v1';
+const STUKEY='lws_students_v1', ANAKEY='lws_analytics_v1', REGKEY='lws_registrations_v1';
 const FIELDS=[
  {group:'Hero & Headings',items:[
   ['text','hero_title','Hero Title (HTML allowed)','Master Skills.<br><span class="l2">Launch Career.</span><br><span class="l3">Go Digital.</span>'],
@@ -308,8 +343,7 @@ const FIELDS=[
  {group:'Links',items:[
   ['link','group_link','WhatsApp Group Link','https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk'],
   ['link','channel_link','WhatsApp Channel Link','https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I'],
-  ['link','sigma_link','Sigma Pack Link','https://sigmapack.gbadventure.vip'],
-  ['link','linkhub_link','Link Hub Link','https://links.gbadventure.vip']]}
+  ['link','youtube_link','YouTube Channel Link','https://www.youtube.com/']]}
 ];
 const DEFAULT_COURSES=[
  {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.'},
@@ -339,22 +373,26 @@ const TABS=[
  ['dashboard','Dashboard','dashboard','Dash<span>board</span>','Welcome back. Here is your academy at a glance.'],
  ['analytics','Analytics','analytics','Analy<span>tics</span>','Website visits, clicks and visitor interests.'],
  ['students','Students','students','Stu<span>dents</span>','Your student records, statuses and certificates.'],
+ ['registrations','Registrations','content','Regis<span>trations</span>','Online registration submissions — approve or reject.'],
  ['courses','Courses','courses','Cour<span>ses</span>','Add, edit and reorder the courses on your website.'],
  ['content','Content','content','Con<span>tent</span>','Headings and text shown across the website.'],
  ['media','Media','media','Me<span>dia</span>','Photos and images shown on the website.'],
- ['links','Links','links','Li<span>nks</span>','WhatsApp, Sigma Pack and Link Hub links.'],
+ ['links','Links','links','Li<span>nks</span>','WhatsApp Community, WhatsApp Channel and YouTube links.'],
  ['settings','Settings','settings','Set<span>tings</span>','Popup, ticker, login and backup options.']
 ];
 let cms=load();
 function load(){try{const c=JSON.parse(localStorage.getItem(KEY))||{};return normalize(c)}catch(e){return normalize({})}}
 function normalize(c){
-  c.texts=c.texts||{};c.images=c.images||{};c.links=c.links||{};
+  c.texts=c.texts||{};c.images=c.images||{};c.links=c.links||{};delete c.links.sigma_link;delete c.links.linkhub_link;
   if(c.courses===undefined)c.courses=null;
   c.settings=Object.assign({popupEnabled:true,popupDelay:1.4},c.settings||{});
   return c;
 }
 function students(){try{const s=JSON.parse(localStorage.getItem(STUKEY));return Array.isArray(s)?s:[]}catch(e){return[]}}
 function saveStudents(s){localStorage.setItem(STUKEY,JSON.stringify(s))}
+function registrations(){try{const s=JSON.parse(localStorage.getItem(REGKEY));return Array.isArray(s)?s:[]}catch(e){return[]}}
+function saveRegistrations(s){localStorage.setItem(REGKEY,JSON.stringify(s))}
+function pendingRegs(){return registrations().filter(r=>r.status==='Pending').length}
 function analytics(){try{const a=JSON.parse(localStorage.getItem(ANAKEY))||{};return{views:a.views||{},whatsappClicks:a.whatsappClicks||0,courseClicks:a.courseClicks||{},finder:a.finder||{},totalViews:a.totalViews||0}}catch(e){return{views:{},whatsappClicks:0,courseClicks:{},finder:{},totalViews:0}}}
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function login(){
@@ -392,7 +430,8 @@ async function changeLogin(){
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 /* Navigation */
 function buildNav(){
-  const html=TABS.map(t=>'<button class="navbtn" data-tab="'+t[0]+'" onclick="showTab(\''+t[0]+'\')">'+icon(t[2])+t[1]+'</button>').join('');
+  const pend=pendingRegs();
+  const html=TABS.map(t=>'<button class="navbtn" data-tab="'+t[0]+'" onclick="showTab(\''+t[0]+'\')">'+icon(t[2])+t[1]+(t[0]==='registrations'&&pend?'<span class="navbadge">'+pend+'</span>':'')+'</button>').join('');
   document.getElementById('sideNav').innerHTML=html;
   document.getElementById('mobileNav').innerHTML=html;
   document.getElementById('viewSiteSide').innerHTML=icon('eye')+'View Site';
@@ -406,6 +445,7 @@ function showTab(name){
   if(name==='dashboard')renderDashboard();
   if(name==='analytics')renderAnalytics();
   if(name==='students')renderStudents();
+  if(name==='registrations')renderRegistrations();
   window.scrollTo({top:0});
 }
 /* Charts + stats */
@@ -428,7 +468,8 @@ function renderDashboard(){
     statCard('students',s.length,'Students')+
     statCard('award',certified,'Certified')+
     statCard('courses',courses().length,'Courses')+
-    statCard('eye',a.totalViews,'Site Visits');
+    statCard('eye',a.totalViews,'Site Visits')+
+    statCard('content',pendingRegs(),'Pending Registrations');
   document.getElementById('dashChart').innerHTML=chartHTML();
   const recent=[...s].slice(-5).reverse();
   document.getElementById('recentStudents').innerHTML=recent.length?recent.map(x=>
@@ -491,6 +532,10 @@ function openStudentForm(id){
   document.getElementById('stuId').value=s?s.id:'';
   document.getElementById('stuName').value=s?s.name||'':'';
   document.getElementById('stuPhone').value=s?s.phone||'':'';
+  document.getElementById('stuEmail').value=s?s.email||'':'';
+  document.getElementById('stuCity').value=s?s.city||'':'';
+  document.getElementById('stuCertId').value=s?s.certId||'':'';
+  document.getElementById('stuCertDate').value=s?s.certDate||'':'';
   if(s&&s.course)document.getElementById('stuCourse').value=s.course;
   document.getElementById('stuStatus').value=s?s.status||'Learning':'Learning';
   document.getElementById('stuJoined').value=s?s.joined||'':new Date().toISOString().slice(0,10);
@@ -505,10 +550,15 @@ function saveStudent(){
   if(!name){document.getElementById('stuErr').textContent='Please enter the student name.';return}
   const data={name:name,
     phone:document.getElementById('stuPhone').value.trim(),
+    email:document.getElementById('stuEmail').value.trim().toLowerCase(),
+    city:document.getElementById('stuCity').value.trim(),
+    certId:document.getElementById('stuCertId').value.trim(),
+    certDate:document.getElementById('stuCertDate').value,
     course:document.getElementById('stuCourse').value,
     status:document.getElementById('stuStatus').value,
     joined:document.getElementById('stuJoined').value,
     notes:document.getElementById('stuNotes').value.trim()};
+  if(data.status==='Certified'){if(!data.certDate)data.certDate=new Date().toISOString().slice(0,10);if(!data.certId)data.certId='LWS-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();}
   const id=document.getElementById('stuId').value;
   const s=students();
   if(id){const i=s.findIndex(x=>String(x.id)===String(id));if(i>-1)s[i]=Object.assign({},s[i],data);}
@@ -526,12 +576,70 @@ function exportCSV(){
   const s=students();
   if(!s.length)return toast('No students to export yet');
   const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-  const csv=['Name,Phone,Course,Status,Joined,Notes'].concat(s.map(x=>[x.name,x.phone,x.course,x.status,x.joined,x.notes].map(cell).join(','))).join('\n');
+  const csv=['Name,Phone,Email,City,Course,Status,Joined,Certificate ID,Certificate Date,Notes'].concat(s.map(x=>[x.name,x.phone,x.email,x.city,x.course,x.status,x.joined,x.certId,x.certDate,x.notes].map(cell).join(','))).join('\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
   a.download='lws-students.csv';a.click();toast('Students exported');
 }
 document.getElementById('stuModal').addEventListener('click',e=>{if(e.target.id==='stuModal')closeStudentForm()});
+
+/* Registrations */
+function renderRegistrations(){
+  const regs=registrations();
+  document.getElementById('regStats').innerHTML=
+    statCard('content',regs.length,'Total Registrations')+
+    statCard('clock' in ICONS?'clock':'content',regs.filter(r=>r.status==='Pending').length,'Pending')+
+    statCard('check',regs.filter(r=>r.status==='Approved').length,'Approved')+
+    statCard('students',regs.filter(r=>r.status==='Rejected').length,'Rejected');
+  const q=(document.getElementById('regSearch').value||'').trim().toLowerCase();
+  const fs=document.getElementById('regFilterStatus').value;
+  const rows=regs.filter(r=>{
+    if(fs&&r.status!==fs)return false;
+    if(q&&!((r.name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.city||'')+' '+(r.course||'')).toLowerCase().includes(q))return false;
+    return true;}).slice().reverse();
+  const list=document.getElementById('regList');
+  if(!regs.length){list.innerHTML='<p class="empty">No registration submissions yet. When a student submits the Online Registration form on the website (in this browser), it will appear here for approval.</p>';return}
+  if(!rows.length){list.innerHTML='<p class="empty">No registrations match your search or filter.</p>';return}
+  list.innerHTML='<div class="tblwrap"><table><thead><tr><th>Name</th><th>WhatsApp</th><th>Course</th><th>City</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b><br><small style="color:var(--muted)">'+esc(r.email||'')+'</small></td><td>'+esc(r.phone||'—')+'</td><td>'+esc(r.course||'—')+'</td><td>'+esc(r.city||'—')+'</td><td><span class="badge b-'+esc(r.status||'Pending')+'">'+esc(r.status||'Pending')+'</span></td><td>'+esc((r.submittedAt||'').slice(0,10)||'—')+'</td><td><span class="acts"><button class="btn btn-outline btn-sm" onclick="viewReg(\''+r.id+'\')">View</button>'+
+    (r.status==='Pending'?'<button class="btn btn-gold btn-sm" onclick="approveReg(\''+r.id+'\')">Approve</button><button class="btn btn-red btn-sm" onclick="rejectReg(\''+r.id+'\')">Reject</button>':'')+
+    '<button class="btn btn-red btn-sm" onclick="deleteReg(\''+r.id+'\')">Delete</button></span></td></tr>').join('')+
+    '</tbody></table></div><p class="empty">Showing '+rows.length+' of '+regs.length+' registrations.</p>';
+}
+function viewReg(id){
+  const r=registrations().find(x=>String(x.id)===String(id)); if(!r)return;
+  const row=(k,v)=>'<div class="rankrow"><span class="nm" style="color:var(--muted);flex:0 0 150px">'+k+'</span><span class="nm">'+esc(v||'—')+'</span></div>';
+  document.getElementById('regDetail').innerHTML=
+    row('Full Name',r.name)+row('WhatsApp',r.phone)+row('Email',r.email)+row('Course',r.course)+
+    row('City',r.city)+row('Education',r.education)+row('Status',r.status)+
+    row('Submitted',(r.submittedAt||'').replace('T',' ').slice(0,16));
+  document.getElementById('regModal').classList.remove('hidden');
+}
+function setRegStatus(id,status,studentStatus){
+  const regs=registrations();const r=regs.find(x=>String(x.id)===String(id));if(!r)return;
+  r.status=status;saveRegistrations(regs);
+  const s=students();const st=s.find(x=>String(x.id)===String(id)||String(x.regId)===String(id));
+  if(st){st.status=studentStatus;saveStudents(s);}
+  buildNav();renderRegistrations();renderStudents();renderDashboard();
+}
+function approveReg(id){setRegStatus(id,'Approved','Learning');toast('Registration approved — student is now Learning');}
+function rejectReg(id){if(!confirm('Reject this registration?'))return;setRegStatus(id,'Rejected','Rejected');toast('Registration rejected');}
+function deleteReg(id){
+  const regs=registrations(),r=regs.find(x=>String(x.id)===String(id));
+  if(!confirm('Delete registration "'+(r?r.name:'')+'"? The linked student record will also be removed.'))return;
+  saveRegistrations(regs.filter(x=>String(x.id)!==String(id)));
+  saveStudents(students().filter(x=>String(x.id)!==String(id)&&String(x.regId)!==String(id)));
+  buildNav();renderRegistrations();renderStudents();renderDashboard();toast('Registration deleted');
+}
+function exportRegsCSV(){
+  const regs=registrations();
+  if(!regs.length)return toast('No registrations to export yet');
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv=['Name,Phone,Email,Course,City,Education,Status,Submitted'].concat(regs.map(r=>[r.name,r.phone,r.email,r.course,r.city,r.education,r.status,(r.submittedAt||'').slice(0,10)].map(cell).join(','))).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='lws-registrations.csv';a.click();toast('Registrations exported');
+}
 /* CMS fields (preserved) */
 function fieldHTML(type,k,label,def){
   const store=type==='text'?cms.texts:type==='img'?cms.images:cms.links;
@@ -609,7 +717,7 @@ function importJSON(input){if(!input.files[0])return;input.files[0].text().then(
   catch(e){toast('Invalid file');}});}
 function resetAll(){if(!confirm('Reset all website content changes to default? Student records and analytics are kept.'))return;
   localStorage.removeItem(KEY);cms=load();renderAll();toast('Reset done');}
-function renderAll(){renderGroups();renderCourses();renderDashboard();renderAnalytics();renderStudents();}
+function renderAll(){buildNav();renderGroups();renderCourses();renderDashboard();renderAnalytics();renderStudents();renderRegistrations();}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 buildNav();
 </script></body></html>

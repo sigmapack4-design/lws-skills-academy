@@ -57,7 +57,7 @@ h2 .g{background:var(--goldgrad);-webkit-background-clip:text;background-clip:te
 header{position:sticky;top:0;z-index:60;background:rgba(10,17,40,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--gold)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:18px}
 .brand img{height:58px;width:auto}
-.nav-links{display:flex;gap:30px;white-space:nowrap;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#D8DEEC}
+.nav-links{display:flex;gap:22px;white-space:nowrap;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#D8DEEC}
 .nav-links a{position:relative;padding:6px 0}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
 .nav-links a:hover{color:var(--gold)}.nav-links a:hover::after{width:100%}
@@ -131,6 +131,34 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,17,40,.94);backdrop-f
 @media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps::before{display:none}.stat-card{grid-template-columns:1fr 1fr}.stat-cell{border-top:1px solid var(--line-l)}.nav-links{display:none}.burger{display:flex}.nav-cta{display:none}section{padding:72px 0}}
 @media(max-width:520px){.tiles{grid-template-columns:1fr 1fr}.stat-card{grid-template-columns:1fr}.hero-ctas .btn{width:100%;justify-content:center}.ticker-tab{font-size:11px;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){.marquee-track,.live-track{animation:none}.reveal{opacity:1;transform:none;transition:none}.pulse{animation:none}}
+
+/* registration */
+.register{background:var(--navy)}
+.reg-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start;text-align:left}
+.reg-copy h2{margin:16px 0 14px}.reg-copy .lead{color:var(--muted)}
+.reg-points{margin-top:26px;display:grid;gap:14px}
+.reg-point{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,#101A33,#0D1526);border:1px solid var(--bd-dark,rgba(255,255,255,.1));border-radius:16px;padding:16px 18px;box-shadow:0 18px 38px -18px rgba(0,0,0,.7)}
+.reg-point .n{flex:0 0 34px;height:34px;border-radius:10px;background:var(--goldgrad);color:#0B1430;font-weight:900;display:grid;place-items:center}
+.reg-point b{display:block}.reg-point p{color:var(--muted);font-size:14.5px}
+.reg-card{background:linear-gradient(180deg,#101A33,#0D1526);border:1px solid rgba(255,180,0,.35);border-radius:22px;padding:30px;box-shadow:0 30px 70px -24px rgba(0,0,0,.8);position:relative}
+.reg-card::before{content:"";position:absolute;top:-1px;left:24px;right:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#FFB400 30%,#FFC933 70%,transparent)}
+.reg-card h3{font-size:22px;margin-bottom:4px}.reg-card .sub{color:var(--muted);font-size:14.5px;margin-bottom:8px}
+.reg-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.reg-form .full{grid-column:1/-1}
+.reg-form label{display:block;font-size:13px;font-weight:700;color:#C7CEE0;margin:14px 0 6px;letter-spacing:.03em}
+.reg-form input,.reg-form select{width:100%;background:#0B1428;border:1px solid rgba(255,255,255,.16);border-radius:11px;color:#fff;padding:12px 14px;font-family:inherit;font-size:15px}
+.reg-form input:focus,.reg-form select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,180,0,.2)}
+.reg-err{color:#F87171;font-size:14px;margin-top:12px;min-height:20px}
+.reg-submit{width:100%;justify-content:center;margin-top:8px}
+.reg-note{color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+.reg-success{display:none;text-align:center;padding:10px 0}
+.reg-success .ok{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:rgba(34,197,94,.15);border:2px solid #22C55E;color:#4ADE80;display:grid;place-items:center;font-size:34px;font-weight:900}
+.reg-success h3{font-size:24px;margin-bottom:8px}.reg-success p{color:var(--muted)}
+.reg-success .steps{text-align:left;margin:20px 0;display:grid;gap:10px;color:#D8DEEC;font-size:15px}
+.reg-success .btn{width:100%;justify-content:center;margin-top:10px}
+.big-btn.red{background:linear-gradient(135deg,#B91C1C,#DC2626)}
+@media(max-width:900px){.reg-grid{grid-template-columns:1fr}.reg-card{padding:24px 20px}}
+@media(max-width:560px){.reg-form{grid-template-columns:1fr}}
 </style>
 <style>
 /* mobile hero polish (reference class) */
@@ -325,7 +353,7 @@ footer .foot-top p{color:var(--muted);max-width:620px;margin:16px auto 0}
 .rv-blur{transform:translateY(24px) scale(.97);filter:blur(10px)}
 .reveal.in{opacity:1;transform:none;filter:none}
 .hero .reveal.in{transition-delay:.05s}
-.course,.mile,.exp-card,.feat,.why-stat,.sc8,.step,.live-stat,.fstat,.tile,.big-btn,.mentor-card,.trust-box,.comm-card,.pack-card{transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease,filter .85s ease}
+.course,.mile,.exp-card,.feat,.why-stat,.sc8,.step,.live-stat,.fstat,.tile,.big-btn,.mentor-card,.trust-box,.comm-card{transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .4s ease,filter .85s ease}
 .course:hover,.mile:hover,.exp-card:hover,.feat:hover,.why-stat:hover,.step:hover,.live-stat:hover,.fstat:hover,.mentor-card:hover{transform:translateY(-7px);border-color:rgba(255,180,0,.75);box-shadow:0 2px 4px rgba(11,20,48,.1),0 18px 38px -10px rgba(11,20,48,.28),0 30px 60px -18px rgba(255,180,0,.45),0 0 0 1px rgba(255,180,0,.4)}
 .course:active,.mile:active,.exp-card:active,.feat:active,.tile:active,.btn:active,.big-btn:active{transform:scale(.98);box-shadow:0 4px 14px -6px rgba(0,0,0,.45)}
 .tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px -10px rgba(255,180,0,.4),0 0 0 1px rgba(255,180,0,.5)}
@@ -387,7 +415,7 @@ h1,h2,h3,h4,p,span,a,li{overflow-wrap:break-word}
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="LWS Skills Academy"><img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy logo"></a>
     <nav class="nav-links">
-      <a href="#courses">Courses</a><a href="#finder">Course Finder</a><a href="#why">Why LWS</a><a href="#live">Live Classes</a><a href="#community">Community</a><a href="#faq">FAQ</a>
+      <a href="#courses">Courses</a><a href="#finder">Course Finder</a><a href="#why">Why LWS</a><a href="#live">Live Classes</a><a href="#register">Register</a><a href="student.html">Student Login</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-gold nav-cta" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" data-cms-link="group_link" target="_blank" rel="noopener">Join WhatsApp Group →</a>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -403,6 +431,8 @@ h1,h2,h3,h4,p,span,a,li{overflow-wrap:break-word}
   <a class="dlink" href="#community">Student Experiences</a>
   <a class="dlink" href="#founder">From the Founder</a>
   <a class="dlink" href="#certificate">Certificate</a>
+  <a class="dlink" href="#register">Register Online</a>
+  <a class="dlink" href="student.html">Student Login</a>
   <a class="dlink" href="#faq">FAQ</a>
   <span class="gold-pill">800+ STUDENTS • 300+ CERTIFIED</span>
   <a class="big-btn green" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" data-cms-link="group_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg><span>Join WhatsApp Group<small>Classes, guidance and updates</small></span></a>
@@ -420,7 +450,8 @@ h1,h2,h3,h4,p,span,a,li{overflow-wrap:break-word}
       <a class="award-strip" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" data-cms-link="group_link" target="_blank" rel="noopener"><span class="award-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span><span class="award-tx"><b>800+ Students &bull; 300+ Certified</b><span>Live courses running for 2 months</span></span><span class="award-chev">&#8250;</span></a>
       <div class="chips"><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Daily Live Classes</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> Certificate</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Practical Projects</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg> WhatsApp Support</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg> Learn From Home</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg> 6+ Courses</span></div>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="#courses">Explore Courses <span aria-hidden="true">&#8250;</span></a>
+        <a class="btn btn-gold" href="#register">Register Online <span aria-hidden="true">&#8250;</span></a>
+        <a class="btn btn-outline" href="#courses">Explore Courses <span aria-hidden="true">&#8250;</span></a>
         <a class="btn btn-outline" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" data-cms-link="group_link" target="_blank" rel="noopener">Join WhatsApp Group <span aria-hidden="true">&#8250;</span></a>
       </div>
       <div class="trust">
@@ -605,9 +636,6 @@ h1,h2,h3,h4,p,span,a,li{overflow-wrap:break-word}
 .final{background:var(--navy);text-align:center}
 .final .lead{color:var(--muted);margin:0 auto}
 .final .hero-ctas{justify-content:center;margin-top:36px}
-.pack-card{max-width:760px;margin:52px auto 0;background:var(--panel);border:1px solid var(--line-d);border-radius:20px;padding:32px;display:flex;gap:26px;align-items:center;text-align:left;flex-wrap:wrap}
-.pack-card .price{font-family:Poppins,sans-serif;font-size:40px;font-weight:900;color:var(--gold)}
-.pack-card p{color:var(--muted);font-size:14.5px}
 .strip{background:var(--panel2);padding:54px 0;border-top:1px solid rgba(255,255,255,.07)}
 .strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .strip h3{font-size:24px}
@@ -652,9 +680,9 @@ footer{background:var(--navy2);padding:76px 0 0}
 .eyebrow.red{box-shadow:0 10px 26px -8px rgba(220,38,38,.6),inset 0 1px 0 rgba(255,255,255,.3)}
 .avatars span{box-shadow:0 6px 16px -6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
 /* dark cards shared */
-.finder,.step,.live-stat,.comm-card,.pack-card{position:relative;background:linear-gradient(180deg,#101A33,#0D1526);border:1px solid var(--bd-dark);box-shadow:var(--sh-dark);transition:opacity .7s ease,transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
-.finder::before,.step::before,.live-stat::before,.comm-card::before,.pack-card::before{content:"";position:absolute;top:-1px;left:24px;right:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#FFB400 30%,#FFC933 70%,transparent);z-index:2}
-.finder:hover,.step:hover,.live-stat:hover,.comm-card:hover,.pack-card:hover{border-color:rgba(255,180,0,.4);box-shadow:var(--sh-dark-h)}
+.finder,.step,.live-stat,.comm-card{position:relative;background:linear-gradient(180deg,#101A33,#0D1526);border:1px solid var(--bd-dark);box-shadow:var(--sh-dark);transition:opacity .7s ease,transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.finder::before,.step::before,.live-stat::before,.comm-card::before{content:"";position:absolute;top:-1px;left:24px;right:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#FFB400 30%,#FFC933 70%,transparent);z-index:2}
+.finder:hover,.step:hover,.live-stat:hover,.comm-card:hover{border-color:rgba(255,180,0,.4);box-shadow:var(--sh-dark-h)}
 .step:hover,.live-stat:hover{transform:translateY(-6px)}
 /* finder tiles */
 .tile{background:linear-gradient(180deg,#0B1428,#0D1730);border-color:var(--bd-dark);box-shadow:inset 0 2px 8px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.04);transition:transform .35s var(--ease),border-color .35s,box-shadow .35s,background .35s}
@@ -898,6 +926,54 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
   </div>
 </section>
 
+
+<section class="register grid-dark" id="register">
+  <div class="wrap reg-grid">
+    <div class="reg-copy reveal">
+      <span class="eyebrow"><span class="badge-dot"></span> Online Registration</span>
+      <h2>Register Online.<br><span class="g">Start Learning Today.</span></h2>
+      <p class="lead">Fill in the form to register for your course. Your student account is created instantly — use your WhatsApp number or email and password to log in to the Student Panel, track your progress and download your certificate when you complete the course.</p>
+      <div class="reg-points">
+        <div class="reg-point"><span class="n">1</span><div><b>Submit the registration form</b><p>Choose your course and set your student panel password.</p></div></div>
+        <div class="reg-point"><span class="n">2</span><div><b>Join the WhatsApp Community</b><p>Get class links, schedules and guidance inside the group.</p></div></div>
+        <div class="reg-point"><span class="n">3</span><div><b>Learn, complete &amp; get certified</b><p>Attend live classes, finish your tasks and claim your certificate from the Student Panel.</p></div></div>
+      </div>
+    </div>
+    <div class="reg-card reveal">
+      <form class="reg-form" id="regForm" novalidate>
+        <div class="full"><h3>Student Registration Form</h3><p class="sub">All fields are required. Admissions are open for the new batch.</p></div>
+        <div class="full"><label for="regName">Full Name *</label><input id="regName" type="text" placeholder="Your full name" autocomplete="name" required></div>
+        <div><label for="regPhone">WhatsApp Number *</label><input id="regPhone" type="tel" placeholder="03xx xxxxxxx" autocomplete="tel" required></div>
+        <div><label for="regEmail">Email Address *</label><input id="regEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+        <div><label for="regCourse">Select Course *</label><select id="regCourse" required>
+          <option value="">Choose a course</option><option>Web Development</option><option>Video Editing</option><option>Graphic Design</option><option>Vibe Coding</option><option>SEO</option><option>AI Tools &amp; More</option>
+        </select></div>
+        <div><label for="regCity">City *</label><input id="regCity" type="text" placeholder="Your city" autocomplete="address-level2" required></div>
+        <div class="full"><label for="regEdu">Education *</label><select id="regEdu" required>
+          <option value="">Select education</option><option>Matric</option><option>Intermediate</option><option>Bachelor's (In Progress)</option><option>Bachelor's (Completed)</option><option>Master's</option><option>Other</option>
+        </select></div>
+        <div><label for="regPass">Create Password *</label><input id="regPass" type="password" placeholder="For Student Panel login" autocomplete="new-password" required></div>
+        <div><label for="regPass2">Confirm Password *</label><input id="regPass2" type="password" placeholder="Repeat password" autocomplete="new-password" required></div>
+        <div class="full"><p class="reg-err" id="regErr" role="alert"></p>
+        <button class="btn btn-gold reg-submit" type="submit" id="regSubmit">Submit Registration &#8250;</button>
+        <p class="reg-note">Already registered? <a href="student.html" style="color:var(--gold);font-weight:800">Student Login</a></p></div>
+      </form>
+      <div class="reg-success" id="regSuccess">
+        <div class="ok">&#10003;</div>
+        <h3>Registration Submitted!</h3>
+        <p id="regSuccessText">Welcome to LWS Skills Academy.</p>
+        <div class="steps">
+          <span><b style="color:var(--gold)">Step 1:</b> Join the WhatsApp Community for class links and updates.</span>
+          <span><b style="color:var(--gold)">Step 2:</b> Log in to your Student Panel with your WhatsApp number / email and password.</span>
+          <span><b style="color:var(--gold)">Step 3:</b> Your registration will be approved by the academy team — then start your live classes.</span>
+        </div>
+        <a class="btn btn-gold" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener">Join WhatsApp Community &#8250;</a>
+        <a class="btn btn-outline" href="student.html">Go to Student Panel &#8250;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="gold-band">
   <div class="wrap">
     <div class="reveal"><div class="ge">COMMUNITY OPPORTUNITY</div><h2>Learn Together.<br>Grow Together.</h2><p>Join 800+ students learning practical digital skills from home. Invite your friends and classmates — skills grow faster in a community.</p></div>
@@ -919,18 +995,14 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
     <h2 class="reveal" data-cms-text="final_title">Your <span class="g">Digital Career</span><br>Starts Today.</h2>
     <p class="lead reveal">Join 800+ students who chose LWS Skills Academy to learn, earn, and build a future from home. <b style="color:#fff">Seats are limited.</b> Do not wait.</p>
     <div class="hero-ctas reveal">
-      <a class="btn btn-gold" href="#finder">Get Course Recommendation ›</a>
+      <a class="btn btn-gold" href="#register">Register Online ›</a>
+      <a class="btn btn-outline" href="student.html">Student Login ›</a>
       <a class="btn btn-outline" href="#courses">Explore All Courses ›</a>
     </div>
     <p class="reveal" style="margin-top:34px;color:var(--muted)"><b style="color:#fff">800+ Students</b> Already Learning Across Pakistan</p>
     <div class="trust-row reveal">
       <span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> Trusted Community</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Live Classes</span>
       <span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg> Certificate</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 10 6-3v10l-6-3"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Learn From Home</span>
-    </div>
-    <div class="pack-card reveal">
-      <div><div class="price">Rs 1,000</div><p>One-time · Lifetime access</p></div>
-      <div style="flex:1;min-width:240px"><h3 style="margin-bottom:6px">Go Deeper With Sigma Pack</h3><p>1,100+ tools and resources for your digital journey — one payment, lifetime access.</p></div>
-      <a class="btn btn-gold" href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link" target="_blank" rel="noopener">Get Sigma Pack ›</a>
     </div>
   </div>
 </section>
@@ -940,10 +1012,9 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
     <h2 class="reveal" style="margin:0" data-cms-text="strip_title">Stay one step ahead</h2>
     <p class="reveal" style="color:var(--muted);margin-top:10px">Free lessons, updates and batch news. Join the LWS community.</p>
     <div class="strip-btns2 reveal">
-      <a class="big-btn green" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg><span>Join WhatsApp Group<small>Classes, guidance and updates</small></span></a>
-      <a class="big-btn green2" href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>Follow WhatsApp Channel<small>Free courses, methods and jobs</small></span></a>
-      <a class="big-btn navyb" href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Sigma Pack<small>1,100+ tools · Rs 1,000 lifetime</small></span></a>
-      <a class="big-btn blue" href="https://links.gbadventure.vip" data-cms-link="linkhub_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>SIGMA Link Hub<small>Channels and communities directory</small></span></a>
+      <a class="big-btn green" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg><span>WhatsApp Community<small>Classes, guidance and updates</small></span></a>
+      <a class="big-btn green2" href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>WhatsApp Channel<small>Free courses, methods and jobs</small></span></a>
+      <a class="big-btn red" href="https://www.youtube.com/" data-cms-link="youtube_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg><span>YouTube Channel<small>Free lessons and class recordings</small></span></a>
     </div>
   </div>
 </section>
@@ -956,9 +1027,9 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
       <div class="tag">Degree Ke Saath Professional Skill</div>
       <p>Learn a professional skill alongside your degree. High-demand digital skills, live classes and certification — from home, trusted by 800+ students across Pakistan.</p>
       <div class="foot-contact">
-        <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg> WhatsApp Group — Join Free</a>
+        <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg> WhatsApp Community — Join Free</a>
         <a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> WhatsApp Channel — Free Courses &amp; Jobs</a>
-        <a href="https://sigmapack4-design.github.io/lws-skills-academy/"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg> lws-skills-academy</a>
+        <a href="https://www.youtube.com/" data-cms-link="youtube_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg> YouTube Channel — Free Lessons</a>
       </div>
       <div class="foot-stats">
         <div><div class="n">800+</div><div class="l">STUDENTS LEARNING</div></div>
@@ -967,15 +1038,14 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
       </div>
     </div>
     <div class="acc-cols">
-      <div class="acc"><h4>Useful Links<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#finder">Course Finder</a></li><li><a href="#process">How to Enroll</a></li><li><a href="#live">Live Classes</a></li><li><a href="#certificate">Certificate</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="acc"><h4>Useful Links<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#finder">Course Finder</a></li><li><a href="#process">How to Enroll</a></li><li><a href="#live">Live Classes</a></li><li><a href="#certificate">Certificate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#register">Register Online</a></li><li><a href="student.html">Student Login</a></li></ul></div>
       <div class="acc"><h4>Courses<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#courses">Web Development</a></li><li><a href="#courses">Video Editing</a></li><li><a href="#courses">Graphic Design</a></li><li><a href="#courses">Vibe Coding</a></li><li><a href="#courses">SEO</a></li><li><a href="#courses">AI Tools &amp; More</a></li></ul></div>
-      <div class="acc"><h4>Community<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link">WhatsApp Group</a></li><li><a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link">WhatsApp Channel</a></li><li><a href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link">Sigma Pack</a></li><li><a href="https://links.gbadventure.vip" data-cms-link="linkhub_link">SIGMA Link Hub</a></li><li><a href="#founder">About the Founder</a></li></ul></div>
+      <div class="acc"><h4>Community<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener">WhatsApp Community</a></li><li><a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener">WhatsApp Channel</a></li><li><a href="https://www.youtube.com/" data-cms-link="youtube_link" target="_blank" rel="noopener">YouTube Channel</a></li></ul></div>
     </div>
     <div class="social-row">
-      <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener" aria-label="WhatsApp Group"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg></a>
+      <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener" aria-label="WhatsApp Community"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg></a>
       <a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener" aria-label="WhatsApp Channel"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></a>
-      <a href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link" target="_blank" rel="noopener" aria-label="Sigma Pack"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></a>
-      <a href="https://links.gbadventure.vip" data-cms-link="linkhub_link" target="_blank" rel="noopener" aria-label="SIGMA Link Hub"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+      <a href="https://www.youtube.com/" data-cms-link="youtube_link" target="_blank" rel="noopener" aria-label="YouTube Channel"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a>
     </div>
     <div class="foot-bar"><span>© 2026 LWS Skills Academy. All rights reserved.</span><span>800+ students · 300+ certified · Learn from home</span></div>
   </div>
@@ -1034,11 +1104,12 @@ const cards=sessions.map(s=>`<div class="session"><div class="ph"><img src="${s[
 track.innerHTML=cards+cards;
 // faq
 const faqs=[
-["How do I join a course?","Tap any Join WhatsApp Group button on this page. Inside the LWS Skills Academy group you will get course guidance, class updates and joining details."],
+["How do I join a course?","Register online on this page, then tap any Join WhatsApp Community button on this page. Inside the LWS Skills Academy group you will get course guidance, class updates and joining details."],
 ["Do students get a certificate?","Yes. Students who complete their course receive a certificate — 300+ students have already been certified in 2 months."],
 ["Can I learn alongside my degree?","That is exactly what LWS Skills Academy is built for: live, practical classes you can attend from home around your studies."],
 ["Which courses are available?","Web Development, Video Editing, Graphic Design, Vibe Coding, SEO, AI Tools and many more — the full, updated list is shared in the WhatsApp group."],
-["What is Sigma Pack?","Sigma Pack is a separate lifetime resource library with 1,100+ tools and resources for Rs 1,000 one-time, for students who want to go deeper."]];
+["How do I register online?","Fill in the Online Registration form on this page, choose your course and create a password. Then join the WhatsApp Community for class links and updates."],
+["How do I get my certificate?","Log in to the Student Panel with your WhatsApp number or email and password. When you complete your course and your status becomes Certified, you can download your certificate from the panel."]];
 document.getElementById("faqList").innerHTML=faqs.map(f=>
 `<div class="faq-item reveal"><button class="faq-q">${f[0]}<span>+</span></button><div class="faq-a">${f[1]}</div></div>`).join("");
 document.querySelectorAll(".faq-item").forEach(item=>{
@@ -1172,6 +1243,58 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
       a2.finder[label]=(a2.finder[label]||0)+1;changed=true;}
     if(changed) save(a2);
   },true);
+})();
+</script>
+
+<script>
+/* Online registration -> localStorage (browser only until backend) */
+(function(){
+  var form=document.getElementById('regForm'); if(!form) return;
+  function load(k){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+  async function hash(t){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'plain:'+t}}
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var err=document.getElementById('regErr');
+    var name=document.getElementById('regName').value.trim();
+    var phone=document.getElementById('regPhone').value.trim();
+    var email=document.getElementById('regEmail').value.trim().toLowerCase();
+    var course=document.getElementById('regCourse').value;
+    var city=document.getElementById('regCity').value.trim();
+    var edu=document.getElementById('regEdu').value;
+    var pass=document.getElementById('regPass').value;
+    var pass2=document.getElementById('regPass2').value;
+    function fail(m){err.textContent=m;}
+    if(name.length<3) return fail('Please enter your full name.');
+    if(phone.replace(/\D/g,'').length<10) return fail('Please enter a valid WhatsApp number.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.');
+    if(!course) return fail('Please select a course.');
+    if(!city) return fail('Please enter your city.');
+    if(!edu) return fail('Please select your education.');
+    if(pass.length<6) return fail('Password must be at least 6 characters.');
+    if(pass!==pass2) return fail('Passwords do not match. Please try again.');
+    var regs=load('lws_registrations_v1'), students=load('lws_students_v1');
+    var digits=phone.replace(/\D/g,'');
+    var dup=students.some(function(s){return (s.email&&s.email.toLowerCase()===email)||(s.phone&&s.phone.replace(/\D/g,'')===digits)});
+    if(dup) return fail('This WhatsApp number or email is already registered. Please use Student Login.');
+    err.textContent='';
+    var btn=document.getElementById('regSubmit'); btn.disabled=true; btn.textContent='Submitting...';
+    var id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    var pwHash=await hash(pass);
+    var today=new Date().toISOString().slice(0,10);
+    regs.push({id:id,name:name,phone:phone,email:email,course:course,city:city,education:edu,
+      passwordHash:pwHash,status:'Pending',submittedAt:new Date().toISOString()});
+    students.push({id:id,regId:id,name:name,phone:phone,email:email,course:course,city:city,
+      education:edu,passwordHash:pwHash,status:'Pending',joined:today,notes:'Online registration',certId:'',certDate:''});
+    try{save('lws_registrations_v1',regs);save('lws_students_v1',students);}
+    catch(ex){btn.disabled=false;btn.textContent='Submit Registration \u203a';return fail('Could not save registration in this browser. Please try again.');}
+    form.style.display='none';
+    document.getElementById('regSuccessText').textContent=
+      'Welcome, '+name+'! You are registered for '+course+'. Your student account is ready.';
+    document.getElementById('regSuccess').style.display='block';
+    document.getElementById('regSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+  });
 })();
 </script>
 </body>
