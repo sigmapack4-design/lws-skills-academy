@@ -965,7 +965,7 @@ var css=document.createElement('style');css.textContent=
 '#acDrawerBg{position:fixed;inset:0;background:rgba(3,6,16,.7);z-index:1900;display:none}'+
 '#acDrawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:linear-gradient(180deg,#0C1530,#050A18);z-index:1901;transform:translateX(105%);transition:transform .35s ease;overflow-y:auto;padding:20px 16px;border-left:1px solid rgba(255,180,0,.35)}'+
 '#acDrawer.open{transform:none}#acDrawer .navbtn{width:100%;text-align:left}'+
-'#acBurger{display:none}@media(max-width:920px){#acBurger{display:inline-flex}}';
+'#acBurger{display:none}@media(max-width:900px){#acBurger{display:inline-flex}}';
 document.head.appendChild(css);
 
 /* ---- drawer (mobile) ---- */
@@ -999,7 +999,7 @@ function renderDrawerNav(){
   else if(t==='__teacher')window.open('teacher.html','_blank');
   else if(t==='__logout')logout();
   else showTab(t);});});}
-var topbar=document.querySelector('.topbar')||document.querySelector('header');
+var topbar=document.querySelector('.mobilebar .mhead')||document.querySelector('.topbar')||document.querySelector('header');
 if(topbar){var burger=document.createElement('button');
  burger.id='acBurger';burger.className='btn btn-outline btn-sm';burger.innerHTML='☰ Menu';
  burger.setAttribute('aria-label','Open admin menu');
@@ -1345,4 +1345,5 @@ loadAcademy();
 })();
 
 </script>
+<style>@media(max-width:640px){.mobilebar .mhead{gap:8px}.mobilebar .mhead a.btn{display:none}.mobilebar .mhead b{font-size:15px;min-width:0}.mobilebar .mhead .btn{padding:8px 12px;font-size:13px}}</style>
 </body></html>
