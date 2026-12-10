@@ -324,7 +324,7 @@ footer .foot-top p{color:var(--muted);max-width:620px;margin:16px auto 0}
 .social-row .ic-svg{width:23px;height:23px}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:linear-gradient(180deg,#0C1529,#050A18);z-index:1200;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,.61,.36,1);overflow-y:auto;padding:22px 26px 34px;box-shadow:-30px 0 70px rgba(0,0,0,.6)}
 .drawer.open{transform:none}
-.drawer-bg{position:fixed;inset:0;background:rgba(3,6,16,.65);backdrop-filter:blur(4px);z-index:1190;opacity:0;pointer-events:none;transition:.35s}
+.drawer-bg{position:fixed;inset:0;background:rgba(3,6,16,.65);backdrop-filter:blur(4px);z-index:1490;opacity:0;pointer-events:none;transition:.35s}
 .drawer-bg.open{opacity:1;pointer-events:auto}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .drawer-head img{height:56px}
@@ -403,6 +403,24 @@ h1,h2,h3,h4,p,span,a,li{overflow-wrap:break-word}
   .wrap{padding:0 14px}
   .ticker-tab{font-size:10px;letter-spacing:.08em}
 }
+</style><style>
+/* drawer reference style + scroll lock */
+.drawer{width:min(420px,88vw);z-index:1500;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.drawer-x{width:64px;height:64px;font-size:24px;background:rgba(255,255,255,.08);flex:0 0 auto}
+.drawer-head img{height:64px}
+.drawer .dlink,.drawer .dgroup{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.09);padding:21px 2px;font-size:21px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit}
+.drawer .dlink.active{color:var(--gold)}
+.drawer .dgroup .chev{margin-left:auto;width:22px;height:22px;flex:0 0 auto;transition:transform .35s}
+.drawer .dgroup>span:first-child{flex:1;min-width:0}
+.drawer .dgroup.open .chev{transform:rotate(180deg)}
+.drawer .dsub{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.drawer .dsub.open{max-height:420px}
+.drawer .dsub a{display:flex;padding:14px 6px 14px 22px;font-size:16.5px;font-weight:600;color:#C7D0E4;border-bottom:1px solid rgba(255,255,255,.06)}
+.drawer .dsub a:hover{color:var(--gold)}
+.drawer .gold-pill{margin-top:0}
+body.lws-locked{overflow:hidden}
+#lwsPopup{overscroll-behavior:contain}
+#lwsPopupCard{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 </style></head>
 <body>
 <div class="ticker">
@@ -420,26 +438,24 @@ h1,h2,h3,h4,p,span,a,li{overflow-wrap:break-word}
     <a class="btn btn-gold nav-cta" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" data-cms-link="group_link" target="_blank" rel="noopener">Join WhatsApp Group →</a>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
+</header>
   <div class="drawer-bg" id="drawerBg"></div>
 <aside class="drawer" id="mobileMenu" aria-label="Menu">
   <div class="drawer-head"><img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy logo"><button class="drawer-x" id="drawerX" aria-label="Close menu">&#10005;</button></div>
-  <a class="dlink" href="#top">Home</a>
-  <a class="dlink" href="#why">Why LWS</a>
-  <a class="dlink" href="#courses">Courses <span class="new-pill">NEW</span></a>
-  <a class="dlink" href="#finder">Course Finder</a>
-  <a class="dlink" href="#live">Live Classes</a>
+  <a class="dlink active" href="#top">Home</a>
+  <button class="dgroup" type="button" aria-expanded="false">About Us <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="dsub"><a href="#why">Why LWS</a><a href="#founder">From the Founder</a><a href="#certificate">Certificate</a></div>
+  <button class="dgroup" type="button" aria-expanded="false">Courses <span class="new-pill">NEW</span> <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="dsub"><a href="#courses">Web Development</a><a href="#courses">Video Editing</a><a href="#courses">Graphic Design</a><a href="#courses">Vibe Coding</a><a href="#courses">SEO</a><a href="#courses">AI Tools & More</a></div>
   <a class="dlink" href="#community">Student Experiences</a>
-  <a class="dlink" href="#founder">From the Founder</a>
-  <a class="dlink" href="#certificate">Certificate</a>
-  <a class="dlink" href="#register">Register Online</a>
-  <a class="dlink" href="student.html">Student Login</a>
-  <a class="dlink" href="#faq">FAQ</a>
-  <span class="gold-pill">800+ STUDENTS • 300+ CERTIFIED</span>
-  <a class="big-btn green soc-wa" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" data-cms-link="group_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg><span>Join WhatsApp Group<small>Classes, guidance and updates</small></span></a>
-  <a class="big-btn green2 soc-channel" href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" data-cms-link="channel_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>Follow WhatsApp Channel<small>Free courses, methods and jobs</small></span></a>
-  <div class="dfoot">800+ students learning • LWS Skills Academy</div>
+  <a class="dlink" href="#community">Our Communities</a>
+  <button class="dgroup" type="button" aria-expanded="false"><span>Resources<br><span class="gold-pill" style="margin-top:10px">800+ STUDENTS &bull; 300+ CERTIFIED</span></span> <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="dsub"><a href="#finder">Course Finder</a><a href="#register">Online Registration</a><a href="student.html">Student Panel</a><a href="#faq">FAQ</a></div>
+  <a class="dlink" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener">Contact Us</a>
+  <a class="big-btn red soc-yt" href="https://www.youtube.com/" data-cms-link="youtube_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg><span>Subscribe on YouTube<small>Free lessons every week</small></span></a>
+  <a class="big-btn green soc-channel" href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg><span>Follow WhatsApp Channel<small>Jobs, tips and batch updates first</small></span></a>
+  <div class="dfoot">800+ students learning &bull; LWS Skills Academy</div>
 </aside>
-</header>
 
 <section class="hero grid-dark" id="top">
   <div class="wrap">
@@ -1052,17 +1068,49 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
 </footer>
 
 <script>
+/* Robust scroll lock: freeze background while drawer/popup/modal open */
+window.__lwsLockCount=0; window.__lwsSavedY=0;
+window.lwsLockScroll=function(){
+  if(window.__lwsLockCount++>0) return;
+  window.__lwsSavedY=window.scrollY||window.pageYOffset||0;
+  var b=document.body;
+  b.style.position='fixed'; b.style.top=(-window.__lwsSavedY)+'px';
+  b.style.left='0'; b.style.right='0'; b.style.width='100%';
+  b.classList.add('lws-locked');
+};
+window.lwsUnlockScroll=function(){
+  if(window.__lwsLockCount<=0) return;
+  if(--window.__lwsLockCount>0) return;
+  var b=document.body, y=window.__lwsSavedY;
+  b.style.position=''; b.style.top=''; b.style.left=''; b.style.right=''; b.style.width='';
+  b.classList.remove('lws-locked');
+  var de=document.documentElement, prev=de.style.scrollBehavior;
+  de.style.scrollBehavior='auto'; window.scrollTo(0,y); de.style.scrollBehavior=prev;
+};
+</script>
+<script>
 const GROUP="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk";
 // seamless marquees: duplicate tracks
 document.querySelectorAll(".marquee-track").forEach(t=>{t.innerHTML+=t.innerHTML;});
 // mobile menu
 const burger=document.getElementById("burger"),menu=document.getElementById("mobileMenu");
 const drawerBg=document.getElementById("drawerBg");
-function setDrawer(open){menu.classList.toggle("open",open);drawerBg.classList.toggle("open",open);document.body.style.overflow=open?"hidden":"";}
+let drawerOpen=false;
+function setDrawer(open){ if(open===drawerOpen) return; drawerOpen=open; menu.classList.toggle("open",open); drawerBg.classList.toggle("open",open); if(open){lwsLockScroll();}else{lwsUnlockScroll();} }
+menu.querySelectorAll(".dgroup").forEach(function(btn){btn.addEventListener("click",function(){var sub=btn.nextElementSibling;var open=sub.classList.toggle("open");btn.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);});});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drawerOpen)setDrawer(false);});
 burger.addEventListener("click",()=>setDrawer(true));
 document.getElementById("drawerX").addEventListener("click",()=>setDrawer(false));
 drawerBg.addEventListener("click",()=>setDrawer(false));
-menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",function(e){
+  var href=a.getAttribute("href")||"";
+  setDrawer(false);
+  if(href.charAt(0)==="#"){
+    e.preventDefault();
+    var target=document.querySelector(href);
+    setTimeout(function(){ if(target){target.scrollIntoView({behavior:"smooth"}); history.replaceState(null,"",href);} },60);
+  }
+}));
 document.querySelectorAll(".acc h4").forEach(h=>h.addEventListener("click",()=>h.parentElement.classList.toggle("open")));
 const ICONS={code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',clapper:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',palette:'<circle cx="13.5" cy="6.5" r=".8"/><circle cx="17.5" cy="10.5" r=".8"/><circle cx="8.5" cy="7.5" r=".8"/><circle cx="6.5" cy="12.5" r=".8"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17c2.8 0 5-2.2 5-5C22 5.6 17.5 2 12 2Z"/>',zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/><path d="M9.5 17.5h5"/>',cap:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/>',bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',play:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',tool:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',rocket:'<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',package:'<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',mega:'<path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',pen:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',chat:'<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5Z"/>',sheet:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 9h16M4 15h16M10 9v13M16 9v13"/>',cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>'};
 const icon=n=>`<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -1172,6 +1220,7 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 })();
 </script>
 
+
 <!-- Welcome popup -->
 <div id="lwsPopup" role="dialog" aria-modal="true" aria-labelledby="lwsPopupTitle" style="position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,6,16,.72);backdrop-filter:blur(6px)">
   <div id="lwsPopupCard" style="width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(24px) scale(.97);opacity:0;transition:.45s cubic-bezier(.2,.9,.25,1.2)">
@@ -1207,9 +1256,9 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
   }catch(e){}
   try{ if(sessionStorage.getItem('lwsPopupSeen')) return; }catch(e){}
   var pop=document.getElementById('lwsPopup'), card=document.getElementById('lwsPopupCard');
-  function close(){ pop.style.display='none'; document.body.style.overflow=''; try{sessionStorage.setItem('lwsPopupSeen','1')}catch(e){} }
+  var _closed=false; function close(){ if(_closed)return; _closed=true; pop.style.display='none'; lwsUnlockScroll(); try{sessionStorage.setItem('lwsPopupSeen','1')}catch(e){} }
   setTimeout(function(){
-    pop.style.display='flex'; document.body.style.overflow='hidden';
+    pop.style.display='flex'; lwsLockScroll();
     requestAnimationFrame(function(){ card.style.transform='translateY(0) scale(1)'; card.style.opacity='1'; });
   }, popupDelay);
   document.getElementById('lwsPopupClose').addEventListener('click',close);
