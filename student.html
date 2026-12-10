@@ -328,4 +328,20 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
   const s=load(STUKEY).find(x=>String(x.id)===String(id));
   if(s){me=s;showDash();}})();
 </script>
+
+<style>
+/* equal grids + brand socials */
+.grid2,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid2>*,.formgrid>*,.steps>*{min-width:0;max-width:100%}
+.info-row .v,.step small{overflow-wrap:anywhere}
+@media(max-width:820px){.grid2,.formgrid{grid-template-columns:minmax(0,1fr)}}
+.social-row a#footGroup{background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 12px 28px -8px rgba(37,211,102,.65)}
+.social-row a#footChannel{background:#128C7E;border-color:#128C7E;color:#fff;box-shadow:0 12px 28px -8px rgba(18,140,126,.65)}
+.social-row a#footYoutube{background:#FF0000;border-color:#FF0000;color:#fff;box-shadow:0 12px 28px -8px rgba(255,0,0,.6)}
+.social-row a#footGroup:hover,.social-row a#footChannel:hover,.social-row a#footYoutube:hover{color:#fff;transform:translateY(-4px)}
+#linkGroup{background:linear-gradient(135deg,#25D366,#1EBE5B);color:#fff}
+#linkChannel{background:linear-gradient(135deg,#128C7E,#25D366);color:#fff}
+#linkYoutube{background:linear-gradient(135deg,#FF0000,#CC0000);color:#fff}
+#linkGroup svg,#linkChannel svg,#linkYoutube svg{color:#fff}
+</style>
 </body></html>
