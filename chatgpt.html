@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b38">
+<link rel="icon" href="assets/favicon.png">
+<title>LWS Skills Academy | Learn Skills. Build Your Future.</title>
+<meta name="description" content="Learn professional digital skills alongside your degree with LWS Skills Academy. Explore Web Development, Graphic Design, Video Editing, AI and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#101b38;
+ --navy2:#17284c;
+ --blue:#3867ef;
+ --blue2:#5986ff;
+ --light:#f5f7fc;
+ --white:#fff;
+ --text:#17213a;
+ --muted:#69758b;
+ --border:#e9edf5;
+ --green:#18a879;
+ --shadow:0 15px 45px rgba(26,44,85,.08);
+ --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ font-family:'DM Sans',sans-serif;
+ color:var(--text);
+ background:#fff;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+.announcement{
+ background:var(--navy);
+ color:#fff;
+ text-align:center;
+ padding:10px 15px;
+ font-size:12px;
+ font-weight:600;
+ letter-spacing:.3px;
+}
+.announcement span{color:#91b0ff}
+.navbar{
+ height:82px;
+ display:flex;
+ align-items:center;
+ background:rgba(255,255,255,.96);
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:1000;
+ backdrop-filter:blur(15px);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-icon{
+ width:43px;height:43px;
+ border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),#7599ff);
+ color:white;font-size:21px;font-weight:800;
+ box-shadow:0 7px 18px #3867ef40;
+}
+.logo-text{font-family:'Plus Jakarta Sans';font-size:19px;font-weight:800;letter-spacing:-.8px}
+.logo-text small{display:block;font-size:9px;letter-spacing:2px;color:var(--blue);font-weight:800}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:13px;font-weight:600;color:#536079;transition:.2s}
+.nav-links a:hover{color:var(--blue)}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ border:0;border-radius:10px;padding:14px 22px;
+ font-size:13px;font-weight:700;transition:.3s;
+}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 8px 20px #3867ef35}
+.btn-primary:hover{background:#2452db;transform:translateY(-3px);box-shadow:0 12px 25px #3867ef45}
+.btn-outline{border:1px solid #dce3f1;background:white;color:var(--navy)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.menu-btn{display:none;border:0;background:#f0f3fa;border-radius:10px;padding:10px;font-size:22px}
+
+/* HERO */
+.hero{
+ background:linear-gradient(120deg,#f7f9ff 0%,#fff 55%,#eff4ff 100%);
+ position:relative;
+ overflow:hidden;
+ padding:90px 0 85px;
+}
+.hero:before{
+ content:"";position:absolute;width:500px;height:500px;
+ border-radius:50%;background:#dce7ff75;
+ filter:blur(80px);right:-180px;top:-150px;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;position:relative}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:8px;
+ background:#eaf0ff;color:var(--blue);
+ border:1px solid #dce6ff;
+ padding:9px 14px;border-radius:30px;
+ font-size:11px;font-weight:800;letter-spacing:.7px;
+}
+.dot{width:7px;height:7px;background:#22b981;border-radius:50%;box-shadow:0 0 0 4px #22b98120}
+.hero h1{
+ font-family:'Plus Jakarta Sans';font-size:clamp(39px,5vw,63px);
+ line-height:1.13;letter-spacing:-3px;font-weight:800;
+ color:var(--navy);margin:24px 0 20px;
+}
+.hero h1 span{
+ background:linear-gradient(90deg,#3867ef,#8b72ef);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-desc{font-size:15px;line-height:1.9;color:var(--muted);max-width:510px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-trust{display:flex;align-items:center;gap:14px;margin-top:35px}
+.avatars{display:flex}
+.avatars span{
+ width:34px;height:34px;border:3px solid white;border-radius:50%;
+ display:grid;place-items:center;margin-left:-8px;
+ background:#dbe5ff;color:#3158bc;font-size:10px;font-weight:800;
+}
+.avatars span:first-child{margin-left:0;background:#dcefe8;color:#16875f}
+.trust-text{font-size:11px;color:var(--muted);line-height:1.7}
+.trust-text strong{color:var(--navy);font-size:13px}
+
+/* HERO VISUAL */
+.hero-visual{position:relative;min-height:430px;display:grid;place-items:center}
+.visual-circle{
+ width:390px;height:390px;border-radius:50%;
+ background:linear-gradient(145deg,#dce7ff,#eff3ff);
+ position:absolute;
+}
+.visual-circle:after{
+ content:"";position:absolute;inset:28px;border:1px dashed #a5baf5;border-radius:50%;
+}
+.dashboard{
+ position:relative;z-index:2;width:365px;
+ background:white;border:1px solid #edf0f8;
+ border-radius:20px;padding:20px;
+ box-shadow:0 25px 70px #172c5930;
+ transform:rotate(-3deg);
+ animation:float 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(-1deg)}}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.dash-top strong{font-size:13px}
+.dash-top small{font-size:10px;color:#9ba5b8}
+.dash-stat{background:#f5f7fc;padding:17px;border-radius:13px}
+.dash-stat small{color:var(--muted);font-size:10px}
+.dash-stat h2{font-size:28px;margin:6px 0;color:var(--navy)}
+.dash-stat em{font-size:10px;color:#18a879;font-style:normal}
+.chart{height:105px;display:flex;align-items:end;gap:9px;margin-top:18px}
+.chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,#3867ef,#8eabff);animation:grow 1.3s ease both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(.1)}to{transform:scaleY(1)}}
+.dash-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.dash-mini{padding:13px;background:#f8f9fd;border-radius:12px}
+.dash-mini strong{display:block;font-size:19px;color:var(--navy)}
+.dash-mini small{font-size:9px;color:var(--muted)}
+.float-card{
+ position:absolute;z-index:3;background:white;padding:14px 17px;
+ border-radius:14px;box-shadow:var(--shadow);
+ display:flex;align-items:center;gap:11px;
+}
+.float-card.one{top:45px;right:-5px;animation:float 4s infinite}
+.float-card.two{bottom:48px;left:-10px;animation:float 5s infinite reverse}
+.float-icon{width:39px;height:39px;border-radius:12px;background:#eaf0ff;display:grid;place-items:center;font-size:20px}
+.float-card strong{display:block;font-size:12px}
+.float-card small{font-size:10px;color:var(--muted)}
+
+/* STATS */
+.stats-wrap{margin-top:-1px;background:white;position:relative;z-index:4}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ padding:32px 0;border-bottom:1px solid var(--border);
+}
+.stat{text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat h2{font-family:'Plus Jakarta Sans';font-size:31px;color:var(--blue);font-weight:800}
+.stat p{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* GENERAL SECTIONS */
+.section{padding:95px 0}
+.section-soft{background:var(--light)}
+.section-head{text-align:center;max-width:640px;margin:0 auto 45px}
+.kicker{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:2px;text-transform:uppercase}
+.section-head h2{
+ font-family:'Plus Jakarta Sans';font-size:clamp(27px,3.4vw,39px);
+ line-height:1.3;letter-spacing:-1.4px;color:var(--navy);margin:13px 0;
+}
+.section-head p{font-size:14px;line-height:1.8;color:var(--muted)}
+
+/* COURSES */
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course-card{
+ background:white;border:1px solid var(--border);border-radius:19px;
+ overflow:hidden;transition:.35s;position:relative;
+}
+.course-card:hover{transform:translateY(-8px);box-shadow:0 20px 45px #1b32651a;border-color:#d8e2ff}
+.course-art{
+ height:170px;display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.course-art:before{content:"";width:150px;height:150px;border-radius:50%;background:#ffffff50;position:absolute;right:-25px;top:-45px}
+.course-art:after{content:"";width:90px;height:90px;border-radius:50%;background:#ffffff40;position:absolute;left:-20px;bottom:-45px}
+.course-art .symbol{font-size:64px;position:relative;z-index:1;filter:drop-shadow(0 9px 10px #17213a25);transition:.3s}
+.course-card:hover .symbol{transform:scale(1.13) rotate(-7deg)}
+.art-blue{background:linear-gradient(135deg,#dbe7ff,#b9cbff)}
+.art-purple{background:linear-gradient(135deg,#eee1ff,#d5c0ff)}
+.art-orange{background:linear-gradient(135deg,#ffe8d9,#ffcba9)}
+.art-green{background:linear-gradient(135deg,#d7f6e9,#b5ebd1)}
+.art-pink{background:linear-gradient(135deg,#ffe2ef,#ffc6dc)}
+.art-yellow{background:linear-gradient(135deg,#fff1c9,#ffdfa0)}
+.course-body{padding:23px}
+.course-tag{font-size:10px;font-weight:800;color:var(--blue);background:#edf2ff;padding:7px 10px;border-radius:30px}
+.course-body h3{font-family:'Plus Jakarta Sans';font-size:17px;margin:17px 0 9px;color:var(--navy)}
+.course-body p{font-size:12px;line-height:1.8;color:var(--muted);min-height:44px}
+.course-bottom{border-top:1px solid var(--border);margin-top:19px;padding-top:15px;display:flex;justify-content:space-between;align-items:center}
+.course-bottom span{font-size:11px;color:var(--muted)}
+.course-bottom a{color:var(--blue);font-size:12px;font-weight:800}
+.more-courses{text-align:center;margin-top:35px;font-size:12px;color:var(--muted)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-visual{
+ min-height:400px;border-radius:24px;background:linear-gradient(140deg,#14264d,#315cc0);
+ display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.about-visual:before,.about-visual:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%}
+.about-visual:before{width:360px;height:360px}
+.about-visual:after{width:270px;height:270px}
+.about-icon{font-size:115px;z-index:1;filter:drop-shadow(0 15px 20px #0005)}
+.about-badge{position:absolute;background:white;padding:17px 20px;border-radius:13px;z-index:2;box-shadow:var(--shadow)}
+.about-badge b{font-size:19px;color:var(--blue);display:block}
+.about-badge small{font-size:10px;color:var(--muted)}
+.about-badge.a{top:35px;left:25px}
+.about-badge.b{bottom:30px;right:25px}
+.about-content .kicker{display:block}
+.about-content h2{font:800 36px/1.3 'Plus Jakarta Sans';letter-spacing:-1.5px;color:var(--navy);margin:15px 0}
+.about-content>p{font-size:13px;line-height:1.9;color:var(--muted)}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin:27px 0}
+.feature{display:flex;gap:11px;align-items:flex-start}
+.feature-icon{width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;background:#edf2ff;color:var(--blue);border-radius:9px;font-weight:bold}
+.feature strong{display:block;font-size:12px;margin-bottom:4px}
+.feature small{font-size:10px;color:var(--muted);line-height:1.6}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.step{
+ padding:30px 25px;background:white;border:1px solid var(--border);
+ border-radius:18px;position:relative;transition:.3s;
+}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.step-number{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:2px}
+.step-icon{width:56px;height:56px;border-radius:15px;background:#edf2ff;display:grid;place-items:center;font-size:25px;margin:23px 0}
+.step h3{font:700 16px 'Plus Jakarta Sans';color:var(--navy);margin-bottom:10px}
+.step p{font-size:12px;line-height:1.8;color:var(--muted)}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{background:white;border:1px solid var(--border);padding:27px;border-radius:17px;transition:.3s}
+.why-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.why-icon{font-size:26px;width:52px;height:52px;background:#edf2ff;border-radius:14px;display:grid;place-items:center;margin-bottom:20px}
+.why-card h3{font:700 15px 'Plus Jakarta Sans';margin-bottom:10px;color:var(--navy)}
+.why-card p{font-size:12px;line-height:1.8;color:var(--muted)}
+
+/* CTA */
+.cta-section{padding:85px 0;background:white}
+.cta{
+ border-radius:25px;padding:65px 35px;text-align:center;
+ background:linear-gradient(120deg,#13244a,#315dcc);
+ position:relative;overflow:hidden;color:white;
+}
+.cta:before,.cta:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%}
+.cta:before{left:-90px;top:-140px}
+.cta:after{right:-100px;bottom:-150px}
+.cta h2{font:800 clamp(28px,4vw,42px)/1.3 'Plus Jakarta Sans';letter-spacing:-1px;position:relative;z-index:1}
+.cta p{font-size:13px;color:#d3def9;margin:16px auto 27px;max-width:570px;line-height:1.8;position:relative;z-index:1}
+.cta .btn{background:white;color:var(--blue);position:relative;z-index:1}
+.cta .btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0002}
+
+/* FOOTER */
+footer{background:#101b38;color:white;padding:65px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:45px}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.footer-logo .logo-icon{background:#3867ef}
+.footer-logo strong{font:800 18px 'Plus Jakarta Sans'}
+.footer-about{font-size:12px;color:#a8b4cf;line-height:1.9;max-width:260px}
+footer h4{font:700 13px 'Plus Jakarta Sans';margin-bottom:20px}
+.footer-links{display:grid;gap:13px}
+.footer-links a{font-size:11px;color:#a8b4cf;transition:.2s}
+.footer-links a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff17;padding-top:22px;display:flex;justify-content:space-between;gap:15px;font-size:10px;color:#91a0be}
+
+/* WHATSAPP */
+.whatsapp{
+ position:fixed;right:23px;bottom:23px;z-index:999;
+ width:57px;height:57px;border-radius:50%;display:grid;place-items:center;
+ background:#20bd70;color:white;font-size:28px;
+ box-shadow:0 8px 25px #20bd7060;transition:.3s;
+}
+.whatsapp:hover{transform:scale(1.1)}
+.whatsapp svg{width:29px;height:29px;fill:white}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){
+ .nav-links{gap:16px}
+ .nav-links a{font-size:11px}
+ .hero-grid{gap:20px}
+ .hero-visual{transform:scale(.9)}
+ .courses-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{gap:35px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .announcement{font-size:10px}
+ .navbar{height:70px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:69px;left:0;width:100%;
+  padding:23px 5%;background:white;border-bottom:1px solid var(--border);
+  flex-direction:column;align-items:stretch;gap:0;
+  box-shadow:0 15px 25px #14264d10;
+ }
+ .nav-links.active{display:flex}
+ .nav-links a{padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+ .nav-links .btn{margin-top:15px}
+ .hero{padding:65px 0 40px}
+ .hero-grid{grid-template-columns:1fr}
+ .hero h1{font-size:43px;letter-spacing:-2px}
+ .hero-desc{font-size:13px}
+ .hero-visual{min-height:390px;transform:scale(.88);margin:-10px -20px}
+ .dashboard{width:min(340px,90vw)}
+ .visual-circle{width:330px;height:330px}
+ .float-card.one{right:-5px}
+ .float-card.two{left:-5px}
+ .stats{grid-template-columns:1fr 1fr;row-gap:25px;padding:27px 0}
+ .stat:nth-child(2){border:0}
+ .stat h2{font-size:26px}
+ .section{padding:70px 0}
+ .section-head{margin-bottom:30px}
+ .section-head p{font-size:12px}
+ .courses-grid{grid-template-columns:1fr}
+ .course-art{height:155px}
+ .about-grid{grid-template-columns:1fr}
+ .about-visual{min-height:320px}
+ .about-content h2{font-size:29px}
+ .features{gap:17px}
+ .steps{grid-template-columns:1fr}
+ .why-grid{grid-template-columns:1fr 1fr}
+ .why-card{padding:20px 15px}
+ .why-card h3{font-size:13px}
+ .cta-section{padding:60px 0}
+ .cta{padding:50px 20px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
+ .footer-grid>div:first-child{grid-column:span 2}
+ .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(max-width:380px){
+ .hero h1{font-size:37px}
+ .why-grid{grid-template-columns:1fr}
+ .hero-visual{transform:scale(.78);margin:-30px -40px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+ 🎓 Admissions Open — Start Learning Professional Skills Today!
+ <span> Join LWS Skills Academy →</span>
+</div>
+
+<header class="navbar">
+ <div class="container nav-inner">
+  <a href="#" class="logo">
+   <span style="background:#050a18;border-radius:12px;padding:6px 10px;display:inline-flex"><img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy" style="height:46px;width:auto"></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#courses">Our Courses</a>
+   <a href="#about">About Us</a>
+   <a href="#why">Why Choose Us</a>
+   <a href="#contact" class="btn btn-primary">Join Our Community ↗</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-content reveal">
+   <div class="eyebrow"><span class="dot"></span> YOUR FUTURE STARTS HERE</div>
+   <h1>Learn Skills.<br>Build Your <span>Future.</span></h1>
+   <p class="hero-desc">
+    Learn a Professional Skill Alongside Your Degree.
+    Upgrade your skills, explore new opportunities and prepare yourself
+    for the digital world with LWS Skills Academy.
+   </p>
+   <div class="hero-actions">
+    <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener" class="btn btn-primary">Join WhatsApp Group ↗</a>
+    <a href="#courses" class="btn btn-outline">Explore Courses ↓</a>
+   </div>
+   <div class="hero-trust">
+    <div class="avatars">
+     <span>LS</span><span>WS</span><span>AI</span><span>+</span>
+    </div>
+    <div class="trust-text"><strong>800+ Students</strong><br>Learning and growing together</div>
+   </div>
+  </div>
+
+  <div class="hero-visual reveal">
+   <div class="visual-circle"></div>
+   <div class="dashboard">
+    <div class="dash-top">
+     <strong>My Learning Dashboard</strong>
+     <small>✦ LWS Academy</small>
+    </div>
+    <div class="dash-stat">
+     <small>Your Learning Journey</small>
+     <h2>Keep Growing! 🚀</h2>
+     <em>✦ Every skill brings new opportunities</em>
+     <div class="chart">
+      <i style="height:35%"></i>
+      <i style="height:52%"></i>
+      <i style="height:43%"></i>
+      <i style="height:70%"></i>
+      <i style="height:62%"></i>
+      <i style="height:88%"></i>
+      <i style="height:100%"></i>
+     </div>
+    </div>
+    <div class="dash-bottom">
+     <div class="dash-mini"><strong>800+</strong><small>Students</small></div>
+     <div class="dash-mini"><strong>300+</strong><small>Certified</small></div>
+    </div>
+   </div>
+   <div class="float-card one">
+    <div class="float-icon">🎓</div>
+    <div><strong>Professional Learning</strong><small>Skills for your future</small></div>
+   </div>
+   <div class="float-card two">
+    <div class="float-icon">💡</div>
+    <div><strong>Learn & Grow</strong><small>Build real-world skills</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-wrap">
+ <div class="container stats">
+  <div class="stat reveal"><h2>800+</h2><p>Students Enrolled</p></div>
+  <div class="stat reveal"><h2>300+</h2><p>Certified Students</p></div>
+  <div class="stat reveal"><h2>6+</h2><p>Professional Courses</p></div>
+  <div class="stat reveal"><h2>2+</h2><p>Months of Learning</p></div>
+ </div>
+</section>
+
+<!-- COURSES -->
+<section class="section" id="courses">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker">OUR LEARNING PROGRAMS</span>
+   <h2>Explore Skills That Shape Your Future</h2>
+   <p>Choose a professional skill, develop your expertise and take the next step towards your digital career.</p>
+  </div>
+
+  <div class="courses-grid">
+   <article class="course-card reveal">
+    <div class="course-art art-blue"><img src="assets/course-web.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="symbol">💻</span></div>
+    <div class="course-body">
+     <span class="course-tag">DEVELOPMENT</span>
+     <h3>Web Development</h3>
+     <p>Learn to build modern, responsive websites and turn your ideas into real digital experiences.</p>
+     <div class="course-bottom"><span>Professional Skill</span><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank">Join Course ↗</a></div>
+    </div>
+   </article>
+
+   <article class="course-card reveal">
+    <div class="course-art art-purple"><img src="assets/course-video.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="symbol">🎬</span></div>
+    <div class="course-body">
+     <span class="course-tag">CREATIVE SKILLS</span>
+     <h3>Video Editing</h3>
+     <p>Master video editing, storytelling and visual techniques for professional content creation.</p>
+     <div class="course-bottom"><span>Creative Skill</span><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank">Join Course ↗</a></div>
+    </div>
+   </article>
+
+   <article class="course-card reveal">
+    <div class="course-art art-orange"><img src="assets/course-web.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="symbol">🎨</span></div>
+    <div class="course-body">
+     <span class="course-tag">DESIGN</span>
+     <h3>Graphic Design</h3>
+     <p>Explore visual creativity and learn to create professional graphics and brand identities.</p>
+     <div class="course-bottom"><span>Creative Skill</span><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank">Join Course ↗</a></div>
+    </div>
+   </article>
+
+   <article class="course-card reveal">
+    <div class="course-art art-green"><img src="assets/hero-ai.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="symbol">⚡</span></div>
+    <div class="course-body">
+     <span class="course-tag">NEXT-GEN TECHNOLOGY</span>
+     <h3>Vibe Coding</h3>
+     <p>Discover AI-powered coding workflows and learn to turn your ideas into working applications.</p>
+     <div class="course-bottom"><span>AI & Technology</span><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank">Join Course ↗</a></div>
+    </div>
+   </article>
+
+   <article class="course-card reveal">
+    <div class="course-art art-pink"><img src="assets/course-video.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="symbol">📈</span></div>
+    <div class="course-body">
+     <span class="course-tag">DIGITAL MARKETING</span>
+     <h3>SEO</h3>
+     <p>Understand search engines, keyword research and strategies to improve website visibility.</p>
+     <div class="course-bottom"><span>Marketing Skill</span><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank">Join Course ↗</a></div>
+    </div>
+   </article>
+
+   <article class="course-card reveal">
+    <div class="course-art art-yellow"><img src="assets/hero-ai.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span class="symbol">🤖</span></div>
+    <div class="course-body">
+     <span class="course-tag">ARTIFICIAL INTELLIGENCE</span>
+     <h3>AI Tools & More</h3>
+     <p>Discover modern AI tools and learn how to use intelligent technology in your daily workflow.</p>
+     <div class="course-bottom"><span>Future Skill</span><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank">Join Course ↗</a></div>
+    </div>
+   </article>
+  </div>
+  <div class="more-courses reveal">And more exciting professional skills coming soon!</div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-soft" id="about">
+ <div class="container about-grid">
+  <div class="about-visual reveal">
+   <div class="about-badge a"><b>800+</b><small>Students Learning</small></div>
+   <div class="about-icon">🎓</div>
+   <div class="about-badge b"><b>300+</b><small>Certified Students</small></div>
+  </div>
+  <div class="about-content reveal">
+   <span class="kicker">ABOUT LWS SKILLS ACADEMY</span>
+   <h2>Your Degree Is Important. Your Skills Make You Different.</h2>
+   <p>
+    At LWS Skills Academy, we believe that learning should go beyond textbooks.
+    Our mission is to help students develop practical professional skills
+    alongside their academic education, preparing them for a world full of opportunities.
+   </p>
+   <div class="features">
+    <div class="feature"><div class="feature-icon">✓</div><div><strong>Learn Alongside Your Degree</strong><small>Develop skills without leaving your studies.</small></div></div>
+    <div class="feature"><div class="feature-icon">✦</div><div><strong>Modern Skills</strong><small>Explore relevant digital technologies.</small></div></div>
+    <div class="feature"><div class="feature-icon">◎</div><div><strong>Student Community</strong><small>Learn and grow with fellow students.</small></div></div>
+    <div class="feature"><div class="feature-icon">🏆</div><div><strong>Certification</strong><small>Get recognized for your learning achievements.</small></div></div>
+   </div>
+   <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" class="btn btn-primary">Become a Student ↗</a>
+  </div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker">HOW IT WORKS</span>
+   <h2>Start Your Learning Journey in 3 Steps</h2>
+   <p>Getting started is simple. Connect with us, choose your skill and begin your journey.</p>
+  </div>
+  <div class="steps">
+   <div class="step reveal">
+    <span class="step-number">01 / FIRST STEP</span>
+    <div class="step-icon">📱</div>
+    <h3>Join Our Community</h3>
+    <p>Connect with LWS Skills Academy through our official WhatsApp group and stay updated with learning opportunities.</p>
+   </div>
+   <div class="step reveal">
+    <span class="step-number">02 / SECOND STEP</span>
+    <div class="step-icon">🎯</div>
+    <h3>Choose Your Skill</h3>
+    <p>Explore our professional courses and select the skill that matches your interests and career goals.</p>
+   </div>
+   <div class="step reveal">
+    <span class="step-number">03 / THIRD STEP</span>
+    <div class="step-icon">🚀</div>
+    <h3>Learn & Grow</h3>
+    <p>Start developing your skills, improve your knowledge and work towards your professional future.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-soft" id="why">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="kicker">WHY LWS SKILLS ACADEMY</span>
+   <h2>More Than Just Learning</h2>
+   <p>We want students to build confidence, discover their potential and prepare for tomorrow's opportunities.</p>
+  </div>
+  <div class="why-grid">
+   <div class="why-card reveal"><div class="why-icon">🎓</div><h3>Study & Skill Together</h3><p>Build professional abilities while continuing your academic degree.</p></div>
+   <div class="why-card reveal"><div class="why-icon">💡</div><h3>Future-Ready Skills</h3><p>Explore modern digital skills that are relevant in today's changing world.</p></div>
+   <div class="why-card reveal"><div class="why-icon">👥</div><h3>Growing Community</h3><p>Become part of a learning community of students with similar ambitions.</p></div>
+   <div class="why-card reveal"><div class="why-icon">🛠️</div><h3>Practical Learning</h3><p>Focus on developing useful abilities and understanding real-world applications.</p></div>
+   <div class="why-card reveal"><div class="why-icon">🏅</div><h3>Learning Recognition</h3><p>Celebrate your learning journey with certification for eligible students.</p></div>
+   <div class="why-card reveal"><div class="why-icon">🌟</div><h3>Personal Growth</h3><p>Improve your confidence, creativity and professional mindset.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+ <div class="container">
+  <div class="cta reveal">
+   <h2>Your Future Doesn't Wait.<br>Start Learning Today!</h2>
+   <p>Join 800+ students who are developing professional skills with LWS Skills Academy. Your next opportunity starts with learning something new.</p>
+   <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener" class="btn">Join Our WhatsApp Group ↗</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <div class="footer-logo">
+     <img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy" style="height:56px;width:auto">
+    </div>
+    <p class="footer-about">Learn a Professional Skill Alongside Your Degree. Discover your potential and build a brighter future with professional digital skills.</p>
+   </div>
+   <div>
+    <h4>Quick Links</h4>
+    <div class="footer-links">
+     <a href="#home">Home</a>
+     <a href="#about">About Us</a>
+     <a href="#courses">Our Courses</a>
+     <a href="#why">Why Choose Us</a>
+    </div>
+   </div>
+   <div>
+    <h4>Our Courses</h4>
+    <div class="footer-links">
+     <a href="#courses">Web Development</a>
+     <a href="#courses">Video Editing</a>
+     <a href="#courses">Graphic Design</a>
+     <a href="#courses">Vibe Coding</a>
+     <a href="#courses">SEO & AI Tools</a>
+    </div>
+   </div>
+   <div>
+    <h4>Get Connected</h4>
+    <div class="footer-links">
+     <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank">WhatsApp Community ↗</a>
+     <a href="#contact">Join LWS Academy</a>
+     <a href="#courses">Explore Learning</a>
+    </div>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> LWS Skills Academy. All Rights Reserved.</span>
+   <span>Learn Today. Lead Tomorrow. ✦</span>
+  </div>
+ </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener" aria-label="Join WhatsApp group">
+ <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.74 3 15.82c0 2.3.62 4.55 1.8 6.52L3 29l6.88-1.78a13.2 13.2 0 0 0 6.12 1.5h.01c7.17 0 13-5.74 13-12.82C29 8.74 23.17 3 16 3zm0 23.55c-1.88 0-3.73-.5-5.34-1.46l-.38-.22-4.08 1.06 1.09-3.96-.25-.4a10.62 10.62 0 0 1-1.65-5.75C5.39 9.98 10.15 5.3 16 5.3s10.61 4.68 10.61 10.52S21.85 26.55 16 26.55zm5.83-7.88c-.32-.16-1.91-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.33-.16-1.37-.5-2.61-1.59-.97-.85-1.62-1.9-1.81-2.22-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.74-1-2.39-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.1 1.33 3.31c.16.21 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.24 1.49.21 2.05.13.63-.1 1.91-.77 2.18-1.51.27-.75.27-1.38.19-1.52-.08-.13-.3-.21-.62-.37z"/></svg>
+</a>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+ const opened=navLinks.classList.toggle('active');
+ menuBtn.textContent=opened?'✕':'☰';
+ menuBtn.setAttribute('aria-expanded',opened);
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('active');
+  menuBtn.textContent='☰';
+  menuBtn.setAttribute('aria-expanded','false');
+ });
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
