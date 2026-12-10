@@ -371,12 +371,12 @@ const FIELDS=[
   ['link','youtube_link','YouTube Channel Link','https://www.youtube.com/@sigmapackofficial']]}
 ];
 const DEFAULT_COURSES=[
- {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.'},
- {icon:'clapper',title:'Video Editing',sub:'Edit videos that get watched',img:'assets/course-video2.webp',desc:'Cut, caption and polish videos for YouTube, Reels and clients with professional, practical workflows.'},
- {icon:'palette',title:'Graphic Design',sub:'Design that stands out',img:'assets/course-design2.webp',desc:'Posters, brands and social media creatives — from design basics to portfolio-ready pieces.'},
- {icon:'bot',title:'Vibe Coding',sub:'Build with AI, fast',img:'assets/course-ai2.webp',desc:'Use AI coding tools to build real websites and apps, even if you are starting from zero.'},
- {icon:'trend',title:'SEO',sub:'Rank on Google',img:'assets/course-ai2.webp',desc:'Keyword research, on-page SEO and content strategy that helps websites get found and grow.'},
- {icon:'spark',title:'AI Tools & More',sub:'Many more courses inside',img:'assets/course-ai2.webp',desc:'AI tools, freelancing skills and new courses added regularly — see the full list in the group.'}];
+ {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.',fee:8000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
+ {icon:'clapper',title:'Video Editing',sub:'Edit videos that get watched',img:'assets/course-video2.webp',desc:'Cut, caption and polish videos for YouTube, Reels and clients with professional, practical workflows.',fee:6000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
+ {icon:'palette',title:'Graphic Design',sub:'Design that stands out',img:'assets/course-design2.webp',desc:'Posters, brands and social media creatives — from design basics to portfolio-ready pieces.',fee:6000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
+ {icon:'bot',title:'Vibe Coding',sub:'Build with AI, fast',img:'assets/course-ai2.webp',desc:'Use AI coding tools to build real websites and apps, even if you are starting from zero.',fee:8000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
+ {icon:'trend',title:'SEO',sub:'Rank on Google',img:'assets/course-ai2.webp',desc:'Keyword research, on-page SEO and content strategy that helps websites get found and grow.',fee:5000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
+ {icon:'spark',title:'AI Tools & More',sub:'Many more courses inside',img:'assets/course-ai2.webp',desc:'AI tools, freelancing skills and new courses added regularly — see the full list in the group.',fee:5000,duration:'',instructions:'Dummy fee — change in Admin → Courses'}];
 const ICONS={
  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  analytics:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -738,7 +738,7 @@ function renderCourses(){
    '<label style="cursor:pointer;color:var(--gold)">Upload course image<input type="file" accept="image/*" class="hidden" onchange="uploadCourseImg(this,'+i+')"></label>'+
    (c.img?'<img class="thumb" src="'+esc(c.img)+'" alt="">':'')+
    '<label>Description (What you will build)</label><textarea rows="3" data-ci="'+i+'" data-cf="desc">'+esc(c.desc)+'</textarea>'+
-   '<label>Course Fee (PKR) — leave blank to show “Fee: ask on WhatsApp”</label><input type="number" min="0" step="1" data-ci="'+i+'" data-cf="fee" value="'+esc(c.fee||'')+'" placeholder="e.g. 5000">'+
+   '<label>Course Fee (PKR) — dummy fees are pre-filled, change to your real fee; leave blank to show “Fee: ask on WhatsApp”</label><input type="number" min="0" step="1" data-ci="'+i+'" data-cf="fee" value="'+esc(c.fee||'')+'" placeholder="e.g. 5000">'+
    '<label>Duration</label><input data-ci="'+i+'" data-cf="duration" value="'+esc(c.duration||'')+'" placeholder="e.g. 6 weeks">'+
    '<label>Payment Instructions (shown for this course)</label><textarea rows="2" data-ci="'+i+'" data-cf="instructions">'+esc(c.instructions||'')+'</textarea></div>').join('');
 }
