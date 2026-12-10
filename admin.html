@@ -192,16 +192,16 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
           <button class="btn btn-outline" onclick="exportJSON()">Export</button>
         </div></div>
         <div class="grid2">
-          <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views recorded in this browser.</p><div class="chart" id="dashChart"></div></div>
+          <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views from all visitors (backend).</p><div class="chart" id="dashChart"></div></div>
           <div class="card"><h2>Recent Students</h2><p class="sub">Latest students added to your records.</p><div id="recentStudents"></div>
             <div class="row"><button class="btn btn-outline btn-sm" onclick="showTab('students')">View All Students</button></div></div>
         </div>
-        <div class="note"><b>How it works:</b> Changes you save here appear on the website <b>in this browser</b> instantly. Use <b>Export</b> to back up your changes. To make changes live for <b>all visitors</b>, send the exported file to Muse to publish it.</div>
+        <div class="note"><b>Backend connected:</b> Registrations, students, analytics and website content sync across all devices. Changes you save here go live for all visitors. Use <b>Export</b> for a backup.</div>
       </section>
 
       <!-- ANALYTICS -->
       <section class="tabpage" id="tab-analytics">
-        <div class="note">Analytics are stored in this browser only until a backend is connected.</div>
+        <div class="note">Analytics from all visitors, synced via the backend.</div>
         <div class="stats" id="anaStats"></div>
         <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views.</p><div class="chart" id="anaChart"></div></div>
         <div class="grid2">
@@ -213,7 +213,7 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
       <!-- STUDENTS -->
       <section class="tabpage" id="tab-students">
         <div class="stats" id="stuStats"></div>
-        <div class="note">Your public site stats show <b>800+ students</b> and <b>300+ certified</b>. The records below are the students you add here in this browser — add each new admission to keep your own list up to date.</div>
+        <div class="note">Your public site stats show <b>800+ students</b> and <b>300+ certified</b>. Records below sync across all devices via the backend.</div>
         <div class="card">
           <h2>Students</h2><p class="sub">Add, edit, search and export your student records.</p>
           <div class="toolbar" style="margin-top:16px">
@@ -234,7 +234,7 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
       <!-- REGISTRATIONS -->
       <section class="tabpage" id="tab-registrations">
         <div class="stats" id="regStats"></div>
-        <div class="note">Online registration submissions from the website form. Approve a registration to move the student to <b>Learning</b> status. Submissions are stored in this browser only until a backend is connected.</div>
+        <div class="note">Online registration submissions from the website form. Approve a registration to move the student to <b>Learning</b> status. Submissions sync from every device via the backend.</div>
         <div class="card">
           <h2>Registration Submissions</h2><p class="sub">Review, approve or reject new online registrations.</p>
           <div class="toolbar" style="margin-top:16px">
@@ -502,7 +502,7 @@ function renderAnalytics(){
     statCard('courses',courseClickTotal,'Course Clicks')+
     statCard('target',finderTotal,'Finder Uses');
   document.getElementById('anaChart').innerHTML=chartHTML();
-  document.getElementById('anaCourses').innerHTML=rankList(a.courseClicks,'No course clicks recorded yet. They will appear here as visitors browse the site in this browser.');
+  document.getElementById('anaCourses').innerHTML=rankList(a.courseClicks,'No course clicks recorded yet. They will appear here as visitors browse the site.');
   document.getElementById('anaFinder').innerHTML=rankList(a.finder,'No course finder interests recorded yet.');
 }
 /* Students CRUD */
@@ -530,7 +530,7 @@ function renderStudents(){
     if(q&&!((x.name||'')+' '+(x.phone||'')+' '+(x.notes||'')+' '+(x.course||'')).toLowerCase().includes(q))return false;
     return true;});
   const list=document.getElementById('stuList');
-  if(!s.length){list.innerHTML='<p class="empty">No students yet. Tap <b style="color:var(--gold)">Add Student</b> to add your first admission — name, WhatsApp number, course and status. Your records are saved in this browser; use Export CSV for a backup.</p>';return}
+  if(!s.length){list.innerHTML='<p class="empty">No students yet. Tap <b style="color:var(--gold)">Add Student</b> to add your first admission — name, WhatsApp number, course and status. Records sync across devices; use Export CSV for a backup.</p>';return}
   if(!rows.length){list.innerHTML='<p class="empty">No students match your search or filters.</p>';return}
   list.innerHTML='<div class="tblwrap"><table><thead><tr><th>Name</th><th>Phone / WhatsApp</th><th>Course</th><th>Status</th><th>Joined</th><th>Notes</th><th>Actions</th></tr></thead><tbody>'+
     rows.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.phone||'—')+'</td><td>'+esc(x.course||'—')+'</td><td><span class="badge b-'+esc(x.status||'Learning')+'">'+esc(x.status||'Learning')+'</span></td><td>'+esc(x.joined||'—')+'</td><td>'+esc(x.notes||'—')+'</td><td><span class="acts"><button class="btn btn-outline btn-sm" onclick="openStudentForm(\''+x.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="deleteStudent(\''+x.id+'\')">Delete</button></span></td></tr>').join('')+
@@ -609,7 +609,7 @@ function renderRegistrations(){
     if(q&&!((r.name||'')+' '+(r.phone||'')+' '+(r.email||'')+' '+(r.city||'')+' '+(r.course||'')).toLowerCase().includes(q))return false;
     return true;}).slice().reverse();
   const list=document.getElementById('regList');
-  if(!regs.length){list.innerHTML='<p class="empty">No registration submissions yet. When a student submits the Online Registration form on the website (in this browser), it will appear here for approval.</p>';return}
+  if(!regs.length){list.innerHTML='<p class="empty">No registration submissions yet. When a student submits the Online Registration form on the website, it will appear here for approval.</p>';return}
   if(!rows.length){list.innerHTML='<p class="empty">No registrations match your search or filter.</p>';return}
   list.innerHTML='<div class="tblwrap"><table><thead><tr><th>Name</th><th>WhatsApp</th><th>Course</th><th>City</th><th>Status</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>'+
     rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b><br><small style="color:var(--muted)">'+esc(r.email||'')+'</small></td><td>'+esc(r.phone||'—')+'</td><td>'+esc(r.course||'—')+'</td><td>'+esc(r.city||'—')+'</td><td><span class="badge b-'+esc(r.status||'Pending')+'">'+esc(r.status||'Pending')+'</span></td><td>'+esc((r.submittedAt||'').slice(0,10)||'—')+'</td><td><span class="acts"><button class="btn btn-outline btn-sm" onclick="viewReg(\''+r.id+'\')">View</button>'+
@@ -731,4 +731,107 @@ function resetAll(){if(!confirm('Reset all website content changes to default? S
 function renderAll(){buildNav();renderGroups();renderCourses();renderDashboard();renderAnalytics();renderStudents();renderRegistrations();}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 buildNav();
-</script></body></html>
+</script>
+<script>
+/* Backend sync layer (registrations/students/analytics/CMS across devices) */
+(function(){
+  var API='https://lws-api-chi.vercel.app/api';
+  var token=localStorage.getItem('lws_admin_token')||'';
+  function api(path,method,body){return fetch(API+path,{method:method||'GET',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+    body:body?JSON.stringify(body):undefined}).then(function(r){
+      return r.json().catch(function(){return{}}).then(function(d){
+        if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;});});}
+  var snapStu=null, snapReg=null, syncing=false;
+  function mapStu(x){return Object.assign({},x,{joined:x.joined||(x.createdAt||'').slice(0,10),
+    submittedAt:x.createdAt||x.submittedAt||''});}
+  function mapReg(x){var r=mapStu(x);
+    r.status=x.status==='Pending'?'Pending':x.status==='Rejected'?'Rejected':'Approved';return r;}
+  function snapshot(){snapStu=JSON.stringify(students());snapReg=JSON.stringify(registrations());}
+  window.syncFromServer=async function(){
+    if(!token)return;
+    try{
+      var d1=await api('/admin/students');
+      localStorage.setItem(STUKEY,JSON.stringify((d1.students||[]).map(mapStu)));
+      var d2=await api('/admin/registrations');
+      localStorage.setItem(REGKEY,JSON.stringify((d2.registrations||[]).map(mapReg)));
+      var d3=await api('/admin/analytics');
+      var views={};(d3.days||[]).forEach(function(d){views[d.date]=d.views||0;});
+      localStorage.setItem(ANAKEY,JSON.stringify({views:views,
+        whatsappClicks:(d3.totals||{}).whatsapp||0,
+        courseClicks:(d3.totals||{}).courseClicks||{},
+        finder:(d3.totals||{}).finder||{},
+        totalViews:(d3.totals||{}).views||0}));
+      var d4=await api('/admin/cms');
+      if(d4.cms&&Object.keys(d4.cms).length){cms=normalize(d4.cms);
+        localStorage.setItem(KEY,JSON.stringify(cms));}
+      snapshot();renderAll();buildNav();
+    }catch(e){console.warn('sync',e);}
+  };
+  async function pushDiffs(){
+    if(!token||syncing||snapStu===null)return;syncing=true;
+    try{
+      var prevS=JSON.parse(snapStu),curS=students();
+      var prevIds={},curIds={};
+      prevS.forEach(function(x){prevIds[x.id]=x;});curS.forEach(function(x){curIds[x.id]=x;});
+      for(var i=0;i<prevS.length;i++)if(!curIds[prevS[i].id])
+        await api('/admin/students?id='+encodeURIComponent(prevS[i].id),'DELETE').catch(function(){});
+      for(var j=0;j<curS.length;j++){var c=curS[j],pv=prevIds[c.id];
+        if(!pv){var r=await api('/admin/students','POST',c).catch(function(){return null;});
+          if(r&&r.student){var all=students();var k=all.findIndex(function(x){return String(x.id)===String(c.id)});
+            if(k>-1){all[k]=mapStu(r.student);localStorage.setItem(STUKEY,JSON.stringify(all));}}}
+        else if(JSON.stringify(pv)!==JSON.stringify(c))
+          await api('/admin/students','PATCH',c).catch(function(){});}
+      var prevR=JSON.parse(snapReg),curR=registrations();
+      var prevRIds={};prevR.forEach(function(x){prevRIds[x.id]=x;});
+      for(var m=0;m<curR.length;m++){var cr=curR[m],pr=prevRIds[cr.id];
+        if(pr&&pr.status!==cr.status){
+          if(cr.status==='Approved')await api('/admin/registrations','PATCH',{id:cr.id,action:'approve'}).catch(function(){});
+          else if(cr.status==='Rejected')await api('/admin/registrations','PATCH',{id:cr.id,action:'reject'}).catch(function(){});}}
+      var curRIds={};curR.forEach(function(x){curRIds[x.id]=1;});
+      for(var n=0;n<prevR.length;n++)if(!curRIds[prevR[n].id])
+        await api('/admin/registrations?id='+encodeURIComponent(prevR[n].id),'DELETE').catch(function(){});
+      snapshot();
+    }catch(e){console.warn('push',e);}
+    syncing=false;
+  }
+  var _saveStudents=saveStudents,_saveRegs=saveRegistrations;
+  saveStudents=function(s){_saveStudents(s);pushDiffs();};
+  saveRegistrations=function(s){_saveRegs(s);pushDiffs();};
+  var _saveAll=saveAll;
+  saveAll=function(show){_saveAll(show);
+    if(token)api('/admin/cms','PUT',{cms:cms}).then(function(){
+      if(show!==false)toast('Saved & live for all visitors');}).catch(function(){
+      toast('Saved in this browser — backend sync failed');});};
+  var _login=login;
+  login=async function(){
+    var un=document.getElementById('un').value.trim(),pw=document.getElementById('pw').value;
+    var err=document.getElementById('loginErr');
+    if(!un||!pw){err.textContent='Please enter both username and password.';return}
+    try{
+      var d=await fetch(API+'/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({username:un,password:pw})}).then(function(r){
+          return r.json().catch(function(){return{}}).then(function(x){
+            if(!r.ok)throw new Error(x.error||'Login failed');return x;});});
+      token=d.token;localStorage.setItem('lws_admin_token',token);
+      err.textContent='';
+      document.getElementById('loginWrap').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      renderAll();showTab('dashboard');syncFromServer();
+    }catch(e){
+      if(/Wrong/.test(e.message)){err.textContent='Wrong username or password. Try again.';return;}
+      _login(); /* offline fallback */
+    }
+  };
+  var _logout=logout;
+  logout=function(){token='';localStorage.removeItem('lws_admin_token');_logout();};
+  var _changeLogin=changeLogin;
+  changeLogin=async function(){
+    var un=document.getElementById('newUn').value.trim(),pw=document.getElementById('newPw').value.trim();
+    if(token&&(un||pw)){try{await api('/admin/settings','PATCH',{username:un||undefined,password:pw||undefined});}
+      catch(e){toast(e.message);return;}}
+    _changeLogin();
+  };
+})();
+</script>
+</body></html>

@@ -1247,7 +1247,7 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 
 <script>
-/* Online registration -> localStorage (browser only until backend) */
+/* Online registration -> backend API (localStorage offline fallback) */
 (function(){
   var form=document.getElementById('regForm'); if(!form) return;
   function load(k){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch(e){return[]}}
@@ -1274,12 +1274,32 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     if(!edu) return fail('Please select your education.');
     if(pass.length<6) return fail('Password must be at least 6 characters.');
     if(pass!==pass2) return fail('Passwords do not match. Please try again.');
+    err.textContent='';
+    var btn=document.getElementById('regSubmit'); btn.disabled=true; btn.textContent='Submitting...';
+    try{
+      var resp=await fetch('https://lws-api-chi.vercel.app/api/register',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:name,phone:phone,email:email,course:course,city:city,education:edu,password:pass})});
+      var data=await resp.json().catch(function(){return{}});
+      if(resp.ok&&data.student){
+        try{localStorage.setItem('lws_student_token',data.token||'');
+          var _st=load('lws_students_v1');_st.push(Object.assign({},data.student,{joined:(data.student.createdAt||'').slice(0,10)}));
+          save('lws_students_v1',_st);}catch(e){}
+        form.style.display='none';
+        document.getElementById('regSuccessText').textContent=
+          'Welcome, '+name+'! You are registered for '+course+'. Your student account is ready.';
+        document.getElementById('regSuccess').style.display='block';
+        document.getElementById('regSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+      if(resp.status===409||resp.status===400){btn.disabled=false;btn.textContent='Submit Registration \u203a';
+        return fail(data.error||'Registration failed. Please check your details.');}
+      throw new Error('api');
+    }catch(e){/* offline fallback below */}
     var regs=load('lws_registrations_v1'), students=load('lws_students_v1');
     var digits=phone.replace(/\D/g,'');
     var dup=students.some(function(s){return (s.email&&s.email.toLowerCase()===email)||(s.phone&&s.phone.replace(/\D/g,'')===digits)});
-    if(dup) return fail('This WhatsApp number or email is already registered. Please use Student Login.');
-    err.textContent='';
-    var btn=document.getElementById('regSubmit'); btn.disabled=true; btn.textContent='Submitting...';
+    if(dup){btn.disabled=false;btn.textContent='Submit Registration \u203a';
+      return fail('This WhatsApp number or email is already registered. Please use Student Login.');}
     var id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
     var pwHash=await hash(pass);
     var today=new Date().toISOString().slice(0,10);
@@ -1349,5 +1369,36 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 .foot-stats>div{min-width:0;overflow-wrap:anywhere}
 @media(max-width:560px){.foot-stats{gap:10px;padding:14px 12px}.foot-stats .n{font-size:22px}.foot-stats .l{font-size:11px}}
 </style>
+
+<script>
+/* Backend sync: CMS + analytics */
+(function(){
+  var API='https://lws-api-chi.vercel.app/api';
+  function applyCms(cms){try{
+    if(cms.texts)Object.keys(cms.texts).forEach(function(k){
+      document.querySelectorAll('[data-cms-text="'+k+'"]').forEach(function(el){el.innerHTML=cms.texts[k];});});
+    if(cms.images)Object.keys(cms.images).forEach(function(k){
+      document.querySelectorAll('[data-cms-img="'+k+'"]').forEach(function(el){el.src=cms.images[k];});});
+    if(cms.links)Object.keys(cms.links).forEach(function(k){
+      document.querySelectorAll('[data-cms-link="'+k+'"]').forEach(function(el){el.href=cms.links[k];});});
+    if(cms.courses&&cms.courses.length&&window.renderCourses){
+      window.renderCourses(cms.courses.map(function(c){return[c.icon||'code',c.title,c.sub,c.img,c.desc];}));
+      document.querySelectorAll('#courseGrid .reveal').forEach(function(el){el.classList.add('in');});}
+    localStorage.setItem('lws_cms_v1',JSON.stringify(cms));
+  }catch(e){}}
+  fetch(API+'/cms').then(function(r){return r.json()}).then(function(d){
+    if(d&&d.cms&&Object.keys(d.cms).length)applyCms(d.cms);}).catch(function(){});
+  function track(type,extra){try{fetch(API+'/track',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({type:type},extra||{})),keepalive:true}).catch(function(){});}catch(e){}}
+  track('view');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('a,button');if(!t)return;
+    if(t.tagName==='A'&&/whatsapp\.com|chat\.whatsapp/.test(t.href||''))track('whatsapp');
+    var course=t.closest('.course');
+    if(course){var h=course.querySelector('h3');track('course',{course:h?h.textContent.trim():'Course'});}
+    if(t.classList&&t.classList.contains('tile'))track('finder',{interest:t.textContent.trim()});
+  },true);
+})();
+</script>
 </body>
 </html>

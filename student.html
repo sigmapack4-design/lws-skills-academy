@@ -344,4 +344,73 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 #linkYoutube{background:linear-gradient(135deg,#FF0000,#CC0000);color:#fff}
 #linkGroup svg,#linkChannel svg,#linkYoutube svg{color:#fff}
 </style>
+
+<script>
+/* Backend sync: student login/profile/certificate from server */
+(function(){
+  var API='https://lws-api-chi.vercel.app/api';
+  var token=localStorage.getItem('lws_student_token')||'';
+  function api(path,method,body){return fetch(API+path,{method:method||'GET',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+    body:body?JSON.stringify(body):undefined}).then(function(r){
+      return r.json().catch(function(){return{}}).then(function(d){
+        if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;});});}
+  function cacheMe(st){var all=load(STUKEY);
+    var i=all.findIndex(function(x){return String(x.id)===String(st.id)});
+    var rec=Object.assign({},st,{joined:st.joined||(st.createdAt||'').slice(0,10)});
+    if(i>-1)all[i]=Object.assign({},all[i],rec);else all.push(rec);
+    save(STUKEY,all);return rec;}
+  var _login=login;
+  login=async function(){
+    var id=document.getElementById('loginId').value,pw=document.getElementById('loginPw').value;
+    var err=document.getElementById('loginErr');
+    if(!id.trim()||!pw){err.textContent='Please enter your WhatsApp number / email and password.';return}
+    try{
+      var d=await fetch(API+'/student/login',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({login:id.trim(),password:pw})}).then(function(r){
+          return r.json().catch(function(){return{}}).then(function(x){
+            if(!r.ok)throw new Error(x.error||'Login failed');return x;});});
+      token=d.token;localStorage.setItem('lws_student_token',token);
+      err.textContent='';me=cacheMe(d.student);
+      sessionStorage.setItem(SESKEY,String(me.id));showDash();
+      api('/student/me').then(function(x){if(x.student){me=cacheMe(x.student);render();}}).catch(function(){});
+    }catch(e){
+      if(/Wrong|not approved/.test(e.message)){err.textContent=e.message;return;}
+      _login();
+    }
+  };
+  var _logout=logout;
+  logout=function(){token='';localStorage.removeItem('lws_student_token');_logout();};
+  var _saveProfile=saveProfile;
+  saveProfile=function(){_saveProfile();
+    if(token)api('/student/me','PATCH',{name:me.name,city:me.city})
+      .then(function(){toast('Profile saved & synced');}).catch(function(){});};
+  var _changePassword=changePassword;
+  changePassword=async function(){
+    var p1=document.getElementById('newPass').value,p2=document.getElementById('newPass2').value;
+    if(token){
+      if(p1.length<6)return toast('Password must be at least 6 characters');
+      if(p1!==p2)return toast('Passwords do not match');
+      var cur=prompt('Enter your current password to confirm:');
+      if(cur===null)return;
+      try{await api('/student/me','PATCH',{currentPassword:cur,newPassword:p1});
+        document.getElementById('newPass').value='';document.getElementById('newPass2').value='';
+        toast('Password changed & synced');return;
+      }catch(e){toast(e.message);return;}
+    }
+    _changePassword();
+  };
+  /* restore server session */
+  if(token){api('/student/me').then(function(x){
+    if(x.student){me=cacheMe(x.student);sessionStorage.setItem(SESKEY,String(me.id));showDash();}
+  }).catch(function(){});}
+  /* CMS links from backend */
+  fetch(API+'/cms').then(function(r){return r.json()}).then(function(d){
+    var L=d&&d.cms&&d.cms.links;if(!L)return;
+    if(L.group_link){document.getElementById('linkGroup').href=L.group_link;document.getElementById('footGroup').href=L.group_link;}
+    if(L.channel_link){document.getElementById('linkChannel').href=L.channel_link;document.getElementById('footChannel').href=L.channel_link;}
+    if(L.youtube_link){document.getElementById('linkYoutube').href=L.youtube_link;document.getElementById('footYoutube').href=L.youtube_link;}
+  }).catch(function(){});
+})();
+</script>
 </body></html>
