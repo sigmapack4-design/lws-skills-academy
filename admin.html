@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LWS Admin Panel</title><link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1128;--panel:#101A33;--gold:#FFB400;--gold2:#FFC933;--muted:#9AA3B8;--line:rgba(255,180,0,.25)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:var(--navy);color:#fff;line-height:1.55}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif}.wrap{max-width:980px;margin:0 auto;padding:24px 18px 90px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}header img{height:56px}
+header h1{font-size:26px}header h1 span{color:var(--gold)}
+.note{background:rgba(255,180,0,.08);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:#E8D9B0;font-size:14px;margin:16px 0 24px}
+.card{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--gold);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 20px 44px -18px rgba(0,0,0,.7)}
+.card h2{font-size:19px;margin-bottom:16px;color:var(--gold)}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.04em}
+input,textarea,select{width:100%;background:#0B1428;border:1px solid rgba(255,255,255,.16);border-radius:11px;color:#fff;padding:12px 14px;font-family:inherit;font-size:15px}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,180,0,.2)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;padding:13px 24px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-size:15px;transition:.25s}
+.btn-gold{background:linear-gradient(92deg,var(--gold),var(--gold2));color:#0B1430;box-shadow:0 10px 28px -8px rgba(255,180,0,.6)}
+.btn-gold:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn-outline{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn-red{border-color:#DC2626;color:#F87171;background:transparent}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:9px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.course-item{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;margin-bottom:16px;background:#0D1730}
+.course-item h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.thumb{height:70px;border-radius:10px;margin-top:10px;object-fit:cover}
+#login{max-width:420px;margin:12vh auto;text-align:center}
+#login img{height:84px;margin-bottom:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#0B1430;font-weight:800;padding:14px 26px;border-radius:999px;transition:.4s;z-index:99;box-shadow:0 18px 40px rgba(255,180,0,.5)}
+.toast.show{transform:translateX(-50%)}
+.hidden{display:none}
+@media(max-width:640px){.row .btn{flex:1;justify-content:center}}
+</style></head><body>
+<div class="wrap">
+  <div id="login" class="card">
+    <img src="assets/lws-logo-transparent.png" alt="LWS">
+    <h1>LWS <span>Admin Panel</span></h1>
+    <p style="color:var(--muted);margin:10px 0 6px">Enter password to edit your website.</p>
+    <label style="text-align:left">Password</label>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+    <div class="row"><button class="btn btn-gold" style="flex:1;justify-content:center" onclick="login()">Login</button></div>
+    <p id="loginErr" style="color:#F87171;margin-top:12px;font-size:14px"></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <header><img src="assets/lws-logo-transparent.png" alt="LWS"><h1>LWS <span>Admin Panel</span></h1></header>
+    <div class="note"><b>How it works:</b> Changes you save here appear on the website <b>in this browser</b> instantly. Use <b>Export JSON</b> to back up your changes. To make changes live for <b>all visitors</b>, send the exported file to Muse to publish it.</div>
+    <div class="row" style="margin:0 0 22px">
+      <button class="btn btn-gold" onclick="saveAll()">Save Changes</button>
+      <a class="btn btn-outline" href="index.html" target="_blank">Preview Site</a>
+      <button class="btn btn-outline" onclick="exportJSON()">Export JSON</button>
+      <label class="btn btn-outline" style="margin:0;cursor:pointer">Import JSON<input type="file" accept=".json" class="hidden" onchange="importJSON(this)"></label>
+      <button class="btn btn-red" onclick="resetAll()">Reset to Default</button>
+    </div>
+    <div id="groups"></div>
+
+    <div class="card"><h2>Courses — Add / Edit / Delete</h2>
+      <div id="courseList"></div>
+      <button class="btn btn-gold" onclick="addCourse()">+ Add Course</button>
+    </div>
+
+    <div class="card"><h2>Password</h2>
+      <label>New password</label><input type="password" id="newPw" placeholder="New password">
+      <div class="row"><button class="btn btn-outline" onclick="changePw()">Change Password</button></div>
+    </div>
+    <div class="row"><button class="btn btn-gold" onclick="saveAll()">Save Changes</button><a class="btn btn-outline" href="index.html" target="_blank">Preview Site</a></div>
+  </div>
+</div>
+<div class="toast" id="toast">Saved</div>
+<script>
+const KEY='lws_cms_v1', PWKEY='lws_admin_pw';
+const FIELDS=[
+ {group:'Hero & Headings',items:[
+  ['text','hero_title','Hero Title (HTML allowed)','Master Skills.<br><span class="l2">Launch Career.</span><br><span class="l3">Go Digital.</span>'],
+  ['text','stats_title','Stats Heading','Real Impact. <span class="g">Real Numbers.</span>'],
+  ['text','milestones_title','Milestones Heading','Growing With <span class="g">Our Students</span>'],
+  ['text','process_title','Process Heading','How to Get<br><span class="g">Enrolled in LWS</span>'],
+  ['text','courses_title','Courses Heading','Skill Based <span class="g">Training Programs</span>'],
+  ['text','why_title','Why Heading','Why Choose <span class="g">LWS Skills Academy</span>'],
+  ['text','live_title','Live Classes Heading','Live Classes<br><span class="g">Every Single Day</span>'],
+  ['text','exp_title','Experiences Heading','See Real Students<br><span class="g">Experiences</span>'],
+  ['text','strip_title','Community Strip Heading','Stay one step ahead'],
+  ['text','final_title','Final CTA Heading','Your <span class="g">Digital Career</span><br>Starts Today.']]},
+ {group:'Founder & Certificate',items:[
+  ['text','founder_title','Founder Heading','A Message From <span class="g">Our Founder</span>'],
+  ['text','founder_quote','Founder Quote',''],
+  ['img','founder_img','Founder Photo','assets/ceo.webp'],
+  ['text','cert_title','Certificate Heading','Claim Your<br><span class="g">LWS Certificate</span>'],
+  ['img','certificate_img','Certificate Image','assets/certificate.webp'],
+  ['img','milestone1_img','Milestone Image','assets/students-group.webp']]},
+ {group:'Links',items:[
+  ['link','group_link','WhatsApp Group Link','https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk'],
+  ['link','channel_link','WhatsApp Channel Link','https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I']]}
+];
+const DEFAULT_COURSES=[
+ {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.'},
+ {icon:'clapper',title:'Video Editing',sub:'Edit videos that get watched',img:'assets/course-video2.webp',desc:'Cut, caption and polish videos for YouTube, Reels and clients with professional, practical workflows.'},
+ {icon:'palette',title:'Graphic Design',sub:'Design that stands out',img:'assets/course-design2.webp',desc:'Posters, brands and social media creatives — from design basics to portfolio-ready pieces.'},
+ {icon:'bot',title:'Vibe Coding',sub:'Build with AI, fast',img:'assets/course-ai2.webp',desc:'Use AI coding tools to build real websites and apps, even if you are starting from zero.'},
+ {icon:'trend',title:'SEO',sub:'Rank on Google',img:'assets/course-ai2.webp',desc:'Keyword research, on-page SEO and content strategy that helps websites get found and grow.'},
+ {icon:'spark',title:'AI Tools & More',sub:'Many more courses inside',img:'assets/course-ai2.webp',desc:'AI tools, freelancing skills and new courses added regularly — see the full list in the group.'}];
+let cms=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{texts:{},images:{},links:{},courses:null}}catch(e){return{texts:{},images:{},links:{},courses:null}}}
+async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function login(){
+  const stored=localStorage.getItem(PWKEY)||await hash('lwsadmin');
+  if(await hash(document.getElementById('pw').value)===stored){
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('panel').classList.remove('hidden');render();
+  }else document.getElementById('loginErr').textContent='Wrong password. Try again.';
+}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+async function changePw(){const v=document.getElementById('newPw').value.trim();if(v.length<4)return toast('Password too short');
+  localStorage.setItem(PWKEY,await hash(v));document.getElementById('newPw').value='';toast('Password changed');}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function render(){
+  document.getElementById('groups').innerHTML=FIELDS.map(g=>
+   '<div class="card"><h2>'+g.group+'</h2>'+g.items.map(([type,k,label,def])=>{
+     const store=type==='text'?cms.texts:type==='img'?cms.images:cms.links;
+     const val=store[k]!==undefined?store[k]:def;
+     let h='<label>'+label+'</label>';
+     if(type==='text'&&(k==='founder_quote'||val.length>90))h+='<textarea rows="4" data-type="'+type+'" data-key="'+k+'">'+esc(val)+'</textarea>';
+     else h+='<input data-type="'+type+'" data-key="'+k+'" value="'+esc(val)+'">';
+     if(type==='img')h+='<label style="cursor:pointer;color:var(--gold)">Upload image instead<input type="file" accept="image/*" class="hidden" onchange="uploadImg(this,\''+k+'\')"></label>'+(val?'<img class="thumb" src="'+esc(val)+'">':'');
+     return h;}).join('')+'</div>').join('');
+  renderCourses();
+}
+function courses(){return cms.courses&&cms.courses.length?cms.courses:JSON.parse(JSON.stringify(DEFAULT_COURSES))}
+function renderCourses(){
+  document.getElementById('courseList').innerHTML=courses().map((c,i)=>
+   '<div class="course-item"><h3>'+esc(c.title||'Course '+(i+1))+'<span>'+
+   '<button class="btn btn-outline btn-sm" onclick="moveCourse('+i+',-1)">↑</button> '+
+   '<button class="btn btn-outline btn-sm" onclick="moveCourse('+i+',1)">↓</button> '+
+   '<button class="btn btn-red btn-sm" onclick="delCourse('+i+')">Delete</button></span></h3>'+
+   '<label>Title</label><input data-ci="'+i+'" data-cf="title" value="'+esc(c.title)+'">'+
+   '<label>Subtitle</label><input data-ci="'+i+'" data-cf="sub" value="'+esc(c.sub)+'">'+
+   '<label>Icon</label><select data-ci="'+i+'" data-cf="icon">'+['code','clapper','palette','bot','trend','spark'].map(n=>'<option '+(c.icon===n?'selected':'')+'>'+n+'</option>').join('')+'</select>'+
+   '<label>Image URL</label><input data-ci="'+i+'" data-cf="img" value="'+esc(c.img)+'">'+
+   '<label style="cursor:pointer;color:var(--gold)">Upload course image<input type="file" accept="image/*" class="hidden" onchange="uploadCourseImg(this,'+i+')"></label>'+
+   (c.img?'<img class="thumb" src="'+esc(c.img)+'">':'')+
+   '<label>Description (What you will build)</label><textarea rows="3" data-ci="'+i+'" data-cf="desc">'+esc(c.desc)+'</textarea></div>').join('');
+}
+function collectCourses(){
+  const list=courses();
+  document.querySelectorAll('[data-ci]').forEach(el=>{list[+el.dataset.ci][el.dataset.cf]=el.value});
+  return list;
+}
+function addCourse(){cms.courses=collectCourses();cms.courses.push({icon:'spark',title:'New Course',sub:'Course subtitle',img:'assets/course-ai2.webp',desc:'What students will build in this course.'});renderCourses();toast('Course added — edit and Save');}
+function delCourse(i){cms.courses=collectCourses();cms.courses.splice(i,1);renderCourses();toast('Deleted — press Save');}
+function moveCourse(i,d){cms.courses=collectCourses();const j=i+d;if(j<0||j>=cms.courses.length)return;[cms.courses[i],cms.courses[j]]=[cms.courses[j],cms.courses[i]];renderCourses();}
+function compress(file,cb){
+  const img=new Image();img.onload=()=>{const s=Math.min(1,1000/img.width);
+    const cv=document.createElement('canvas');cv.width=img.width*s;cv.height=img.height*s;
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/webp',.8));};
+  img.src=URL.createObjectURL(file);
+}
+function uploadImg(input,key){if(!input.files[0])return;compress(input.files[0],url=>{cms.images[key]=url;saveAll(false);render();toast('Image uploaded & saved');});}
+function uploadCourseImg(input,i){if(!input.files[0])return;compress(input.files[0],url=>{cms.courses=collectCourses();cms.courses[i].img=url;saveAll(false);renderCourses();toast('Image uploaded & saved');});}
+function saveAll(show=true){
+  document.querySelectorAll('[data-type]').forEach(el=>{
+    const store=el.dataset.type==='text'?cms.texts:el.dataset.type==='img'?cms.images:cms.links;
+    if(el.value.trim())store[el.dataset.key]=el.value;
+  });
+  cms.courses=collectCourses();
+  try{localStorage.setItem(KEY,JSON.stringify(cms));if(show)toast('Saved — open Preview Site');}
+  catch(e){toast('Storage full — use smaller images');}
+}
+function exportJSON(){saveAll(false);const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(cms,null,2)],{type:'application/json'}));
+  a.download='lws-website-data.json';a.click();toast('Exported');}
+function importJSON(input){if(!input.files[0])return;input.files[0].text().then(t=>{
+  try{cms=JSON.parse(t);localStorage.setItem(KEY,JSON.stringify(cms));render();toast('Imported & saved');}
+  catch(e){toast('Invalid file');}});}
+function resetAll(){if(!confirm('Reset all changes to default?'))return;
+  localStorage.removeItem(KEY);cms=load();render();toast('Reset done');}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+</script></body></html>
