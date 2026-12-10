@@ -754,5 +754,47 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 <a class="wa-float" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener" aria-label="Join WhatsApp Group"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.74 3 15.82c0 2.3.62 4.55 1.8 6.52L3 29l6.88-1.78a13.2 13.2 0 0 0 6.12 1.5h.01c7.17 0 13-5.74 13-12.82C29 8.74 23.17 3 16 3zm0 23.55c-1.88 0-3.73-.5-5.34-1.46l-.38-.22-4.08 1.06 1.09-3.96-.25-.4a10.62 10.62 0 0 1-1.65-5.75C5.39 9.98 10.15 5.3 16 5.3s10.61 4.68 10.61 10.52S21.85 26.55 16 26.55zm5.83-7.88c-.32-.16-1.91-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.33-.16-1.37-.5-2.61-1.59-.97-.85-1.62-1.9-1.81-2.22-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.74-1-2.39-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.1 1.33 3.31c.16.21 2.3 3.5 5.57 4.9.78.33 1.39.53 1.86.68.78.24 1.49.21 2.05.13.63-.1 1.91-.77 2.18-1.51.27-.75.27-1.38.19-1.52-.08-.13-.3-.21-.62-.37z"/></svg></a>
+
+<!-- Welcome popup -->
+<div id="lwsPopup" role="dialog" aria-modal="true" aria-labelledby="lwsPopupTitle" style="position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,6,16,.72);backdrop-filter:blur(6px)">
+  <div id="lwsPopupCard" style="width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(24px) scale(.97);opacity:0;transition:.45s cubic-bezier(.2,.9,.25,1.2)">
+    <div style="background:linear-gradient(135deg,#c81e1e,#e11d2e 55%,#991b1b);color:#fff;padding:26px 26px 22px;border-radius:22px 22px 0 0;position:relative">
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.18em"><span style="width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)"></span> ADMISSIONS OPEN <span style="opacity:.6">|</span> <span style="color:#FFC933">Classes Running</span></div>
+      <h2 id="lwsPopupTitle" style="font-family:Poppins,Inter,sans-serif;font-size:clamp(26px,6vw,34px);line-height:1.15;margin:14px 0 8px;font-weight:800">Welcome to<br>LWS <span style="color:#FFC933">Skills Academy!</span></h2>
+      <p style="color:#fecaca;font-size:15px;margin:0">Learn a professional skill alongside your degree — from home.</p>
+      <button id="lwsPopupClose" aria-label="Close" style="position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);color:#fff;font-size:17px;cursor:pointer;line-height:1">&#10005;</button>
+    </div>
+    <div style="padding:22px 26px 26px">
+      <div style="background:#fdf2f2;border:1px solid #fbe3e3;border-radius:18px;padding:20px">
+        <div style="display:flex;gap:14px;margin-bottom:18px"><span style="flex:0 0 34px;height:34px;border-radius:10px;background:#fff;color:#dc2626;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 12px rgba(220,38,38,.18)">1</span><div><strong style="color:#0B1430">Join the WhatsApp group</strong><p style="color:#5B6474;font-size:14px;margin:3px 0 0">Get class links, schedules and updates in one place.</p></div></div>
+        <div style="display:flex;gap:14px;margin-bottom:18px"><span style="flex:0 0 34px;height:34px;border-radius:10px;background:#fff;color:#dc2626;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 12px rgba(220,38,38,.18)">2</span><div><strong style="color:#0B1430">Attend live classes &amp; complete tasks</strong><p style="color:#5B6474;font-size:14px;margin:3px 0 0">Practice after every class to build a strong, job-ready skill.</p></div></div>
+        <div style="display:flex;gap:14px"><span style="flex:0 0 34px;height:34px;border-radius:10px;background:#fff;color:#dc2626;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 12px rgba(220,38,38,.18)">3</span><div><strong style="color:#0B1430">Get certified</strong><p style="color:#5B6474;font-size:14px;margin:3px 0 0">Join 800+ students learning — 300+ already certified.</p></div></div>
+      </div>
+      <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:14px;box-shadow:0 12px 28px rgba(34,197,94,.35);text-decoration:none">Join WhatsApp Group &#8594;</a>
+      <p style="text-align:center;color:#5B6474;font-size:13px;margin:12px 0 0">Free to join. New batches start in the group.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+        <a href="#courses" id="lwsPopupCourses" style="border:1px solid #e6eaf2;border-radius:14px;padding:14px;font-weight:700;color:#0B1430;text-decoration:none;text-align:center">Explore Courses</a>
+        <a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" target="_blank" rel="noopener" style="border:1px solid #e6eaf2;border-radius:14px;padding:14px;font-weight:700;color:#0B1430;text-decoration:none;text-align:center">WhatsApp Channel</a>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:#5B6474;font-size:14px"><span>Regards,<br><strong style="color:#0B1430">LWS Skills Academy</strong></span><button id="lwsPopupClose2" style="background:none;border:0;color:#5B6474;font-weight:700;cursor:pointer;font-size:14px">Close</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  try{ if(sessionStorage.getItem('lwsPopupSeen')) return; }catch(e){}
+  var pop=document.getElementById('lwsPopup'), card=document.getElementById('lwsPopupCard');
+  function close(){ pop.style.display='none'; document.body.style.overflow=''; try{sessionStorage.setItem('lwsPopupSeen','1')}catch(e){} }
+  setTimeout(function(){
+    pop.style.display='flex'; document.body.style.overflow='hidden';
+    requestAnimationFrame(function(){ card.style.transform='translateY(0) scale(1)'; card.style.opacity='1'; });
+  }, 1400);
+  document.getElementById('lwsPopupClose').addEventListener('click',close);
+  document.getElementById('lwsPopupClose2').addEventListener('click',close);
+  document.getElementById('lwsPopupCourses').addEventListener('click',close);
+  pop.addEventListener('click',function(e){ if(e.target===pop) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
 </body>
 </html>
