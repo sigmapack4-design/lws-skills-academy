@@ -132,10 +132,41 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,17,40,.94);backdrop-f
 @media(max-width:520px){.tiles{grid-template-columns:1fr 1fr}.stat-card{grid-template-columns:1fr}.hero-ctas .btn{width:100%;justify-content:center}.ticker-tab{font-size:11px;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){.marquee-track,.live-track{animation:none}.reveal{opacity:1;transform:none;transition:none}.pulse{animation:none}}
 </style>
+<style>
+/* mobile hero polish (reference class) */
+.burger{width:58px;height:58px;border-radius:16px;background:rgba(22,33,63,.85);border:1px solid rgba(255,255,255,.16);gap:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px -12px rgba(0,0,0,.8)}
+.burger span{width:26px;height:3px;border-radius:3px;background:#fff}
+.burger span:nth-child(2){width:17px;background:var(--gold);align-self:center;margin-right:9px}
+.hero-badge{gap:12px;padding:14px 22px;border-radius:999px;background:rgba(255,180,0,.06);border-color:rgba(255,180,0,.4);line-height:1.55}
+.badge-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(255,180,0,.18);animation:pulse 1.6s infinite}
+.award-strip{display:flex;align-items:center;gap:16px;margin:28px 0 6px;padding:16px 18px;border:1px solid rgba(255,180,0,.45);border-radius:18px;background:linear-gradient(180deg,rgba(22,33,63,.85),rgba(13,21,44,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 38px -18px rgba(0,0,0,.75);transition:transform .3s,border-color .3s;text-decoration:none}
+.award-strip:hover{transform:translateY(-3px);border-color:rgba(255,180,0,.8)}
+.award-ic{flex:none;width:56px;height:56px;border-radius:14px;background:var(--goldgrad);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(255,180,0,.65)}
+.award-ic .ic-svg{width:28px;height:28px}
+.award-tx{flex:1;min-width:0}
+.award-tx b{display:block;color:#fff;font-size:17px;line-height:1.3}
+.award-tx span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.award-chev{color:var(--gold);font-size:30px;font-weight:800;line-height:1}
+@media(max-width:640px){
+ .hero{padding:44px 0 110px}
+ .hero-badge{display:flex;width:100%;border-radius:26px;font-size:12.5px;letter-spacing:.16em;padding:16px 20px}
+ .hero h1{font-size:clamp(40px,11.6vw,54px);line-height:1.08;letter-spacing:-.02em;margin:26px 0 20px}
+ .hero .sub{font-size:17px;line-height:1.75}
+ .chips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 30px}
+ .chip{justify-content:flex-start;padding:13px 14px;font-size:14px;border-radius:12px}
+ .hero-ctas{flex-direction:column;gap:14px}
+ .hero-ctas .btn{width:100%;justify-content:center;padding:18px 22px;border-radius:16px;font-size:16.5px}
+ .trust{gap:18px;margin-top:34px}
+ .avatars span{width:48px;height:48px}
+ .ticker-tab{padding:10px 24px 10px 14px}
+ .brand img{height:52px}
+}
+@media(prefers-reduced-motion:reduce){.badge-dot{animation:none}.award-strip{transition:none}}
+</style>
 </head>
 <body>
 <div class="ticker">
-  <div class="ticker-tab"><span class="pulse"></span>ADMISSIONS OPEN</div>
+  <div class="ticker-tab"><span class="pulse"></span>UPDATE</div>
   <div class="marquee"><div class="marquee-track" id="tickerTrack">
     <span>Learn a professional skill <b>alongside your degree</b></span><span><b>800+ students</b> learning with LWS Skills Academy</span><span><b>300+ certified</b> in 2 months of live courses</span><span>Web Development · Video Editing · Graphic Design · Vibe Coding · SEO</span><span>Join the <b>WhatsApp group</b> and start today</span>
   </div></div>
@@ -158,17 +189,18 @@ header{position:sticky;top:0;z-index:60;background:rgba(10,17,40,.94);backdrop-f
 <section class="hero grid-dark" id="top">
   <div class="wrap">
     <div class="reveal in">
-      <span class="eyebrow"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg> Learn a Professional Skill Alongside Your Degree</span>
-      <h1>Learn a Skill.<br><span class="l2">Build Your Career.</span><br><span class="l3">Go Digital.</span></h1>
-      <p class="sub">Learn high-demand digital skills from home with <b>LWS Skills Academy</b> and start your online earning journey. <b>800+ students</b> are already learning and <b>300+ are certified</b> — in just 2 months of live courses.</p>
-      <div class="chips"><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Live Classes</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> Certificate</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Practical Projects</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg> WhatsApp Support</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg> Learn From Home</span></div>
+      <span class="eyebrow hero-badge"><span class="badge-dot"></span> Learn a Professional Skill Alongside Your Degree</span>
+      <h1>Master Skills.<br><span class="l2">Launch Career.</span><br><span class="l3">Go Digital.</span></h1>
+      <p class="sub">Join <b>800+ students</b> already learning high-demand digital skills with <b>LWS Skills Academy</b> — <b>300+ certified</b> in just 2 months. Learn via <b>daily live classes</b> and start earning from home, alongside your degree.</p>
+      <a class="award-strip" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener"><span class="award-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4"/><path d="M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span><span class="award-tx"><b>800+ Students &bull; 300+ Certified</b><span>Live courses running for 2 months</span></span><span class="award-chev">&#8250;</span></a>
+      <div class="chips"><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Daily Live Classes</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> Certificate</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Practical Projects</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg> WhatsApp Support</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg> Learn From Home</span><span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg> 6+ Courses</span></div>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener">Join WhatsApp Group →</a>
-        <a class="btn btn-outline" href="#courses">Explore Courses</a>
+        <a class="btn btn-gold" href="#courses">Explore Courses <span aria-hidden="true">&#8250;</span></a>
+        <a class="btn btn-outline" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener">Join WhatsApp Group <span aria-hidden="true">&#8250;</span></a>
       </div>
       <div class="trust">
         <div class="avatars"><span style="background:#FFC933">A</span><span style="background:#F59E0B">S</span><span style="background:#FDE68A">M</span><span style="background:#FFB400">+</span></div>
-        <div><div class="stars"><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></div><div class="t">Trusted by <b>800+ learners</b> across Pakistan</div></div>
+        <div><div class="stars"><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg><svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></div><div class="t"><b>Trusted by 800+ Learners</b><br>Across Pakistan</div></div>
       </div>
     </div>
     <div class="hero-side"><div class="finder reveal in" id="finder">
