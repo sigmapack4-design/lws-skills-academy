@@ -352,6 +352,29 @@ footer .foot-top p{color:var(--muted);max-width:620px;margin:16px auto 0}
 .ceo-cap{padding:18px 22px}.ceo-cap b{display:block;font-size:20px}.ceo-cap span{color:var(--gold);font-weight:700}
 .ceo-layout .founder-quote{margin:0}.ceo-layout .founder-id{margin:30px 0 0}
 @media(max-width:860px){.ceo-layout{grid-template-columns:1fr;gap:30px}.ceo-portrait{max-width:340px;margin:0 auto;width:100%}}
+
+/* ===== Responsive overflow fix 2026-12-11 ===== */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+section,footer{overflow-x:clip}
+img,video,iframe{max-width:100%}
+h1,h2,h3,h4,p,span,a,li{overflow-wrap:break-word}
+.btn{max-width:100%;white-space:normal;text-align:center}
+.wrap>*{min-width:0}
+.drawer{visibility:hidden;transition:transform .45s cubic-bezier(.22,.61,.36,1),visibility 0s .45s}
+.drawer.open{visibility:visible;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+@media(max-width:768px){
+  .rv-left{transform:translateX(-22px)}
+  .rv-right{transform:translateX(22px)}
+  .rv-zoomout{transform:scale(1.04)}
+  .rv-flip{transform:perspective(700px) rotateY(6deg)}
+  .wrap{padding:0 16px}
+  .sc8{padding:20px 14px}.sc8 .n{font-size:23px}.sc8 .l{font-size:14px}.sc8 p{font-size:13px}
+  .tile{padding:16px 12px;font-size:14.5px}
+}
+@media(max-width:380px){
+  .wrap{padding:0 14px}
+  .ticker-tab{font-size:10px;letter-spacing:.08em}
+}
 </style></head>
 <body>
 <div class="ticker">
@@ -907,7 +930,7 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
     <div class="pack-card reveal">
       <div><div class="price">Rs 1,000</div><p>One-time · Lifetime access</p></div>
       <div style="flex:1;min-width:240px"><h3 style="margin-bottom:6px">Go Deeper With Sigma Pack</h3><p>1,100+ tools and resources for your digital journey — one payment, lifetime access.</p></div>
-      <a class="btn btn-gold" href="https://sigmapack.gbadventure.vip" target="_blank" rel="noopener">Get Sigma Pack ›</a>
+      <a class="btn btn-gold" href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link" target="_blank" rel="noopener">Get Sigma Pack ›</a>
     </div>
   </div>
 </section>
@@ -919,8 +942,8 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
     <div class="strip-btns2 reveal">
       <a class="big-btn green" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg><span>Join WhatsApp Group<small>Classes, guidance and updates</small></span></a>
       <a class="big-btn green2" href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>Follow WhatsApp Channel<small>Free courses, methods and jobs</small></span></a>
-      <a class="big-btn navyb" href="https://sigmapack.gbadventure.vip" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Sigma Pack<small>1,100+ tools · Rs 1,000 lifetime</small></span></a>
-      <a class="big-btn blue" href="https://links.gbadventure.vip" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>SIGMA Link Hub<small>Channels and communities directory</small></span></a>
+      <a class="big-btn navyb" href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Sigma Pack<small>1,100+ tools · Rs 1,000 lifetime</small></span></a>
+      <a class="big-btn blue" href="https://links.gbadventure.vip" data-cms-link="linkhub_link" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>SIGMA Link Hub<small>Channels and communities directory</small></span></a>
     </div>
   </div>
 </section>
@@ -946,13 +969,13 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
     <div class="acc-cols">
       <div class="acc"><h4>Useful Links<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#finder">Course Finder</a></li><li><a href="#process">How to Enroll</a></li><li><a href="#live">Live Classes</a></li><li><a href="#certificate">Certificate</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div class="acc"><h4>Courses<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#courses">Web Development</a></li><li><a href="#courses">Video Editing</a></li><li><a href="#courses">Graphic Design</a></li><li><a href="#courses">Vibe Coding</a></li><li><a href="#courses">SEO</a></li><li><a href="#courses">AI Tools &amp; More</a></li></ul></div>
-      <div class="acc"><h4>Community<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link">WhatsApp Group</a></li><li><a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link">WhatsApp Channel</a></li><li><a href="https://sigmapack.gbadventure.vip">Sigma Pack</a></li><li><a href="https://links.gbadventure.vip">SIGMA Link Hub</a></li><li><a href="#founder">About the Founder</a></li></ul></div>
+      <div class="acc"><h4>Community<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link">WhatsApp Group</a></li><li><a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link">WhatsApp Channel</a></li><li><a href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link">Sigma Pack</a></li><li><a href="https://links.gbadventure.vip" data-cms-link="linkhub_link">SIGMA Link Hub</a></li><li><a href="#founder">About the Founder</a></li></ul></div>
     </div>
     <div class="social-row">
       <a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener" aria-label="WhatsApp Group"><svg class="ic-svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.5.7 4.9 2 7L3.6 28.4 9.2 26.9c2 1.1 4.3 1.7 6.8 1.7 7.17 0 13-5.83 13-13S23.17 3 16 3Zm0 23.6c-2.2 0-4.3-.6-6.2-1.7l-.4-.3-3.5 1 .9-3.4-.3-.4C5.4 20 4.8 18.1 4.8 16 4.8 9.8 9.8 4.8 16 4.8S27.2 9.8 27.2 16 22.2 26.6 16 26.6Zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4Z"/></svg></a>
       <a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener" aria-label="WhatsApp Channel"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></a>
-      <a href="https://sigmapack.gbadventure.vip" target="_blank" rel="noopener" aria-label="Sigma Pack"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></a>
-      <a href="https://links.gbadventure.vip" target="_blank" rel="noopener" aria-label="SIGMA Link Hub"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+      <a href="https://sigmapack.gbadventure.vip" data-cms-link="sigma_link" target="_blank" rel="noopener" aria-label="Sigma Pack"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></a>
+      <a href="https://links.gbadventure.vip" data-cms-link="linkhub_link" target="_blank" rel="noopener" aria-label="SIGMA Link Hub"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
     </div>
     <div class="foot-bar"><span>© 2026 LWS Skills Academy. All rights reserved.</span><span>800+ students · 300+ certified · Learn from home</span></div>
   </div>
@@ -971,7 +994,7 @@ document.getElementById("drawerX").addEventListener("click",()=>setDrawer(false)
 drawerBg.addEventListener("click",()=>setDrawer(false));
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setDrawer(false)));
 document.querySelectorAll(".acc h4").forEach(h=>h.addEventListener("click",()=>h.parentElement.classList.toggle("open")));
-const ICONS={code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',clapper:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',palette:'<circle cx="13.5" cy="6.5" r=".8"/><circle cx="17.5" cy="10.5" r=".8"/><circle cx="8.5" cy="7.5" r=".8"/><circle cx="6.5" cy="12.5" r=".8"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17c2.8 0 5-2.2 5-5C22 5.6 17.5 2 12 2Z"/>',zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/><path d="M9.5 17.5h5"/>',cap:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/>',bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',play:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',tool:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',rocket:'<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',package:'<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',mega:'<path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>'};
+const ICONS={code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',clapper:'<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',palette:'<circle cx="13.5" cy="6.5" r=".8"/><circle cx="17.5" cy="10.5" r=".8"/><circle cx="8.5" cy="7.5" r=".8"/><circle cx="6.5" cy="12.5" r=".8"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H17c2.8 0 5-2.2 5-5C22 5.6 17.5 2 12 2Z"/>',zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/><path d="M9.5 17.5h5"/>',cap:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/>',bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',play:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',tool:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',rocket:'<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',package:'<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',mega:'<path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',pen:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',chat:'<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5Z"/>',sheet:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 9h16M4 15h16M10 9v13M16 9v13"/>',cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>'};
 const icon=n=>`<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 // course finder
 const interests=[
@@ -1105,18 +1128,50 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </div>
 <script>
 (function(){
+  var popupDelay=1400;
+  try{ var _cms=JSON.parse(localStorage.getItem('lws_cms_v1')||'null');
+    if(_cms&&_cms.settings){ if(_cms.settings.popupEnabled===false) return;
+      if(_cms.settings.popupDelay!=null) popupDelay=Math.max(0,Number(_cms.settings.popupDelay)*1000); }
+    if(_cms&&_cms.texts&&_cms.texts.ticker_text){document.querySelectorAll('.ticker .marquee-track span').forEach(function(sp){sp.textContent=_cms.texts.ticker_text;});}
+  }catch(e){}
   try{ if(sessionStorage.getItem('lwsPopupSeen')) return; }catch(e){}
   var pop=document.getElementById('lwsPopup'), card=document.getElementById('lwsPopupCard');
   function close(){ pop.style.display='none'; document.body.style.overflow=''; try{sessionStorage.setItem('lwsPopupSeen','1')}catch(e){} }
   setTimeout(function(){
     pop.style.display='flex'; document.body.style.overflow='hidden';
     requestAnimationFrame(function(){ card.style.transform='translateY(0) scale(1)'; card.style.opacity='1'; });
-  }, 1400);
+  }, popupDelay);
   document.getElementById('lwsPopupClose').addEventListener('click',close);
   document.getElementById('lwsPopupClose2').addEventListener('click',close);
   document.getElementById('lwsPopupCourses').addEventListener('click',close);
   pop.addEventListener('click',function(e){ if(e.target===pop) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+
+<script>
+/* Local analytics (this browser only, shown in admin panel) */
+(function(){
+  var KEY='lws_analytics_v1';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  var a=load(); a.views=a.views||{}; a.courseClicks=a.courseClicks||{}; a.finder=a.finder||{};
+  a.whatsappClicks=a.whatsappClicks||0; a.totalViews=a.totalViews||0;
+  var today=new Date().toISOString().slice(0,10);
+  a.views[today]=(a.views[today]||0)+1; a.totalViews++; save(a);
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('a,button'); if(!t) return;
+    var a2=load(); a2.views=a2.views||{}; a2.courseClicks=a2.courseClicks||{}; a2.finder=a2.finder||{};
+    a2.whatsappClicks=a2.whatsappClicks||0; a2.totalViews=a2.totalViews||0;
+    var changed=false;
+    if(t.tagName==='A' && /whatsapp\.com|chat\.whatsapp/.test(t.href||'')){a2.whatsappClicks++;changed=true;}
+    var course=t.closest('.course');
+    if(course){var h=course.querySelector('h3');var name=h?h.textContent.trim():'Course';
+      a2.courseClicks[name]=(a2.courseClicks[name]||0)+1;changed=true;}
+    if(t.classList&&t.classList.contains('tile')){var label=t.textContent.trim();
+      a2.finder[label]=(a2.finder[label]||0)+1;changed=true;}
+    if(changed) save(a2);
+  },true);
 })();
 </script>
 </body>

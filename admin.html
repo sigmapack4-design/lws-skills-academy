@@ -1,74 +1,291 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LWS Admin Panel</title><link rel="icon" href="assets/favicon.png">
+<title>LWS Admin Dashboard</title><link rel="icon" href="assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0A1128;--panel:#101A33;--gold:#FFB400;--gold2:#FFC933;--muted:#9AA3B8;--line:rgba(255,180,0,.25)}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:var(--navy);color:#fff;line-height:1.55}
-h1,h2,h3{font-family:Poppins,Inter,sans-serif}.wrap{max-width:980px;margin:0 auto;padding:24px 18px 90px}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}header img{height:56px}
-header h1{font-size:26px}header h1 span{color:var(--gold)}
-.note{background:rgba(255,180,0,.08);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:#E8D9B0;font-size:14px;margin:16px 0 24px}
-.card{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--gold);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 20px 44px -18px rgba(0,0,0,.7)}
-.card h2{font-size:19px;margin-bottom:16px;color:var(--gold)}
+:root{--navy:#0A1128;--deep:#050A18;--panel:#101A33;--panel2:#0D1730;--gold:#FFB400;--gold2:#FFC933;--muted:#9AA3B8;--line:rgba(255,180,0,.25);--border:rgba(255,255,255,.1)}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(255,180,0,.12),transparent 60%),linear-gradient(180deg,var(--navy),var(--deep));color:#fff;line-height:1.55;min-height:100vh}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+.hidden{display:none!important}
 label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.04em}
 input,textarea,select{width:100%;background:#0B1428;border:1px solid rgba(255,255,255,.16);border-radius:11px;color:#fff;padding:12px 14px;font-family:inherit;font-size:15px}
-input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,180,0,.2)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;padding:13px 24px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-size:15px;transition:.25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,180,0,.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;padding:12px 22px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-size:15px;transition:.25s;background:transparent;color:#fff}
+.btn svg{width:17px;height:17px;flex:none}
 .btn-gold{background:linear-gradient(92deg,var(--gold),var(--gold2));color:#0B1430;box-shadow:0 10px 28px -8px rgba(255,180,0,.6)}
 .btn-gold:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
-.btn-outline{border-color:var(--gold);color:var(--gold);background:transparent}
-.btn-red{border-color:#DC2626;color:#F87171;background:transparent}
-.btn-sm{padding:8px 14px;font-size:13px;border-radius:9px}
+.btn-outline{border-color:var(--gold);color:var(--gold)}
+.btn-red{border-color:#DC2626;color:#F87171}
+.btn-ghost{border-color:var(--border);color:#E6EAF4}
+.btn-sm{padding:7px 13px;font-size:13px;border-radius:9px}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.course-item{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;margin-bottom:16px;background:#0D1730}
-.course-item h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.thumb{height:70px;border-radius:10px;margin-top:10px;object-fit:cover}
-#login{max-width:420px;margin:12vh auto;text-align:center}
-#login img{height:84px;margin-bottom:14px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#0B1430;font-weight:800;padding:14px 26px;border-radius:999px;transition:.4s;z-index:99;box-shadow:0 18px 40px rgba(255,180,0,.5)}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 20px 44px -18px rgba(0,0,0,.7)}
+.card h2{font-size:19px;margin-bottom:8px;color:var(--gold)}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:8px}
+.note{background:rgba(255,180,0,.08);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:#E8D9B0;font-size:14px;margin:0 0 22px}
+.thumb{height:80px;max-width:100%;border-radius:10px;margin-top:10px;object-fit:cover}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--gold);color:#0B1430;font-weight:800;padding:14px 26px;border-radius:999px;transition:.4s;z-index:200;box-shadow:0 18px 40px rgba(255,180,0,.5);max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%)}
-.hidden{display:none}
-@media(max-width:640px){.row .btn{flex:1;justify-content:center}}
+/* Login */
+#loginWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#login{width:100%;max-width:420px;text-align:center;margin:0}
+#login img{height:84px;margin-bottom:14px}
+#login h1{font-size:27px}#login h1 span{color:var(--gold)}
+/* App shell */
+#app{display:flex;min-height:100vh}
+.sidebar{width:248px;flex:none;background:linear-gradient(180deg,#0C1530,var(--deep));border-right:1px solid var(--border);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar .brand{display:flex;align-items:center;gap:12px;padding:2px 8px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.sidebar .brand img{height:48px}
+.sidebar .brand b{font-family:Poppins,sans-serif;font-size:16px;line-height:1.25;display:block}
+.sidebar .brand small{color:var(--gold);font-weight:700;letter-spacing:.1em;font-size:10.5px;text-transform:uppercase;white-space:nowrap}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;color:#C7CEE0;font-weight:700;font-size:15px;cursor:pointer;text-align:left;transition:.2s;white-space:nowrap}
+.navbtn svg{width:19px;height:19px;flex:none}
+.navbtn:hover{color:#fff;background:rgba(255,255,255,.06)}
+.navbtn.active{background:linear-gradient(92deg,rgba(255,180,0,.22),rgba(255,180,0,.08));border-color:var(--line);color:var(--gold)}
+.sidebar .spacer{flex:1}
+.main{flex:1;padding:26px 30px 80px;max-width:1180px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.topbar h1{font-size:27px}.topbar h1 span{color:var(--gold)}
+.topbar p{color:var(--muted);font-size:14px}
+.mobilebar{display:none}
+.tabpage{display:none}.tabpage.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Stats + charts */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 18px 38px -18px rgba(0,0,0,.7);position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.stat .ic{width:40px;height:40px;border-radius:11px;background:rgba(255,180,0,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.stat .ic svg{width:21px;height:21px}
+.stat .num{font-family:Poppins,sans-serif;font-size:30px;font-weight:800;line-height:1.1}
+.stat .lbl{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:18px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar-val{font-size:12px;font-weight:800;color:var(--gold)}
+.bar{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--gold2),#B97E00);min-height:4px;box-shadow:0 8px 20px -8px rgba(255,180,0,.7);transition:height .5s ease}
+.bar-day{font-size:11px;color:var(--muted);font-weight:700}
+.rankrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.rankrow:last-child{border-bottom:0}
+.rankrow .rk{width:28px;height:28px;flex:none;border-radius:8px;background:rgba(255,180,0,.14);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.rankrow .nm{flex:1;font-weight:600;overflow-wrap:anywhere}
+.rankrow .ct{font-weight:800;color:var(--gold)}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.quick .btn{padding:16px 10px}
+/* Students */
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.toolbar label{margin-top:0}
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--gold);font-size:12px;letter-spacing:.07em;text-transform:uppercase;padding:13px 14px;background:#0B1428;white-space:nowrap}
+td{padding:13px 14px;border-top:1px solid var(--border);vertical-align:top}
+td .acts{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.b-Learning{background:rgba(96,165,250,.16);color:#93C5FD}
+.b-Completed{background:rgba(52,211,153,.16);color:#6EE7B7}
+.b-Certified{background:rgba(255,180,0,.18);color:var(--gold2)}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(3,6,16,.78);backdrop-filter:blur(4px);z-index:150;display:flex;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
+.modal .box{width:100%;max-width:560px;margin:auto}
+.modal .box h2{color:#fff}.modal .box h2 span{color:var(--gold)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+/* Courses */
+.course-item{border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;background:#0D1730}
+.course-item h3{font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+/* Toggle */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.toggle-row b{display:block}.toggle-row small{color:var(--muted)}
+.switch{position:relative;width:56px;height:30px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch .track{position:absolute;inset:0;background:#26314F;border-radius:999px;transition:.25s}
+.switch .track:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s}
+.switch input:checked + .track{background:var(--gold)}
+.switch input:checked + .track:after{transform:translateX(26px);background:#0B1430}
+@media(max-width:900px){
+  #app{flex-direction:column}
+  .sidebar{display:none}
+  .mobilebar{display:block;position:sticky;top:0;z-index:100;background:rgba(5,10,24,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .mobilebar .mhead{display:flex;align-items:center;gap:11px;padding:12px 16px 8px}
+  .mobilebar .mhead img{height:40px}
+  .mobilebar .mhead b{font-family:Poppins,sans-serif;font-size:16px;flex:1}
+  .mobilebar .mhead b span{color:var(--gold)}
+  .tabbar{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 13px;scrollbar-width:none}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar .navbtn{width:auto;flex:0 0 auto;padding:9px 15px;border:1px solid var(--border);border-radius:999px;font-size:14px}
+  .tabbar .navbtn svg{width:16px;height:16px}
+  .main{padding:20px 16px 70px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .quick{grid-template-columns:1fr 1fr}
+  .toolbar{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .topbar h1{font-size:23px}
+  .card{padding:19px}
+}
+@media(max-width:400px){.stats{gap:11px}.stat{padding:15px}.stat .num{font-size:24px}}
 </style></head><body>
-<div class="wrap">
+
+<div id="loginWrap">
   <div id="login" class="card">
-    <img src="assets/lws-logo-transparent.png" alt="LWS">
+    <img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy">
     <h1>LWS <span>Admin Panel</span></h1>
-    <p style="color:var(--muted);margin:10px 0 6px">Enter password to edit your website.</p>
+    <p style="color:var(--muted);margin:10px 0 6px">Enter username and password to manage your academy.</p>
+    <label style="text-align:left">Username</label>
+    <input type="text" id="un" placeholder="Username" autocomplete="username" required>
     <label style="text-align:left">Password</label>
-    <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
-    <div class="row"><button class="btn btn-gold" style="flex:1;justify-content:center" onclick="login()">Login</button></div>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+    <div class="row"><button class="btn btn-gold" style="flex:1" onclick="login()">Login</button></div>
     <p id="loginErr" style="color:#F87171;margin-top:12px;font-size:14px"></p>
   </div>
+</div>
 
-  <div id="panel" class="hidden">
-    <header><img src="assets/lws-logo-transparent.png" alt="LWS"><h1>LWS <span>Admin Panel</span></h1></header>
-    <div class="note"><b>How it works:</b> Changes you save here appear on the website <b>in this browser</b> instantly. Use <b>Export JSON</b> to back up your changes. To make changes live for <b>all visitors</b>, send the exported file to Muse to publish it.</div>
-    <div class="row" style="margin:0 0 22px">
-      <button class="btn btn-gold" onclick="saveAll()">Save Changes</button>
-      <a class="btn btn-outline" href="index.html" target="_blank">Preview Site</a>
-      <button class="btn btn-outline" onclick="exportJSON()">Export JSON</button>
-      <label class="btn btn-outline" style="margin:0;cursor:pointer">Import JSON<input type="file" accept=".json" class="hidden" onchange="importJSON(this)"></label>
-      <button class="btn btn-red" onclick="resetAll()">Reset to Default</button>
-    </div>
-    <div id="groups"></div>
+<div id="app" class="hidden">
+  <aside class="sidebar">
+    <div class="brand"><img src="assets/lws-logo-transparent.png" alt="LWS"><div><b>LWS Skills Academy</b><small>Admin Dashboard</small></div></div>
+    <nav id="sideNav"></nav>
+    <div class="spacer"></div>
+    <a class="navbtn" href="index.html" target="_blank" id="viewSiteSide"></a>
+    <button class="navbtn" onclick="logout()" id="logoutSide"></button>
+  </aside>
 
-    <div class="card"><h2>Courses — Add / Edit / Delete</h2>
-      <div id="courseList"></div>
-      <button class="btn btn-gold" onclick="addCourse()">+ Add Course</button>
+  <div style="flex:1;min-width:0">
+    <div class="mobilebar">
+      <div class="mhead"><img src="assets/lws-logo-transparent.png" alt="LWS"><b>LWS <span>Admin</span></b>
+        <a class="btn btn-outline btn-sm" href="index.html" target="_blank">View Site</a>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button></div>
+      <nav class="tabbar" id="mobileNav"></nav>
     </div>
 
-    <div class="card"><h2>Password</h2>
-      <label>New password</label><input type="password" id="newPw" placeholder="New password">
-      <div class="row"><button class="btn btn-outline" onclick="changePw()">Change Password</button></div>
-    </div>
-    <div class="row"><button class="btn btn-gold" onclick="saveAll()">Save Changes</button><a class="btn btn-outline" href="index.html" target="_blank">Preview Site</a></div>
+    <main class="main">
+      <div class="topbar">
+        <div><h1 id="pageTitle">Dash<span>board</span></h1><p id="pageSub">Welcome back. Here is your academy at a glance.</p></div>
+        <button class="btn btn-gold" onclick="saveAll()">Save Changes</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section class="tabpage active" id="tab-dashboard">
+        <div class="stats" id="dashStats"></div>
+        <div class="card"><h2>Quick Actions</h2><div class="quick" style="margin-top:14px">
+          <button class="btn btn-gold" onclick="openStudentForm()">Add Student</button>
+          <button class="btn btn-outline" onclick="showTab('content')">Edit Content</button>
+          <a class="btn btn-outline" href="index.html" target="_blank">View Site</a>
+          <button class="btn btn-outline" onclick="exportJSON()">Export</button>
+        </div></div>
+        <div class="grid2">
+          <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views recorded in this browser.</p><div class="chart" id="dashChart"></div></div>
+          <div class="card"><h2>Recent Students</h2><p class="sub">Latest students added to your records.</p><div id="recentStudents"></div>
+            <div class="row"><button class="btn btn-outline btn-sm" onclick="showTab('students')">View All Students</button></div></div>
+        </div>
+        <div class="note"><b>How it works:</b> Changes you save here appear on the website <b>in this browser</b> instantly. Use <b>Export</b> to back up your changes. To make changes live for <b>all visitors</b>, send the exported file to Muse to publish it.</div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="tabpage" id="tab-analytics">
+        <div class="note">Analytics are stored in this browser only until a backend is connected.</div>
+        <div class="stats" id="anaStats"></div>
+        <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views.</p><div class="chart" id="anaChart"></div></div>
+        <div class="grid2">
+          <div class="card"><h2>Top Clicked Courses</h2><p class="sub">Courses visitors clicked most.</p><div id="anaCourses"></div></div>
+          <div class="card"><h2>Course Finder Interests</h2><p class="sub">Interests visitors picked in the course finder.</p><div id="anaFinder"></div></div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="tabpage" id="tab-students">
+        <div class="stats" id="stuStats"></div>
+        <div class="note">Your public site stats show <b>800+ students</b> and <b>300+ certified</b>. The records below are the students you add here in this browser — add each new admission to keep your own list up to date.</div>
+        <div class="card">
+          <h2>Students</h2><p class="sub">Add, edit, search and export your student records.</p>
+          <div class="toolbar" style="margin-top:16px">
+            <div><label>Search</label><input type="search" id="stuSearch" placeholder="Search name, phone or notes" oninput="renderStudents()"></div>
+            <div><label>Filter by Course</label><select id="stuFilterCourse" onchange="renderStudents()"></select></div>
+            <div><label>Filter by Status</label><select id="stuFilterStatus" onchange="renderStudents()">
+              <option value="">All Statuses</option><option>Learning</option><option>Completed</option><option>Certified</option></select></div>
+          </div>
+          <div class="row" style="margin:0 0 18px">
+            <button class="btn btn-gold" onclick="openStudentForm()">Add Student</button>
+            <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+          </div>
+          <div id="stuList"></div>
+        </div>
+      </section>
+
+      <!-- COURSES -->
+      <section class="tabpage" id="tab-courses">
+        <div class="card"><h2>Courses — Add / Edit / Delete</h2><p class="sub">These courses appear on the website. Use the arrows to reorder, then press Save Changes.</p>
+          <div id="courseList" style="margin-top:16px"></div>
+          <button class="btn btn-gold" onclick="addCourse()">Add Course</button>
+        </div>
+      </section>
+
+      <!-- CONTENT -->
+      <section class="tabpage" id="tab-content"><div id="contentGroups"></div></section>
+
+      <!-- MEDIA -->
+      <section class="tabpage" id="tab-media"><div id="mediaGroups"></div></section>
+
+      <!-- LINKS -->
+      <section class="tabpage" id="tab-links"><div id="linkGroups"></div></section>
+
+      <!-- SETTINGS -->
+      <section class="tabpage" id="tab-settings">
+        <div class="card"><h2>Popup &amp; Ticker</h2><p class="sub">Control the welcome popup and the scrolling ticker text on the website.</p>
+          <div class="toggle-row"><div><b>Welcome Popup</b><small>Show the popup when a visitor opens the site.</small></div>
+            <span class="switch"><input type="checkbox" id="popupEnabled"><span class="track"></span></span></div>
+          <label>Popup Delay (seconds)</label>
+          <input type="number" id="popupDelay" min="0" step="0.1" placeholder="1.4">
+          <label>Ticker Text</label>
+          <input type="text" data-type="text" data-key="ticker_text" id="tickerText" placeholder="Admissions open — join the WhatsApp group today">
+          <div class="row"><button class="btn btn-gold" onclick="saveAll()">Save Settings</button></div>
+        </div>
+        <div class="card"><h2>Login Settings</h2>
+          <label>New username</label><input type="text" id="newUn" placeholder="New username" autocomplete="username">
+          <label>New password</label><input type="password" id="newPw" placeholder="New password" autocomplete="new-password">
+          <div class="row"><button class="btn btn-outline" onclick="changeLogin()">Change Username &amp; Password</button></div>
+          <p style="color:var(--muted);font-size:13px;margin-top:10px">Leave a field empty to keep the current one.</p>
+        </div>
+        <div class="card"><h2>Backup &amp; Data</h2><p class="sub">Export a backup of your website content, import a previous backup, or reset everything to default.</p>
+          <div class="row">
+            <button class="btn btn-gold" onclick="saveAll()">Save Changes</button>
+            <button class="btn btn-outline" onclick="exportJSON()">Export JSON</button>
+            <label class="btn btn-outline" style="margin:0;cursor:pointer">Import JSON<input type="file" accept=".json" class="hidden" onchange="importJSON(this)"></label>
+            <button class="btn btn-red" onclick="resetAll()">Reset to Default</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 </div>
+
+<!-- Student modal -->
+<div class="modal hidden" id="stuModal">
+  <div class="card box">
+    <h2 id="stuModalTitle">Add <span>Student</span></h2>
+    <p class="sub">Fill in the student details below.</p>
+    <input type="hidden" id="stuId">
+    <div class="formgrid">
+      <div><label>Full Name *</label><input type="text" id="stuName" placeholder="Student name"></div>
+      <div><label>Phone / WhatsApp</label><input type="tel" id="stuPhone" placeholder="03xx xxxxxxx"></div>
+      <div><label>Course</label><select id="stuCourse"></select></div>
+      <div><label>Status</label><select id="stuStatus"><option>Learning</option><option>Completed</option><option>Certified</option></select></div>
+      <div><label>Join Date</label><input type="date" id="stuJoined"></div>
+    </div>
+    <label>Notes</label><textarea rows="3" id="stuNotes" placeholder="Any notes about this student"></textarea>
+    <p id="stuErr" style="color:#F87171;margin-top:10px;font-size:14px"></p>
+    <div class="row">
+      <button class="btn btn-gold" style="flex:1" onclick="saveStudent()">Save Student</button>
+      <button class="btn btn-ghost" onclick="closeStudentForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast">Saved</div>
 <script>
-const KEY='lws_cms_v1', PWKEY='lws_admin_pw';
+const KEY='lws_cms_v1', PWKEY='lws_admin_pw', UNKEY='lws_admin_un';
+const STUKEY='lws_students_v1', ANAKEY='lws_analytics_v1';
 const FIELDS=[
  {group:'Hero & Headings',items:[
   ['text','hero_title','Hero Title (HTML allowed)','Master Skills.<br><span class="l2">Launch Career.</span><br><span class="l3">Go Digital.</span>'],
@@ -90,7 +307,9 @@ const FIELDS=[
   ['img','milestone1_img','Milestone Image','assets/students-group.webp']]},
  {group:'Links',items:[
   ['link','group_link','WhatsApp Group Link','https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk'],
-  ['link','channel_link','WhatsApp Channel Link','https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I']]}
+  ['link','channel_link','WhatsApp Channel Link','https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I'],
+  ['link','sigma_link','Sigma Pack Link','https://sigmapack.gbadventure.vip'],
+  ['link','linkhub_link','Link Hub Link','https://links.gbadventure.vip']]}
 ];
 const DEFAULT_COURSES=[
  {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.'},
@@ -99,50 +318,264 @@ const DEFAULT_COURSES=[
  {icon:'bot',title:'Vibe Coding',sub:'Build with AI, fast',img:'assets/course-ai2.webp',desc:'Use AI coding tools to build real websites and apps, even if you are starting from zero.'},
  {icon:'trend',title:'SEO',sub:'Rank on Google',img:'assets/course-ai2.webp',desc:'Keyword research, on-page SEO and content strategy that helps websites get found and grow.'},
  {icon:'spark',title:'AI Tools & More',sub:'Many more courses inside',img:'assets/course-ai2.webp',desc:'AI tools, freelancing skills and new courses added regularly — see the full list in the group.'}];
+const ICONS={
+ dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ analytics:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ students:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2 3.8 4.2"/>',
+ courses:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ content:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+ media:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/>',
+ links:'<path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/>',
+ settings:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09c.24.7.8 1.26 1.5 1.51.62-.18 1.32-.07 1.87.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.41.55-.52 1.25-.34 1.87.25.7.81 1.26 1.51 1.5H21a2 2 0 1 1 0 4h-.09c-.7.24-1.26.8-1.51 1.5z"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ award:'<circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',
+ chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>'
+};
+function icon(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.dashboard)+'</svg>'}
+const TABS=[
+ ['dashboard','Dashboard','dashboard','Dash<span>board</span>','Welcome back. Here is your academy at a glance.'],
+ ['analytics','Analytics','analytics','Analy<span>tics</span>','Website visits, clicks and visitor interests.'],
+ ['students','Students','students','Stu<span>dents</span>','Your student records, statuses and certificates.'],
+ ['courses','Courses','courses','Cour<span>ses</span>','Add, edit and reorder the courses on your website.'],
+ ['content','Content','content','Con<span>tent</span>','Headings and text shown across the website.'],
+ ['media','Media','media','Me<span>dia</span>','Photos and images shown on the website.'],
+ ['links','Links','links','Li<span>nks</span>','WhatsApp, Sigma Pack and Link Hub links.'],
+ ['settings','Settings','settings','Set<span>tings</span>','Popup, ticker, login and backup options.']
+];
 let cms=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{texts:{},images:{},links:{},courses:null}}catch(e){return{texts:{},images:{},links:{},courses:null}}}
+function load(){try{const c=JSON.parse(localStorage.getItem(KEY))||{};return normalize(c)}catch(e){return normalize({})}}
+function normalize(c){
+  c.texts=c.texts||{};c.images=c.images||{};c.links=c.links||{};
+  if(c.courses===undefined)c.courses=null;
+  c.settings=Object.assign({popupEnabled:true,popupDelay:1.4},c.settings||{});
+  return c;
+}
+function students(){try{const s=JSON.parse(localStorage.getItem(STUKEY));return Array.isArray(s)?s:[]}catch(e){return[]}}
+function saveStudents(s){localStorage.setItem(STUKEY,JSON.stringify(s))}
+function analytics(){try{const a=JSON.parse(localStorage.getItem(ANAKEY))||{};return{views:a.views||{},whatsappClicks:a.whatsappClicks||0,courseClicks:a.courseClicks||{},finder:a.finder||{},totalViews:a.totalViews||0}}catch(e){return{views:{},whatsappClicks:0,courseClicks:{},finder:{},totalViews:0}}}
 async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function login(){
-  const stored=localStorage.getItem(PWKEY)||await hash('lwsadmin');
-  if(await hash(document.getElementById('pw').value)===stored){
-    document.getElementById('login').classList.add('hidden');
-    document.getElementById('panel').classList.remove('hidden');render();
-  }else document.getElementById('loginErr').textContent='Wrong password. Try again.';
+  const un=document.getElementById('un').value.trim();
+  const pw=document.getElementById('pw').value;
+  const err=document.getElementById('loginErr');
+  if(!un||!pw){err.textContent='Please enter both username and password.';return}
+  const storedUn=localStorage.getItem(UNKEY)||await hash('admin');
+  const storedPw=localStorage.getItem(PWKEY)||await hash('lwsadmin');
+  if(await hash(un)===storedUn && await hash(pw)===storedPw){
+    err.textContent='';
+    document.getElementById('loginWrap').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    renderAll();showTab('dashboard');
+  }else err.textContent='Wrong username or password. Try again.';
+}
+function logout(){
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginWrap').classList.remove('hidden');
+  document.getElementById('pw').value='';
+  document.getElementById('loginErr').textContent='';
 }
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-async function changePw(){const v=document.getElementById('newPw').value.trim();if(v.length<4)return toast('Password too short');
-  localStorage.setItem(PWKEY,await hash(v));document.getElementById('newPw').value='';toast('Password changed');}
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function render(){
-  document.getElementById('groups').innerHTML=FIELDS.map(g=>
-   '<div class="card"><h2>'+g.group+'</h2>'+g.items.map(([type,k,label,def])=>{
-     const store=type==='text'?cms.texts:type==='img'?cms.images:cms.links;
-     const val=store[k]!==undefined?store[k]:def;
-     let h='<label>'+label+'</label>';
-     if(type==='text'&&(k==='founder_quote'||val.length>90))h+='<textarea rows="4" data-type="'+type+'" data-key="'+k+'">'+esc(val)+'</textarea>';
-     else h+='<input data-type="'+type+'" data-key="'+k+'" value="'+esc(val)+'">';
-     if(type==='img')h+='<label style="cursor:pointer;color:var(--gold)">Upload image instead<input type="file" accept="image/*" class="hidden" onchange="uploadImg(this,\''+k+'\')"></label>'+(val?'<img class="thumb" src="'+esc(val)+'">':'');
-     return h;}).join('')+'</div>').join('');
-  renderCourses();
+document.getElementById('un').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+async function changeLogin(){
+  const un=document.getElementById('newUn').value.trim();
+  const pw=document.getElementById('newPw').value.trim();
+  if(!un&&!pw)return toast('Enter a new username or password');
+  if(un&&un.length<3)return toast('Username too short');
+  if(pw&&pw.length<4)return toast('Password too short');
+  if(un)localStorage.setItem(UNKEY,await hash(un));
+  if(pw)localStorage.setItem(PWKEY,await hash(pw));
+  document.getElementById('newUn').value='';document.getElementById('newPw').value='';
+  toast('Login details changed');}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+/* Navigation */
+function buildNav(){
+  const html=TABS.map(t=>'<button class="navbtn" data-tab="'+t[0]+'" onclick="showTab(\''+t[0]+'\')">'+icon(t[2])+t[1]+'</button>').join('');
+  document.getElementById('sideNav').innerHTML=html;
+  document.getElementById('mobileNav').innerHTML=html;
+  document.getElementById('viewSiteSide').innerHTML=icon('eye')+'View Site';
+  document.getElementById('logoutSide').innerHTML=icon('logout')+'Logout';
+}
+function showTab(name){
+  document.querySelectorAll('.tabpage').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));
+  document.querySelectorAll('.navbtn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  const t=TABS.find(x=>x[0]===name);
+  if(t){document.getElementById('pageTitle').innerHTML=t[3];document.getElementById('pageSub').textContent=t[4];}
+  if(name==='dashboard')renderDashboard();
+  if(name==='analytics')renderAnalytics();
+  if(name==='students')renderStudents();
+  window.scrollTo({top:0});
+}
+/* Charts + stats */
+function last7(){
+  const a=analytics(),out=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
+    const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    out.push({key:k,day:d.toLocaleDateString('en-GB',{weekday:'short'}),count:a.views[k]||0});}
+  return out;
+}
+function chartHTML(){
+  const days=last7(),max=Math.max(1,...days.map(d=>d.count));
+  return days.map(d=>'<div class="bar-col"><span class="bar-val">'+d.count+'</span><div class="bar" style="height:'+Math.max(3,Math.round(d.count/max*105))+'px" title="'+d.key+': '+d.count+' views"></div><span class="bar-day">'+d.day+'</span></div>').join('');
+}
+function statCard(ic,num,lbl){return '<div class="stat"><div class="ic">'+icon(ic)+'</div><div class="num">'+num+'</div><div class="lbl">'+lbl+'</div></div>'}
+function renderDashboard(){
+  const s=students(),a=analytics();
+  const certified=s.filter(x=>x.status==='Certified').length;
+  document.getElementById('dashStats').innerHTML=
+    statCard('students',s.length,'Students')+
+    statCard('award',certified,'Certified')+
+    statCard('courses',courses().length,'Courses')+
+    statCard('eye',a.totalViews,'Site Visits');
+  document.getElementById('dashChart').innerHTML=chartHTML();
+  const recent=[...s].slice(-5).reverse();
+  document.getElementById('recentStudents').innerHTML=recent.length?recent.map(x=>
+    '<div class="rankrow"><span class="rk">'+esc((x.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="nm">'+esc(x.name)+'<br><small style="color:var(--muted)">'+esc(x.course||'')+(x.joined?' · '+esc(x.joined):'')+'</small></span><span class="badge b-'+esc(x.status||'Learning')+'">'+esc(x.status||'Learning')+'</span></div>').join('')
+    :'<p class="empty">No students added yet. Use Add Student to add your first admission.</p>';
+}
+function rankList(obj,emptyMsg){
+  const rows=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if(!rows.length)return '<p class="empty">'+emptyMsg+'</p>';
+  return rows.map((r,i)=>'<div class="rankrow"><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(r[0])+'</span><span class="ct">'+r[1]+'</span></div>').join('');
+}
+function renderAnalytics(){
+  const a=analytics();
+  const courseClickTotal=Object.values(a.courseClicks).reduce((n,v)=>n+(+v||0),0);
+  const finderTotal=Object.values(a.finder).reduce((n,v)=>n+(+v||0),0);
+  document.getElementById('anaStats').innerHTML=
+    statCard('eye',a.totalViews,'Total Views')+
+    statCard('chat',a.whatsappClicks,'WhatsApp Clicks')+
+    statCard('courses',courseClickTotal,'Course Clicks')+
+    statCard('target',finderTotal,'Finder Uses');
+  document.getElementById('anaChart').innerHTML=chartHTML();
+  document.getElementById('anaCourses').innerHTML=rankList(a.courseClicks,'No course clicks recorded yet. They will appear here as visitors browse the site in this browser.');
+  document.getElementById('anaFinder').innerHTML=rankList(a.finder,'No course finder interests recorded yet.');
+}
+/* Students CRUD */
+function fillCourseSelects(){
+  const titles=courses().map(c=>c.title).filter(Boolean);
+  const cur=document.getElementById('stuFilterCourse').value;
+  document.getElementById('stuFilterCourse').innerHTML='<option value="">All Courses</option>'+titles.map(t=>'<option>'+esc(t)+'</option>').join('');
+  document.getElementById('stuFilterCourse').value=cur;
+  document.getElementById('stuCourse').innerHTML=titles.map(t=>'<option>'+esc(t)+'</option>').join('');
+}
+function renderStudents(){
+  fillCourseSelects();
+  const s=students();
+  document.getElementById('stuStats').innerHTML=
+    statCard('students',s.length,'Total Students')+
+    statCard('courses',s.filter(x=>x.status==='Learning').length,'Learning')+
+    statCard('check',s.filter(x=>x.status==='Completed').length,'Completed')+
+    statCard('award',s.filter(x=>x.status==='Certified').length,'Certified');
+  const q=(document.getElementById('stuSearch').value||'').trim().toLowerCase();
+  const fc=document.getElementById('stuFilterCourse').value;
+  const fs=document.getElementById('stuFilterStatus').value;
+  const rows=s.filter(x=>{
+    if(fc&&x.course!==fc)return false;
+    if(fs&&x.status!==fs)return false;
+    if(q&&!((x.name||'')+' '+(x.phone||'')+' '+(x.notes||'')+' '+(x.course||'')).toLowerCase().includes(q))return false;
+    return true;});
+  const list=document.getElementById('stuList');
+  if(!s.length){list.innerHTML='<p class="empty">No students yet. Tap <b style="color:var(--gold)">Add Student</b> to add your first admission — name, WhatsApp number, course and status. Your records are saved in this browser; use Export CSV for a backup.</p>';return}
+  if(!rows.length){list.innerHTML='<p class="empty">No students match your search or filters.</p>';return}
+  list.innerHTML='<div class="tblwrap"><table><thead><tr><th>Name</th><th>Phone / WhatsApp</th><th>Course</th><th>Status</th><th>Joined</th><th>Notes</th><th>Actions</th></tr></thead><tbody>'+
+    rows.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.phone||'—')+'</td><td>'+esc(x.course||'—')+'</td><td><span class="badge b-'+esc(x.status||'Learning')+'">'+esc(x.status||'Learning')+'</span></td><td>'+esc(x.joined||'—')+'</td><td>'+esc(x.notes||'—')+'</td><td><span class="acts"><button class="btn btn-outline btn-sm" onclick="openStudentForm(\''+x.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="deleteStudent(\''+x.id+'\')">Delete</button></span></td></tr>').join('')+
+    '</tbody></table></div><p class="empty">Showing '+rows.length+' of '+s.length+' students.</p>';
+}
+function openStudentForm(id){
+  fillCourseSelects();
+  const s=id?students().find(x=>String(x.id)===String(id)):null;
+  document.getElementById('stuModalTitle').innerHTML=s?'Edit <span>Student</span>':'Add <span>Student</span>';
+  document.getElementById('stuId').value=s?s.id:'';
+  document.getElementById('stuName').value=s?s.name||'':'';
+  document.getElementById('stuPhone').value=s?s.phone||'':'';
+  if(s&&s.course)document.getElementById('stuCourse').value=s.course;
+  document.getElementById('stuStatus').value=s?s.status||'Learning':'Learning';
+  document.getElementById('stuJoined').value=s?s.joined||'':new Date().toISOString().slice(0,10);
+  document.getElementById('stuNotes').value=s?s.notes||'':'';
+  document.getElementById('stuErr').textContent='';
+  document.getElementById('stuModal').classList.remove('hidden');
+  document.getElementById('stuName').focus();
+}
+function closeStudentForm(){document.getElementById('stuModal').classList.add('hidden')}
+function saveStudent(){
+  const name=document.getElementById('stuName').value.trim();
+  if(!name){document.getElementById('stuErr').textContent='Please enter the student name.';return}
+  const data={name:name,
+    phone:document.getElementById('stuPhone').value.trim(),
+    course:document.getElementById('stuCourse').value,
+    status:document.getElementById('stuStatus').value,
+    joined:document.getElementById('stuJoined').value,
+    notes:document.getElementById('stuNotes').value.trim()};
+  const id=document.getElementById('stuId').value;
+  const s=students();
+  if(id){const i=s.findIndex(x=>String(x.id)===String(id));if(i>-1)s[i]=Object.assign({},s[i],data);}
+  else s.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)},data));
+  saveStudents(s);closeStudentForm();renderStudents();renderDashboard();
+  toast(id?'Student updated':'Student added');
+}
+function deleteStudent(id){
+  const s=students(),x=s.find(y=>String(y.id)===String(id));
+  if(!confirm('Delete student "'+(x?x.name:'')+'"? This cannot be undone.'))return;
+  saveStudents(s.filter(y=>String(y.id)!==String(id)));
+  renderStudents();renderDashboard();toast('Student deleted');
+}
+function exportCSV(){
+  const s=students();
+  if(!s.length)return toast('No students to export yet');
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv=['Name,Phone,Course,Status,Joined,Notes'].concat(s.map(x=>[x.name,x.phone,x.course,x.status,x.joined,x.notes].map(cell).join(','))).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='lws-students.csv';a.click();toast('Students exported');
+}
+document.getElementById('stuModal').addEventListener('click',e=>{if(e.target.id==='stuModal')closeStudentForm()});
+/* CMS fields (preserved) */
+function fieldHTML(type,k,label,def){
+  const store=type==='text'?cms.texts:type==='img'?cms.images:cms.links;
+  const val=store[k]!==undefined?store[k]:def;
+  let h='<label>'+label+'</label>';
+  if(type==='text'&&(k==='founder_quote'||String(val).length>90))h+='<textarea rows="4" data-type="'+type+'" data-key="'+k+'">'+esc(val)+'</textarea>';
+  else h+='<input data-type="'+type+'" data-key="'+k+'" value="'+esc(val)+'">';
+  if(type==='img')h+='<label style="cursor:pointer;color:var(--gold)">Upload image instead<input type="file" accept="image/*" class="hidden" onchange="uploadImg(this,\''+k+'\')"></label>'+(val?'<img class="thumb" src="'+esc(val)+'" alt="">':'');
+  return h;
+}
+function renderGroups(){
+  const byType={text:[],img:[],link:[]};
+  FIELDS.forEach(g=>{
+    const items={text:[],img:[],link:[]};
+    g.items.forEach(it=>items[it[0]].push(it));
+    ['text','img','link'].forEach(t=>{
+      if(items[t].length)byType[t].push('<div class="card"><h2>'+g.group+'</h2>'+items[t].map(it=>fieldHTML(it[0],it[1],it[2],it[3])).join('')+'<div class="row"><button class="btn btn-gold" onclick="saveAll()">Save Changes</button></div></div>');
+    });
+  });
+  document.getElementById('contentGroups').innerHTML=byType.text.join('');
+  document.getElementById('mediaGroups').innerHTML=byType.img.join('')||'<div class="card"><p class="empty">No images.</p></div>';
+  document.getElementById('linkGroups').innerHTML=byType.link.join('');
+  document.getElementById('tickerText').value=cms.texts.ticker_text!==undefined?cms.texts.ticker_text:'';
+  document.getElementById('popupEnabled').checked=cms.settings.popupEnabled!==false;
+  document.getElementById('popupDelay').value=cms.settings.popupDelay;
 }
 function courses(){return cms.courses&&cms.courses.length?cms.courses:JSON.parse(JSON.stringify(DEFAULT_COURSES))}
 function renderCourses(){
   document.getElementById('courseList').innerHTML=courses().map((c,i)=>
    '<div class="course-item"><h3>'+esc(c.title||'Course '+(i+1))+'<span>'+
-   '<button class="btn btn-outline btn-sm" onclick="moveCourse('+i+',-1)">↑</button> '+
-   '<button class="btn btn-outline btn-sm" onclick="moveCourse('+i+',1)">↓</button> '+
+   '<button class="btn btn-outline btn-sm" onclick="moveCourse('+i+',-1)" aria-label="Move up">&#8593;</button> '+
+   '<button class="btn btn-outline btn-sm" onclick="moveCourse('+i+',1)" aria-label="Move down">&#8595;</button> '+
    '<button class="btn btn-red btn-sm" onclick="delCourse('+i+')">Delete</button></span></h3>'+
    '<label>Title</label><input data-ci="'+i+'" data-cf="title" value="'+esc(c.title)+'">'+
    '<label>Subtitle</label><input data-ci="'+i+'" data-cf="sub" value="'+esc(c.sub)+'">'+
    '<label>Icon</label><select data-ci="'+i+'" data-cf="icon">'+['code','clapper','palette','bot','trend','spark'].map(n=>'<option '+(c.icon===n?'selected':'')+'>'+n+'</option>').join('')+'</select>'+
    '<label>Image URL</label><input data-ci="'+i+'" data-cf="img" value="'+esc(c.img)+'">'+
    '<label style="cursor:pointer;color:var(--gold)">Upload course image<input type="file" accept="image/*" class="hidden" onchange="uploadCourseImg(this,'+i+')"></label>'+
-   (c.img?'<img class="thumb" src="'+esc(c.img)+'">':'')+
+   (c.img?'<img class="thumb" src="'+esc(c.img)+'" alt="">':'')+
    '<label>Description (What you will build)</label><textarea rows="3" data-ci="'+i+'" data-cf="desc">'+esc(c.desc)+'</textarea></div>').join('');
 }
 function collectCourses(){
   const list=courses();
-  document.querySelectorAll('[data-ci]').forEach(el=>{list[+el.dataset.ci][el.dataset.cf]=el.value});
+  document.querySelectorAll('[data-ci]').forEach(el=>{if(list[+el.dataset.ci])list[+el.dataset.ci][el.dataset.cf]=el.value});
   return list;
 }
 function addCourse(){cms.courses=collectCourses();cms.courses.push({icon:'spark',title:'New Course',sub:'Course subtitle',img:'assets/course-ai2.webp',desc:'What students will build in this course.'});renderCourses();toast('Course added — edit and Save');}
@@ -154,24 +587,29 @@ function compress(file,cb){
     cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/webp',.8));};
   img.src=URL.createObjectURL(file);
 }
-function uploadImg(input,key){if(!input.files[0])return;compress(input.files[0],url=>{cms.images[key]=url;saveAll(false);render();toast('Image uploaded & saved');});}
+function uploadImg(input,key){if(!input.files[0])return;compress(input.files[0],url=>{cms.images[key]=url;saveAll(false);renderGroups();toast('Image uploaded & saved');});}
 function uploadCourseImg(input,i){if(!input.files[0])return;compress(input.files[0],url=>{cms.courses=collectCourses();cms.courses[i].img=url;saveAll(false);renderCourses();toast('Image uploaded & saved');});}
 function saveAll(show=true){
   document.querySelectorAll('[data-type]').forEach(el=>{
     const store=el.dataset.type==='text'?cms.texts:el.dataset.type==='img'?cms.images:cms.links;
     if(el.value.trim())store[el.dataset.key]=el.value;
   });
+  cms.settings={popupEnabled:document.getElementById('popupEnabled').checked,
+    popupDelay:parseFloat(document.getElementById('popupDelay').value)||0};
   cms.courses=collectCourses();
-  try{localStorage.setItem(KEY,JSON.stringify(cms));if(show)toast('Saved — open Preview Site');}
+  try{localStorage.setItem(KEY,JSON.stringify(cms));if(show)toast('Saved — open View Site to preview');}
   catch(e){toast('Storage full — use smaller images');}
+  renderDashboard();
 }
 function exportJSON(){saveAll(false);const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(cms,null,2)],{type:'application/json'}));
   a.download='lws-website-data.json';a.click();toast('Exported');}
 function importJSON(input){if(!input.files[0])return;input.files[0].text().then(t=>{
-  try{cms=JSON.parse(t);localStorage.setItem(KEY,JSON.stringify(cms));render();toast('Imported & saved');}
+  try{cms=normalize(JSON.parse(t));localStorage.setItem(KEY,JSON.stringify(cms));renderAll();toast('Imported & saved');}
   catch(e){toast('Invalid file');}});}
-function resetAll(){if(!confirm('Reset all changes to default?'))return;
-  localStorage.removeItem(KEY);cms=load();render();toast('Reset done');}
+function resetAll(){if(!confirm('Reset all website content changes to default? Student records and analytics are kept.'))return;
+  localStorage.removeItem(KEY);cms=load();renderAll();toast('Reset done');}
+function renderAll(){renderGroups();renderCourses();renderDashboard();renderAnalytics();renderStudents();}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+buildNav();
 </script></body></html>
