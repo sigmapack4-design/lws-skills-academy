@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /student.html
+Disallow: /teacher.html
+
+Sitemap: https://sigmapack4-design.github.io/lws-skills-academy/sitemap.xml

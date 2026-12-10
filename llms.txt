@@ -1,0 +1,17 @@
+# LWS Skills Academy
+
+> Online skills academy in Pakistan. Live courses in Web Development, Video Editing, Graphic Design, Vibe Coding, SEO and AI Tools. 800+ students, 300+ certified. Founder: Yawar Rawi.
+
+## Main pages
+- Home / courses / registration: https://sigmapack4-design.github.io/lws-skills-academy/
+- About: https://sigmapack4-design.github.io/lws-skills-academy/about.html
+- Contact: https://sigmapack4-design.github.io/lws-skills-academy/contact.html
+- Blog: https://sigmapack4-design.github.io/lws-skills-academy/blog/index.html
+- Verify certificate: https://sigmapack4-design.github.io/lws-skills-academy/verify.html
+- Privacy: https://sigmapack4-design.github.io/lws-skills-academy/privacy.html
+- Terms: https://sigmapack4-design.github.io/lws-skills-academy/terms.html
+
+## Community
+- WhatsApp Community: https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk
+- WhatsApp Channel: https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I
+- YouTube: https://www.youtube.com/@sigmapackofficial

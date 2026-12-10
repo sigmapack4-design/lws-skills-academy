@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://lws-api-chi.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Student Panel — LWS Skills Academy</title>
 <meta name="description" content="LWS Skills Academy Student Panel — track your course progress and download your certificate.">
 <link rel="icon" href="assets/favicon.png">
@@ -95,13 +97,26 @@ footer{border-top:1px solid var(--border);padding:26px 20px 40px;text-align:cent
   <div id="loginCard" class="card">
     <img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy">
     <h1>Student <span>Login</span></h1>
-    <p style="color:var(--muted);margin:10px 0 4px">Log in with the WhatsApp number or email and password you used during online registration.</p>
-    <label for="loginId">WhatsApp Number or Email</label>
-    <input type="text" id="loginId" placeholder="03xx xxxxxxx or you@example.com" autocomplete="username">
+    <p style="color:var(--muted);margin:10px 0 4px">Log in with your username, WhatsApp number or email and the password you used during online registration.</p>
+    <label for="loginId">Username, WhatsApp Number or Email</label>
+    <input type="text" id="loginId" placeholder="username, 03xx xxxxxxx or you@example.com" autocomplete="username">
     <label for="loginPw">Password</label>
     <input type="password" id="loginPw" placeholder="Your password" autocomplete="current-password">
     <div class="row"><button class="btn btn-gold" style="flex:1" onclick="login()">Login to Student Panel</button></div>
     <p id="loginErr" style="color:#F87171;margin-top:12px;font-size:14px"></p>
+    <p style="margin-top:14px"><button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('forgotBox').classList.toggle('hidden')">Forgot password?</button></p>
+    <div id="forgotBox" class="hidden" style="text-align:left;margin-top:10px">
+      <p style="color:var(--muted);font-size:13.5px">Enter your username, WhatsApp number or email. A 6-digit reset code will be created — contact LWS Skills Academy on WhatsApp to receive it (no email is sent). Code expires in 30 minutes.</p>
+      <label for="forgotId">Username, WhatsApp Number or Email</label>
+      <input type="text" id="forgotId" placeholder="03xx xxxxxxx or you@example.com" autocomplete="username">
+      <div class="row"><button class="btn btn-outline" style="flex:1" onclick="requestReset()">Request Reset Code</button></div>
+      <label for="resetCode">6-Digit Code (from academy on WhatsApp)</label>
+      <input type="text" id="resetCode" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code">
+      <label for="resetNewPw">New Password (min 8, letter + number)</label>
+      <input type="password" id="resetNewPw" autocomplete="new-password">
+      <div class="row"><button class="btn btn-gold" style="flex:1" onclick="submitReset()">Reset Password</button></div>
+      <p id="forgotMsg" style="margin-top:10px;font-size:14px"></p>
+    </div>
     <p style="color:var(--muted);font-size:14px;margin-top:16px">Not registered yet? <a href="index.html#register" style="color:var(--gold);font-weight:800">Register Online</a></p>
   </div>
 
@@ -139,6 +154,26 @@ footer{border-top:1px solid var(--border);padding:26px 20px 40px;text-align:cent
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
             <span>YouTube Channel<small>Free lessons and class recordings</small></span></a>
         </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="card no-print" id="payCard">
+      <h2>Course Payment</h2>
+      <div class="info-row"><span class="k">Payment Status</span><span class="v" id="payStatus">—</span></div>
+      <div class="info-row"><span class="k">Course Fee</span><span class="v" id="payFee">—</span></div>
+      <div class="info-row"><span class="k">Method / Transaction</span><span class="v" id="payMethodInfo">—</span></div>
+      <div id="payMethodsInfo" style="color:var(--muted);font-size:14px;margin-top:12px"></div>
+      <div id="payUploadBox">
+        <div class="formgrid">
+          <div><label for="payMethodSel">Payment Method</label><select id="payMethodSel"><option value="">Select method</option><option>SadaPay</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>Other</option></select></div>
+          <div><label for="payTxnIn">Transaction ID (optional)</label><input id="payTxnIn" type="text" placeholder="TID / reference no."></div>
+        </div>
+        <label for="payShotIn">Payment Screenshot</label>
+        <input id="payShotIn" type="file" accept="image/jpeg,image/png,image/webp">
+        <img id="payShotPrev" alt="Payment screenshot preview" style="display:none;max-width:220px;width:100%;border-radius:10px;margin-top:10px">
+        <div class="row"><button class="btn btn-gold" onclick="uploadPayment()">Upload Payment Screenshot</button></div>
+        <p id="payMsg" style="margin-top:10px;font-size:14px"></p>
       </div>
     </div>
 
@@ -180,7 +215,7 @@ footer{border-top:1px solid var(--border);padding:26px 20px 40px;text-align:cent
         <div class="row"><button class="btn btn-outline" onclick="changePassword()">Change Password</button></div>
       </div>
     </div>
-    <div class="note no-print">Your student account is saved in this browser until the academy backend is connected. Use the same device/browser you registered on.</div>
+    <div class="note no-print">Your student account, payment status and certificate sync across devices via the academy backend.</div>
   </div>
 </main>
 
@@ -258,10 +293,24 @@ function render(){
   document.getElementById('progressSteps').innerHTML=STEPS.map((s,i)=>
     '<div class="step'+(i<=idx&&me.status!=='Rejected'?' done':'')+'"><div class="dot">'+(i<idx||me.status==='Certified'&&i===3?'&#10003;':(i+1))+'</div><small>'+s[0]+'</small><span>'+s[1]+'</span></div>').join('');
   document.getElementById('statusNote').textContent=STATUS_NOTE[me.status]||'';
+  renderPayment();
   const certified=me.status==='Certified';
   document.getElementById('certLocked').classList.toggle('hidden',certified);
   document.getElementById('certReady').classList.toggle('hidden',!certified);
   if(certified)drawCert();
+}
+function renderPayment(){
+  var pay=me.payment||{status:'Unpaid'};
+  var labels={Verified:'Verified',PendingVerification:'Pending Verification',Rejected:'Rejected — please re-upload',Unpaid:'Unpaid'};
+  document.getElementById('payStatus').textContent=labels[pay.status]||pay.status||'Unpaid';
+  document.getElementById('payFee').textContent=pay.fee?('Rs '+Number(pay.fee).toLocaleString('en-PK')):'Fee: ask on WhatsApp';
+  document.getElementById('payMethodInfo').textContent=(pay.method||'—')+(pay.txnId?' · '+pay.txnId:'');
+  document.getElementById('payUploadBox').style.display=pay.status==='Verified'?'none':'block';
+  var methods=(window.LWS_CMS&&window.LWS_CMS.paymentMethods||[]).filter(function(m){return m.accountNumber;});
+  var esc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+  document.getElementById('payMethodsInfo').innerHTML=methods.length?methods.map(function(m){
+    return '<div><b style="color:#fff">'+esc(m.name)+'</b> — '+esc(m.accountName||'')+' <b style="color:var(--gold)">'+esc(m.accountNumber)+'</b>'+(m.instructions?' · '+esc(m.instructions):'')+'</div>';}).join('')
+    :'Contact on WhatsApp for payment details.';
 }
 function updateMe(patch){
   const all=load(STUKEY);const i=all.findIndex(s=>String(s.id)===String(me.id));
@@ -277,7 +326,7 @@ function saveProfile(){
 }
 async function changePassword(){
   const p1=document.getElementById('newPass').value, p2=document.getElementById('newPass2').value;
-  if(p1.length<6)return toast('Password must be at least 6 characters');
+  if(p1.length<8||!/[A-Za-z]/.test(p1)||!/\d/.test(p1))return toast('Password must be at least 8 characters with a letter and a number');
   if(p1!==p2)return toast('Passwords do not match');
   updateMe({passwordHash:await hash(p1)});
   document.getElementById('newPass').value='';document.getElementById('newPass2').value='';
@@ -389,7 +438,7 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
   changePassword=async function(){
     var p1=document.getElementById('newPass').value,p2=document.getElementById('newPass2').value;
     if(token){
-      if(p1.length<6)return toast('Password must be at least 6 characters');
+      if(p1.length<8||!/[A-Za-z]/.test(p1)||!/\d/.test(p1))return toast('Password must be at least 8 characters with a letter and a number');
       if(p1!==p2)return toast('Passwords do not match');
       var cur=prompt('Enter your current password to confirm:');
       if(cur===null)return;
@@ -404,13 +453,276 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
   if(token){api('/student/me').then(function(x){
     if(x.student){me=cacheMe(x.student);sessionStorage.setItem(SESKEY,String(me.id));showDash();}
   }).catch(function(){});}
+  window.requestReset=async function(){
+    var loginId=document.getElementById('forgotId').value.trim();
+    var msg=document.getElementById('forgotMsg');
+    if(!loginId){msg.style.color='#F87171';msg.textContent='Enter your WhatsApp number or email.';return;}
+    try{var d=await fetch(API+'/student/forgot',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({login:loginId})}).then(function(r){return r.json().catch(function(){return{}}).then(function(x){
+          if(!r.ok)throw new Error(x.error||'Request failed');return x;});});
+      msg.style.color='#6EE7B7';msg.textContent=d.message;
+    }catch(e){msg.style.color='#F87171';msg.textContent=e.message;}};
+  window.submitReset=async function(){
+    var loginId=document.getElementById('forgotId').value.trim();
+    var code=document.getElementById('resetCode').value.trim();
+    var pw=document.getElementById('resetNewPw').value;
+    var msg=document.getElementById('forgotMsg');
+    if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw)){msg.style.color='#F87171';msg.textContent='New password must be at least 8 characters with a letter and a number.';return;}
+    try{var d=await fetch(API+'/student/reset',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({login:loginId,code:code,newPassword:pw})}).then(function(r){return r.json().catch(function(){return{}}).then(function(x){
+          if(!r.ok)throw new Error(x.error||'Reset failed');return x;});});
+      msg.style.color='#6EE7B7';msg.textContent=d.message||'Password reset. Log in now.';
+      document.getElementById('loginId').value=loginId;
+    }catch(e){msg.style.color='#F87171';msg.textContent=e.message;}};
+  var payShotData='';
+  var shotIn=document.getElementById('payShotIn');
+  if(shotIn)shotIn.addEventListener('change',function(){
+    var f=this.files[0];payShotData='';
+    var prev=document.getElementById('payShotPrev');prev.style.display='none';
+    if(!f)return;
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type)){document.getElementById('payMsg').textContent='Screenshot must be JPG, PNG or WebP.';this.value='';return;}
+    var img=new Image();img.onload=function(){
+      var scale=Math.min(1,1000/Math.max(img.width,img.height));
+      var cv=document.createElement('canvas');cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      var q=0.82;payShotData=cv.toDataURL('image/jpeg',q);
+      while(payShotData.length>640000&&q>0.35){q-=0.12;payShotData=cv.toDataURL('image/jpeg',q);}
+      if(payShotData.length>720000){payShotData='';document.getElementById('payMsg').textContent='Screenshot is too large.';return;}
+      prev.src=payShotData;prev.style.display='block';URL.revokeObjectURL(img.src);};
+    img.src=URL.createObjectURL(f);});
+  window.uploadPayment=async function(){
+    var msg=document.getElementById('payMsg');
+    if(!token){msg.style.color='#F87171';msg.textContent='Please log in again to upload payment.';return;}
+    if(!payShotData){msg.style.color='#F87171';msg.textContent='Please choose a payment screenshot first.';return;}
+    try{var d=await api('/student/payment','POST',{
+        method:document.getElementById('payMethodSel').value,
+        txnId:document.getElementById('payTxnIn').value.trim(),screenshot:payShotData});
+      me=cacheMe(d.student);render();
+      msg.style.color='#6EE7B7';msg.textContent='Screenshot uploaded — payment is pending verification.';
+      toast('Payment screenshot uploaded');
+    }catch(e){msg.style.color='#F87171';msg.textContent=e.message;}};
   /* CMS links from backend */
   fetch(API+'/cms').then(function(r){return r.json()}).then(function(d){
+    window.LWS_CMS=d&&d.cms; if(me)renderPayment();
     var L=d&&d.cms&&d.cms.links;if(!L)return;
     if(L.group_link){document.getElementById('linkGroup').href=L.group_link;document.getElementById('footGroup').href=L.group_link;}
     if(L.channel_link){document.getElementById('linkChannel').href=L.channel_link;document.getElementById('footChannel').href=L.channel_link;}
     if(L.youtube_link){document.getElementById('linkYoutube').href=L.youtube_link;document.getElementById('footYoutube').href=L.youtube_link;}
   }).catch(function(){});
 })();
+</script>
+<script>
+/* LWS Student Panel Phase 2/3: academy sections + drawer */
+(function(){
+var API='https://lws-api-chi.vercel.app/api';
+function tok(){return localStorage.getItem('lws_student_token')||'';}
+function api(path,method,body){return fetch(API+path,{method:method||'GET',
+ headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok()},
+ body:body?JSON.stringify(body):undefined}).then(function(r){
+  return r.json().catch(function(){return{};}).then(function(d){
+   if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;});});}
+function E(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+var css=document.createElement('style');css.textContent=
+'.ac-item{border:1px solid rgba(255,180,0,.25);border-radius:14px;padding:16px;margin-bottom:12px;background:rgba(255,255,255,.02);overflow-wrap:anywhere}'+
+'.ac-item h3{font-size:17px;margin-bottom:4px}.ac-item p{color:var(--muted);font-size:14px;white-space:pre-line}'+
+'.ac-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(255,180,0,.15);color:var(--gold);border:1px solid rgba(255,180,0,.4);margin-right:6px}'+
+'.ac-badge.red{background:rgba(220,38,38,.15);color:#F87171;border-color:rgba(220,38,38,.5)}'+
+'.ac-badge.green{background:rgba(34,197,94,.15);color:#6EE7B7;border-color:rgba(34,197,94,.5)}'+
+'.ac-thumb{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin:10px 0}'+
+'#acDrawerBg{position:fixed;inset:0;background:rgba(3,6,16,.7);z-index:1900;display:none}'+
+'#acDrawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:linear-gradient(180deg,#0C1530,#050A18);z-index:1901;transform:translateX(105%);transition:transform .35s ease;overflow-y:auto;padding:20px 16px;border-left:1px solid rgba(255,180,0,.35)}'+
+'#acDrawer.open{transform:none}.ac-navbtn{display:block;width:100%;text-align:left;background:none;border:0;color:#E6EBF7;font:inherit;font-weight:700;padding:13px 14px;border-radius:12px;cursor:pointer}'+
+'.ac-navbtn:hover,.ac-navbtn.active{background:rgba(255,180,0,.14);color:var(--gold)}';
+document.head.appendChild(css);
+
+/* drawer */
+var bg=document.createElement('div');bg.id='acDrawerBg';
+var dr=document.createElement('aside');dr.id='acDrawer';dr.setAttribute('aria-label','Student menu');
+dr.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">'+
+ '<b style="font-family:Poppins,sans-serif">Student Menu</b>'+
+ '<button class="btn btn-ghost btn-sm" id="acDrawerX" aria-label="Close menu">✕</button></div><nav id="acDrawerNav"></nav>';
+document.body.appendChild(bg);document.body.appendChild(dr);
+var savedY=0;
+function openDrawer(){renderNav();bg.style.display='block';dr.classList.add('open');
+ savedY=window.scrollY;document.body.style.position='fixed';document.body.style.top=(-savedY)+'px';
+ document.body.style.left='0';document.body.style.right='0';document.body.style.width='100%';}
+function closeDrawer(){if(!dr.classList.contains('open'))return;dr.classList.remove('open');bg.style.display='none';
+ document.body.style.position='';document.body.style.top='';document.body.style.left='';
+ document.body.style.right='';document.body.style.width='';window.scrollTo(0,savedY);}
+bg.addEventListener('click',closeDrawer);
+dr.querySelector('#acDrawerX').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+var LINKS=[['My Dashboard','#dash'],['Notices','#acNotices'],['Live Class & Timetable','#acBatch'],
+ ['Assignments','#acAssignments'],['Quizzes','#acQuizzes'],['Course Materials','#acMaterials'],
+ ['Attendance','#acAttendance'],['Leaderboard','#acBoard'],['Support Tickets','#acTickets'],
+ ['Payment','#payCard'],['Certificate','#certCard']];
+function renderNav(){
+ document.getElementById('acDrawerNav').innerHTML=LINKS.map(function(l){
+  return '<button class="ac-navbtn" data-go="'+l[1]+'">'+E(l[0])+
+   (l[1]==='#acNotices'&&window.__acNoticeCount?' <span class="ac-badge red">'+window.__acNoticeCount+'</span>':'')+
+   '</button>';}).join('')+
+  '<button class="ac-navbtn" data-go="__site">Website</button>'+
+  '<button class="ac-navbtn" data-go="__logout">Logout</button>';
+ dr.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-go');closeDrawer();
+  if(t==='__site')location.href='index.html';
+  else if(t==='__logout')logout();
+  else{var el=document.querySelector(t);if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth'});},60);}});});}
+var hwrap=document.querySelector('.hwrap');
+if(hwrap){var burger=document.createElement('button');
+ burger.className='btn btn-outline';burger.style.cssText='padding:9px 16px;font-size:14px';
+ burger.innerHTML='☰ Menu';burger.setAttribute('aria-label','Open student menu');
+ burger.addEventListener('click',openDrawer);hwrap.appendChild(burger);}
+
+/* username in profile */
+var profGrid=document.querySelector('#dash .formgrid');
+if(profGrid){var d=document.createElement('div');
+ d.innerHTML='<label for="pUsername">Username (unique, for login)</label><input id="pUsername" type="text" autocomplete="username">';
+ profGrid.appendChild(d);}
+var _saveProfile2=saveProfile;
+saveProfile=function(){_saveProfile2();
+ var un=(document.getElementById('pUsername')||{}).value;
+ if(tok()&&un&&me&&un.trim().toLowerCase()!==(me.username||'')){
+  api('/student/me','PATCH',{username:un.trim().toLowerCase()})
+   .then(function(x){me.username=x.student.username;toast('Username updated');})
+   .catch(function(e){toast(e.message);});}};
+
+/* academy sections container */
+var dash=document.getElementById('dash');
+var host=document.createElement('div');host.id='acHost';host.className='no-print';
+if(dash)dash.appendChild(host);
+var data=null,shotData={};
+function compress(file){return new Promise(function(res,rej){
+ var img=new Image();img.onload=function(){
+  var scale=Math.min(1,1000/Math.max(img.width,img.height));
+  var cv=document.createElement('canvas');cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  var q=0.82,out=cv.toDataURL('image/jpeg',q);
+  while(out.length>560000&&q>0.35){q-=0.12;out=cv.toDataURL('image/jpeg',q);}
+  URL.revokeObjectURL(img.src);res(out);};
+ img.onerror=rej;img.src=URL.createObjectURL(file);});}
+
+function render(){
+ if(!data)return;
+ window.__acNoticeCount=(data.posts||[]).length;
+ var today=new Date().toISOString().slice(0,10);
+ var subBy={};(data.submissions||[]).forEach(function(s){subBy[s.assignmentId]=s;});
+ var attBy={};(data.attempts||[]).forEach(function(a){attBy[a.quizId]=a;});
+ var h='';
+ h+='<div class="card" id="acNotices"><h2>Notices & Announcements '+
+   (data.posts.length?'<span class="ac-badge red">'+data.posts.length+'</span>':'')+'</h2>'+
+   (data.posts.length?data.posts.map(function(x){
+     return '<div class="ac-item"><span class="ac-badge">'+E(x.type)+'</span><h3>'+E(x.title)+'</h3>'+
+      (x.image?'<img class="ac-thumb" loading="lazy" src="'+E(x.image)+'" alt="">':'')+
+      '<p>'+E(x.date||'')+'</p><p>'+E(x.body||'')+'</p></div>';}).join('')
+    :'<p class="sub">No notices yet.</p>')+'</div>';
+ h+='<div class="card" id="acBatch"><h2>My Batch, Timetable & Live Class</h2>'+
+   (data.batches.length?data.batches.map(function(b){
+     return '<div class="ac-item"><h3>'+E(b.name)+'</h3><p>'+E(b.course||'')+' · '+E(b.days||'')+' '+E(b.timing||'')+
+      '<br>Teacher: '+E(b.teacherName||'—')+'<br>Start: '+E(b.startDate||'—')+'</p><p>'+E(b.schedule||'')+'</p>'+
+      (b.liveLink?'<div class="row"><a class="btn btn-gold" href="'+E(b.liveLink)+'" target="_blank" rel="noopener">Join Live Class</a></div>'
+       :'<p>Live class link will appear here before class time.</p>')+'</div>';}).join('')
+    :'<p class="sub">Your batch will appear here once the academy assigns you.</p>')+'</div>';
+ h+='<div class="card" id="acAssignments"><h2>My Assignments</h2>'+
+   (data.assignments.length?data.assignments.map(function(a){
+     var s=subBy[a.id];var overdue=a.dueDate&&today>String(a.dueDate).slice(0,10)&&!s;
+     var graded=s&&s.grade!==null&&s.grade!==undefined&&s.grade!=='';
+     return '<div class="ac-item"><h3>'+E(a.title)+' '+
+      (overdue?'<span class="ac-badge red">Overdue</span>':'')+
+      (graded?'<span class="ac-badge green">Grade: '+E(s.grade)+'/100</span>':
+       s?'<span class="ac-badge">Submitted'+(s.late?' (late)':'')+'</span>':'')+'</h3>'+
+      '<p>'+E(a.course||'')+' · Due: '+E(a.dueDate||'—')+'</p><p>'+E(a.instructions||'')+'</p>'+
+      (a.link?'<p><a href="'+E(a.link)+'" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Open attachment</a></p>':'')+
+      (graded&&s.feedback?'<p><b style="color:var(--gold)">Teacher feedback:</b> '+E(s.feedback)+'</p>':'')+
+      (!graded?'<label>Your Answer</label><textarea id="sub-text-'+E(a.id)+'" rows="4" placeholder="Write your answer here">'+E(s?s.text||'':'')+'</textarea>'+
+       '<label>Attach Image (optional)</label><input type="file" id="sub-file-'+E(a.id)+'" accept="image/jpeg,image/png,image/webp">'+
+       '<div class="row"><button class="btn btn-gold btn-sm" data-submit="'+E(a.id)+'">'+(s?'Update Submission':'Submit Assignment')+'</button></div>':'')+
+      '</div>';}).join('')
+    :'<p class="sub">No assignments yet for your course/batch.</p>')+'</div>';
+ h+='<div class="card" id="acQuizzes"><h2>Quizzes</h2>'+
+   (data.quizzes.length?data.quizzes.map(function(z){
+     var att=attBy[z.id];
+     if(att)return '<div class="ac-item"><h3>'+E(z.title)+' <span class="ac-badge green">'+att.score+'/'+att.total+' ('+att.percent+'%)</span></h3><p>Attempted on '+E((att.at||'').slice(0,10))+'</p></div>';
+     return '<div class="ac-item"><h3>'+E(z.title)+'</h3><p>'+E(z.course||'')+' · '+(z.questions||[]).length+' questions</p>'+
+      (z.questions||[]).map(function(q,qi){
+        return '<div style="margin:14px 0"><p style="color:#fff;font-weight:700">'+(qi+1)+'. '+E(q.q)+'</p>'+
+         q.options.map(function(o,oi){
+          return '<label style="display:block;font-weight:500;margin:6px 0"><input type="radio" name="quiz-'+E(z.id)+'-'+qi+'" value="'+oi+'" style="width:auto"> '+E(o)+'</label>';}).join('')+'</div>';}).join('')+
+      '<div class="row"><button class="btn btn-gold btn-sm" data-quiz="'+E(z.id)+'">Submit Quiz</button></div>'+
+      '<p id="quiz-out-'+E(z.id)+'" style="margin-top:10px"></p></div>';}).join('')
+    :'<p class="sub">No quizzes yet.</p>')+'</div>';
+ h+='<div class="card" id="acMaterials"><h2>Course Materials</h2>'+
+   (data.materials.length?data.materials.map(function(m){
+     return '<div class="ac-item"><h3>'+E(m.title)+'</h3><p>'+E(m.course||'')+'</p><p>'+E(m.note||'')+'</p>'+
+      (m.link?'<div class="row"><a class="btn btn-outline btn-sm" href="'+E(m.link)+'" target="_blank" rel="noopener">Open / Download</a></div>':'')+'</div>';}).join('')
+    :'<p class="sub">No materials uploaded yet.</p>')+'</div>';
+ h+='<div class="card" id="acAttendance"><h2>My Attendance</h2>'+
+   (data.attendancePercent!==null&&data.attendancePercent!==undefined?
+     '<p style="font-family:Poppins,sans-serif;font-size:34px;font-weight:900;color:var(--gold)">'+data.attendancePercent+'%</p>':'')+
+   (data.attendance.length?data.attendance.slice(0,20).map(function(r){
+     return '<div class="ac-item" style="display:flex;justify-content:space-between"><span>'+E(r.date)+'</span>'+
+      '<span class="ac-badge '+(r.status==='P'?'green':'red')+'">'+(r.status==='P'?'Present':'Absent')+'</span></div>';}).join('')
+    :'<p class="sub">No attendance marked yet.</p>')+'</div>';
+ h+='<div class="card" id="acBoard"><h2>Leaderboard — Top Students</h2>'+
+   (data.leaderboard.length?data.leaderboard.map(function(x,i){
+     return '<div class="ac-item" style="display:flex;gap:14px;align-items:center"><span class="ac-badge">'+(i+1)+'</span>'+
+      '<span style="flex:1;min-width:0"><b>'+E(x.name)+'</b><br><small style="color:var(--muted)">'+E(x.course||'')+'</small></span>'+
+      '<b style="color:var(--gold)">'+E(x.points)+' pts</b></div>';}).join('')
+    :'<p class="sub">Points from assignments, quizzes and attendance will appear here.</p>')+'</div>';
+ h+='<div class="card" id="acTickets"><h2>Support Tickets</h2>'+
+   '<div class="formgrid"><div><label>Subject</label><input id="ticketSubject" type="text" placeholder="e.g. Payment issue"></div></div>'+
+   '<label>Message</label><textarea id="ticketMessage" rows="3" placeholder="Describe your issue"></textarea>'+
+   '<div class="row"><button class="btn btn-gold btn-sm" id="ticketCreate">Create Ticket</button></div>'+
+   (data.tickets.length?data.tickets.map(function(t){
+     return '<div class="ac-item"><h3>'+E(t.subject)+' <span class="ac-badge '+(t.status==='Open'?'red':t.status==='Answered'?'green':'')+'">'+E(t.status)+'</span></h3>'+
+      (t.messages||[]).map(function(m){return '<p style="margin:8px 0"><b style="color:'+(m.from==='admin'?'var(--gold)':'#fff')+'">'+
+       (m.from==='admin'?'Academy':'You')+':</b> '+E(m.text)+'</p>';}).join('')+
+      '<div class="formgrid"><div><input type="text" id="ticket-reply-'+E(t.id)+'" placeholder="Write a reply"></div></div>'+
+      '<div class="row"><button class="btn btn-outline btn-sm" data-ticket-reply="'+E(t.id)+'">Reply</button></div></div>';}).join('')
+    :'<p class="sub" style="margin-top:14px">No tickets yet.</p>')+'</div>';
+ host.innerHTML=h;
+ host.querySelectorAll('[data-submit]').forEach(function(b){b.addEventListener('click',async function(){
+  var id=b.getAttribute('data-submit');
+  var file=document.getElementById('sub-file-'+id);
+  var image='';
+  if(file&&file.files&&file.files[0])image=await compress(file.files[0]);
+  try{var d=await api('/student/submit','POST',{assignmentId:id,
+    text:document.getElementById('sub-text-'+id).value,image:image||undefined});
+   toast(d.late?'Submitted (late)':'Assignment submitted');load();}
+  catch(e){toast(e.message);}});});
+ host.querySelectorAll('[data-quiz]').forEach(function(b){b.addEventListener('click',async function(){
+  var id=b.getAttribute('data-quiz');
+  var quiz=data.quizzes.find(function(z){return z.id===id;});
+  var answers=(quiz.questions||[]).map(function(q,qi){
+    var sel=host.querySelector('input[name="quiz-'+id+'-'+qi+'"]:checked');
+    return sel?parseInt(sel.value):-1;});
+  try{var d=await api('/student/quiz-attempt','POST',{quizId:id,answers:answers});
+   toast('Quiz score: '+d.score+'/'+d.total+' ('+d.percent+'%)');load();}
+  catch(e){toast(e.message);}});});
+ var tc=document.getElementById('ticketCreate');
+ if(tc)tc.addEventListener('click',async function(){
+  try{await api('/student/ticket','POST',{
+    subject:document.getElementById('ticketSubject').value,
+    message:document.getElementById('ticketMessage').value});
+   toast('Ticket created');load();}
+  catch(e){toast(e.message);}});
+ host.querySelectorAll('[data-ticket-reply]').forEach(function(b){b.addEventListener('click',async function(){
+  var id=b.getAttribute('data-ticket-reply');
+  try{await api('/student/ticket-reply','POST',{id:id,
+    message:document.getElementById('ticket-reply-'+id).value});
+   toast('Reply sent');load();}
+  catch(e){toast(e.message);}});});
+ var un=document.getElementById('pUsername');
+ if(un&&me)un.value=me.username||'';
+}
+async function load(){
+ if(!tok())return;
+ try{data=await api('/student/academy');render();}catch(e){console.warn(e);}}
+var _showDash=showDash;
+showDash=function(){_showDash();load();};
+if(tok())load();
+setInterval(function(){if(tok()&&dash&&!dash.classList.contains('hidden'))load();},90000);
+})();
+
 </script>
 </body></html>
