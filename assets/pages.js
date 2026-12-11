@@ -409,3 +409,6 @@ if(quizEl){
   renderQ();
 }
 })();
+
+/* CMS images (CEO photo etc.) from backend; empty = keep default */
+(function(){try{fetch('https://lws-api-chi.vercel.app/api/cms').then(function(r){return r.json()}).then(function(d){var imgs=d&&d.cms&&d.cms.images;if(!imgs)return;Object.keys(imgs).forEach(function(k){if(!imgs[k])return;var key=k==='founder_img'?'ceo_image':k;document.querySelectorAll('[data-cms-img="'+key+'"]').forEach(function(el){el.src=imgs[k];});});}).catch(function(){});}catch(e){}})();

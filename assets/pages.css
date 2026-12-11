@@ -262,3 +262,5 @@ footer.site ul a:hover{color:var(--gold)}
 img[src*="teacher-"],img[src*="founder"],img[src*="ceo"]{object-position:center 12%}
 
 .card img.ph{max-width:none}
+
+.split-img-contain{background:#d9d9d9}.split-img-contain img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}

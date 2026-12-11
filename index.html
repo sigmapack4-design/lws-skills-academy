@@ -467,6 +467,8 @@ body.lws-locked{overflow:hidden}
 .ac-ava img{object-position:center 15%}
 .ac-img{object-position:center 30%}
 .cert-visual>img{object-position:center 40%}
+.ceo-portrait img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:#d9d9d9}
+.founder-id img{width:96px;height:auto;aspect-ratio:720/729;object-fit:contain;border-radius:16px;background:#d9d9d9}
 </style>
 </head>
 <body>
@@ -947,8 +949,8 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
   <div class="wrap center">
     <span class="eyebrow reveal">From the Founder</span>
     <h2 class="reveal" data-cms-text="founder_title">A Message From <span class="g">Our Founder</span></h2>
-    <div class="ceo-layout"><div class="ceo-portrait reveal"><img src="assets/ceo.webp" alt="Yawar Rawi — Founder &amp; CEO, LWS Skills Academy" data-cms-img="founder_img"><div class="ceo-cap"><b>Yawar Rawi</b><span>Founder &amp; CEO</span></div></div><div><blockquote class="founder-quote reveal" data-cms-text="founder_quote">"Pakistan does not have a talent shortage. It has an opportunity shortage. LWS Skills Academy was built to fix that — <b>a professional skill alongside your degree</b>, live guidance, and real practice you can start from home. <b>800+ students and 300+ certified in 2 months</b> later, that mission is only getting stronger."</blockquote>
-    <div class="founder-id reveal"><img data-cms-img="founder_img" src="assets/ceo.webp" alt="Yawar Rawi, Founder of LWS Skills Academy"><div><b>Yawar Rawi</b><span>Founder &amp; CEO, LWS Skills Academy</span></div></div>
+    <div class="ceo-layout"><div class="ceo-portrait reveal"><img src="assets/ceo.webp" alt="Yawar Rawi — Founder &amp; CEO, LWS Skills Academy" data-cms-img="ceo_image"><div class="ceo-cap"><b>Yawar Rawi</b><span>Founder &amp; CEO</span></div></div><div><blockquote class="founder-quote reveal" data-cms-text="founder_quote">"Pakistan does not have a talent shortage. It has an opportunity shortage. LWS Skills Academy was built to fix that — <b>a professional skill alongside your degree</b>, live guidance, and real practice you can start from home. <b>800+ students and 300+ certified in 2 months</b> later, that mission is only getting stronger."</blockquote>
+    <div class="founder-id reveal"><img data-cms-img="ceo_image" src="assets/ceo.webp" alt="Yawar Rawi, Founder of LWS Skills Academy"><div><b>Yawar Rawi</b><span>Founder &amp; CEO, LWS Skills Academy</span></div></div>
     </div></div><div class="founder-stats">
       <div class="fstat reveal"><div class="n">800+</div><div class="l">Students Learning</div></div>
       <div class="fstat reveal"><div class="n">300+</div><div class="l">Certified Students</div></div>
@@ -1260,7 +1262,7 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
       document.querySelectorAll('[data-cms-text="'+k+'"]').forEach(function(el){el.innerHTML=cms.texts[k];});
     });
     if(cms.images) Object.keys(cms.images).forEach(function(k){
-      document.querySelectorAll('[data-cms-img="'+k+'"]').forEach(function(el){el.src=cms.images[k];});
+      if(!cms.images[k])return;document.querySelectorAll('[data-cms-img="'+(k==='founder_img'?'ceo_image':k)+'"]').forEach(function(el){el.src=cms.images[k];});
     });
     if(cms.links) Object.keys(cms.links).forEach(function(k){
       document.querySelectorAll('[data-cms-link="'+k+'"]').forEach(function(el){el.href=cms.links[k];});
@@ -1535,7 +1537,7 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     if(cms.texts)Object.keys(cms.texts).forEach(function(k){
       document.querySelectorAll('[data-cms-text="'+k+'"]').forEach(function(el){el.innerHTML=cms.texts[k];});});
     if(cms.images)Object.keys(cms.images).forEach(function(k){
-      document.querySelectorAll('[data-cms-img="'+k+'"]').forEach(function(el){el.src=cms.images[k];});});
+      if(!cms.images[k])return;document.querySelectorAll('[data-cms-img="'+(k==='founder_img'?'ceo_image':k)+'"]').forEach(function(el){el.src=cms.images[k];});});
     if(cms.links)Object.keys(cms.links).forEach(function(k){
       document.querySelectorAll('[data-cms-link="'+k+'"]').forEach(function(el){el.href=cms.links[k];});});
     if(cms.courses&&cms.courses.length&&window.renderCourses){
@@ -1596,6 +1598,26 @@ var css=document.createElement('style');css.textContent=
 '.ac-rank{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(135deg,#FFB400,#FFC933);color:#0B1430;font-weight:900;display:flex;align-items:center;justify-content:center}'+
 '.ac-verify{max-width:640px;margin:32px auto 0;background:#101A33;border:1px solid rgba(255,180,0,.35);border-radius:18px;padding:26px}'+
 '.ac-verify input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0A1128;color:#fff;font-size:16px;margin-bottom:14px}'+
+'.gal-filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}'+
+'.gal-chip{padding:9px 20px;border-radius:999px;border:1px solid rgba(255,180,0,.45);background:transparent;color:#E6EBF7;font-weight:800;cursor:pointer;transition:.25s;font-family:inherit}'+
+'.gal-chip:hover{border-color:var(--gold);color:var(--gold)}.gal-chip.on{background:linear-gradient(135deg,#FFB400,#FFC933);color:#0B1430;border-color:transparent}'+
+'.gal-masonry{columns:3;column-gap:18px;margin-top:30px;text-align:left}@media(max-width:980px){.gal-masonry{columns:2}}@media(max-width:560px){.gal-masonry{columns:2;column-gap:12px}}'+
+'.gal-item{position:relative;margin:0 0 18px;border-radius:18px;overflow:hidden;cursor:pointer;break-inside:avoid;border:1px solid rgba(255,180,0,.3);box-shadow:0 18px 40px -18px rgba(0,0,0,.65);background:#0B1430}'+
+'@media(max-width:560px){.gal-item{margin-bottom:12px;border-radius:14px}}'+
+'.gal-item img{width:100%;display:block;transition:transform .6s cubic-bezier(.25,1,.5,1)}'+
+'.gal-item:hover img,.gal-item:focus img{transform:scale(1.08)}'+
+'.gal-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(5,10,24,.92));color:#fff;opacity:1;transform:none;transition:.35s;pointer-events:none}'+
+'.gal-item:hover .gal-cap,.gal-item:focus .gal-cap{opacity:1;transform:none}@media(hover:none){.gal-cap{opacity:1;transform:none}}'+
+'.gal-cap b{display:block;font-size:13.5px;line-height:1.35}.gal-cap span{color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}'+
+'.gal-zoom{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(11,20,48,.75);border:1px solid rgba(255,180,0,.6);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transition:.3s;pointer-events:none}'+
+'.gal-item:hover .gal-zoom{opacity:1}@media(hover:none){.gal-zoom{opacity:1}}'+
+'#galLightbox{position:fixed;inset:0;z-index:3000;background:rgba(3,6,16,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:64px 16px 24px}'+
+'#galLightbox.open{display:flex}#galLightbox img{max-width:min(1100px,100%);max-height:76vh;object-fit:contain;border-radius:16px;border:1px solid rgba(255,180,0,.45);box-shadow:0 30px 80px rgba(0,0,0,.7)}'+
+'.gal-lb-cap{color:#fff;text-align:center;margin-top:16px;max-width:760px}.gal-lb-cap b{font-size:18px}.gal-lb-cap span{display:block;color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}'+
+'.gal-lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,180,0,.6);background:rgba(11,20,48,.85);color:var(--gold);font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}'+
+'.gal-lb-btn:hover{background:var(--gold);color:#0B1430}#galPrev{left:14px}#galNext{right:14px}'+
+'#galClose{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,180,0,.6);background:rgba(11,20,48,.85);color:#fff;font-size:22px;cursor:pointer;z-index:2}'+
+'#galCount{position:absolute;top:26px;left:20px;color:#C7CEE0;font-weight:800}'+
 '#cookieNotice{position:fixed;left:16px;right:16px;bottom:16px;z-index:1500;background:#0B1430;border:1px solid rgba(255,180,0,.5);border-radius:16px;padding:16px 18px;display:none;gap:14px;align-items:center;box-shadow:0 24px 50px rgba(0,0,0,.55);max-width:760px;margin:0 auto}'+
 '#cookieNotice p{font-size:13.5px;color:#C7CEE0;flex:1;min-width:0}';
 document.head.appendChild(css);
@@ -1611,7 +1633,7 @@ host.innerHTML=
  section('achievements','Achievements','Student <span class="g">Achievements</span>','Certified students and milestones we are proud of.','<div class="ac-grid" id="acAchieve" style="text-align:left"></div>',true)+
  section('events','Events & Webinars','Upcoming <span class="g">Events</span>','','<div class="ac-grid" id="acEvents" style="text-align:left"></div>',false)+
  section('collab','Collaborations','Our <span class="g">Collaborations</span>','','<div class="ac-grid" id="acCollab" style="text-align:left"></div>',true)+
- section('gallery','Gallery','Academy <span class="g">Gallery</span>','','<div class="ac-grid" id="acGallery"></div>',false)+
+ section('gallery','Gallery','Academy <span class="g">Gallery</span>','Moments from live classes, student projects and achievements. Tap any photo to view it full screen.','<div class="gal-filters" id="galFilters"></div><div class="gal-masonry" id="acGallery"></div>',false)+
  section('testimonials','Testimonials','What Students <span class="g">Say</span>','','<div class="ac-grid" id="acTesti" style="text-align:left"></div>',true)+
  section('leaderboard','Leaderboard','Top <span class="g">Students</span>','Points from assignments, quizzes and attendance.','<div class="ac-board" id="acBoard" style="text-align:left"></div>',false)+
  section('blog','Blog','Learn &amp; <span class="g">Grow</span>','Free guides on skills, freelancing and careers in Pakistan.',
@@ -1658,12 +1680,12 @@ var FALLBACK={
   {type:'Collaboration',title:'Community Learning Partnerships',date:'LWS Skills Academy',image:'assets/students-group.webp',body:'We collaborate with student communities to bring practical digital skills to more learners across Pakistan.'},
   {type:'Collaboration',title:'Guest Sessions With Industry Mentors',date:'LWS Skills Academy',image:'assets/course-video2.webp',body:'Guest mentors join our live classes to share real client workflows in design, video and web development.'}],
  gallery:[
-  {title:'Live Online Classes',image:'assets/students-group.webp'},
-  {title:'Web Development Projects',image:'assets/course-web2.webp'},
-  {title:'Video Editing Studio Work',image:'assets/course-video2.webp'},
-  {title:'Graphic Design Portfolio',image:'assets/course-design2.webp'},
-  {title:'AI Tools & Vibe Coding',image:'assets/course-ai2.webp'},
-  {title:'LWS Certificate',image:'assets/certificate.webp'}],
+  {title:'Live Online Classes',category:'Classes',image:'assets/students-group.webp'},
+  {title:'Web Development Projects',category:'Projects',image:'assets/course-web2.webp'},
+  {title:'Video Editing Studio Work',category:'Projects',image:'assets/course-video2.webp'},
+  {title:'Graphic Design Portfolio',category:'Projects',image:'assets/course-design2.webp'},
+  {title:'AI Tools & Vibe Coding',category:'Classes',image:'assets/course-ai2.webp'},
+  {title:'LWS Certificate',category:'Achievements',image:'assets/certificate.webp'}],
  testimonials:[
   {name:'Ayesha M.',course:'Web Development',rating:5,text:'Live classes made everything easy. I built my first complete website during the course.'},
   {name:'Bilal R.',course:'Video Editing',rating:5,text:'Practical editing workflows, captions and client tips — exactly what I needed to start freelancing.'},
@@ -1683,16 +1705,67 @@ function teacherCard(t){
 function testiCard(t){var stars='';for(var i=0;i<(t.rating||5);i++)stars+='&#9733;';
   return '<article class="ac-card"><p style="color:var(--gold);font-size:18px;letter-spacing:3px">'+stars+'</p>'+
   '<p style="margin:10px 0;color:#E6EBF7">&ldquo;'+esc(t.text)+'&rdquo;</p><h3 style="font-size:17px">'+esc(t.name)+'</h3><p>'+esc(t.course||'')+'</p></article>';}
-function galleryCard(g){return '<figure class="ac-card" style="padding:14px">'+
-  (g.image?'<img class="ac-img" loading="eager" src="'+esc(g.image)+'" alt="'+esc(g.title||'LWS Skills Academy gallery')+'" style="margin:0">':'')+
-  (g.title?'<figcaption style="margin-top:10px;font-weight:700">'+esc(g.title)+'</figcaption>':'')+'</figure>';}
+var galItems=[],galView=[],galIdx=0,galFilter='All';
+function galleryCard(g,i){return '<figure class="gal-item" tabindex="0" role="button" aria-label="View photo: '+esc(g.title||'Gallery')+'" data-gal="'+i+'">'+
+  '<img loading="lazy" src="'+esc(g.image)+'" alt="'+esc(g.title||'LWS Skills Academy gallery')+'">'+
+  '<span class="gal-zoom" aria-hidden="true">&#128269;</span>'+
+  '<figcaption class="gal-cap"><b>'+esc(g.title||'')+'</b>'+(g.category?'<span>'+esc(g.category)+'</span>':'')+'</figcaption></figure>';}
+function renderGallery(items){
+  galItems=(items||[]).filter(function(g){return g&&g.image;});
+  var cats=['All'];galItems.forEach(function(g){var c=g.category||'Gallery';if(cats.indexOf(c)<0)cats.push(c);});
+  if(cats.indexOf(galFilter)<0)galFilter='All';
+  var f=document.getElementById('galFilters');
+  if(f)f.innerHTML=cats.length>1?cats.map(function(c){
+    return '<button type="button" class="gal-chip'+(c===galFilter?' on':'')+'" data-galcat="'+esc(c)+'">'+esc(c)+'</button>';}).join(''):'';
+  galView=galItems.filter(function(g){return galFilter==='All'||(g.category||'Gallery')===galFilter;});
+  var el=document.getElementById('acGallery');
+  if(el){el.innerHTML=galView.map(galleryCard).join('');
+    var sec=el.closest('section');if(sec&&galView.length)sec.style.display='';
+    el.querySelectorAll('[data-gal]').forEach(function(n){
+      n.addEventListener('click',function(){openGal(+n.getAttribute('data-gal'));});
+      n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openGal(+n.getAttribute('data-gal'));}});});}
+  if(f)f.querySelectorAll('[data-galcat]').forEach(function(b){
+    b.addEventListener('click',function(){galFilter=b.getAttribute('data-galcat');renderGallery(galItems);});});}
+function galLb(){
+  var lb=document.getElementById('galLightbox');
+  if(!lb){lb=document.createElement('div');lb.id='galLightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Gallery photo viewer');
+    lb.innerHTML='<span id="galCount"></span><button id="galClose" type="button" aria-label="Close">&#10005;</button>'+
+    '<button class="gal-lb-btn" id="galPrev" type="button" aria-label="Previous photo">&#8249;</button>'+
+    '<img id="galImg" alt=""><div class="gal-lb-cap"><b id="galTitle"></b><span id="galCat"></span></div>'+
+    '<button class="gal-lb-btn" id="galNext" type="button" aria-label="Next photo">&#8250;</button>';
+    document.body.appendChild(lb);
+    document.getElementById('galClose').addEventListener('click',closeGal);
+    document.getElementById('galPrev').addEventListener('click',function(){stepGal(-1);});
+    document.getElementById('galNext').addEventListener('click',function(){stepGal(1);});
+    lb.addEventListener('click',function(e){if(e.target===lb)closeGal();});
+    document.addEventListener('keydown',function(e){
+      if(!lb.classList.contains('open'))return;
+      if(e.key==='Escape')closeGal();else if(e.key==='ArrowLeft')stepGal(-1);else if(e.key==='ArrowRight')stepGal(1);});
+    var tx=null;
+    lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+    lb.addEventListener('touchend',function(e){if(tx===null)return;
+      var dx=e.changedTouches[0].clientX-tx;tx=null;
+      if(dx>45)stepGal(-1);else if(dx<-45)stepGal(1);},{passive:true});}
+  return lb;}
+function showGal(){var g=galView[galIdx];if(!g)return;
+  document.getElementById('galImg').src=g.image;
+  document.getElementById('galImg').alt=g.title||'LWS Skills Academy gallery';
+  document.getElementById('galTitle').textContent=g.title||'';
+  document.getElementById('galCat').textContent=g.category||'';
+  document.getElementById('galCount').textContent=(galIdx+1)+' / '+galView.length;}
+function openGal(i){galIdx=i;galLb().classList.add('open');
+  document.body.style.overflow='hidden';showGal();}
+function closeGal(){var lb=document.getElementById('galLightbox');
+  if(lb)lb.classList.remove('open');document.body.style.overflow='';}
+function stepGal(d){if(!galView.length)return;
+  galIdx=(galIdx+d+galView.length)%galView.length;showGal();}
 function renderFallback(){
   fill('acTeachers',FALLBACK.teachers,teacherCard);
   fill('acAnnounce',FALLBACK.posts.filter(function(x){return x.type==='Announcement';}),postCard);
   fill('acAchieve',FALLBACK.posts.filter(function(x){return x.type==='Achievement';}),postCard);
   fill('acEvents',FALLBACK.posts.filter(function(x){return x.type==='Event';}),postCard);
   fill('acCollab',FALLBACK.posts.filter(function(x){return x.type==='Collaboration';}),postCard);
-  fill('acGallery',FALLBACK.gallery,galleryCard);
+  renderGallery(FALLBACK.gallery);
   fill('acTesti',FALLBACK.testimonials,testiCard);}
 renderFallback();
 
@@ -1706,7 +1779,7 @@ fetch(API+'/public').then(function(r){return r.json();}).then(function(d){
   var blogPosts=posts.filter(function(x){return x.type==='Blog';});
   if(blogPosts.length)document.getElementById('acBlog').innerHTML=
     blogPosts.map(function(x){return postCard(x);}).join('')+staticBlog.map(blogCard).join('');
-  fill('acGallery',d.gallery,galleryCard);
+  if(d.gallery&&d.gallery.length)renderGallery(d.gallery);
   fill('acTesti',d.testimonials,function(t){var stars='';
     for(var i=0;i<(t.rating||5);i++)stars+='★';
     return '<article class="ac-card"><p style="color:var(--gold);font-size:18px;letter-spacing:3px">'+stars+'</p>'+

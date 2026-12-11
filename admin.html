@@ -389,7 +389,7 @@ const FIELDS=[
  {group:'Founder & Certificate',items:[
   ['text','founder_title','Founder Heading','A Message From <span class="g">Our Founder</span>'],
   ['text','founder_quote','Founder Quote',''],
-  ['img','founder_img','Founder Photo','assets/ceo.webp'],
+  ['img','ceo_image','CEO / Founder Photo (full frame, no crop)','assets/ceo.webp'],
   ['text','cert_title','Certificate Heading','Claim Your<br><span class="g">LWS Certificate</span>'],
   ['img','certificate_img','Certificate Image','assets/certificate.webp'],
   ['img','milestone1_img','Milestone Image','assets/students-group.webp']]},
@@ -716,7 +716,7 @@ function fieldHTML(type,k,label,def){
   let h='<label>'+label+'</label>';
   if(type==='text'&&(k==='founder_quote'||String(val).length>90))h+='<textarea rows="4" data-type="'+type+'" data-key="'+k+'">'+esc(val)+'</textarea>';
   else h+='<input data-type="'+type+'" data-key="'+k+'" value="'+esc(val)+'">';
-  if(type==='img')h+='<label style="cursor:pointer;color:var(--gold)">Upload image instead<input type="file" accept="image/*" class="hidden" onchange="uploadImg(this,\''+k+'\')"></label>'+(val?'<img class="thumb" src="'+esc(val)+'" alt="">':'');
+  if(type==='img')h+='<label style="cursor:pointer;color:var(--gold)">Upload new image<input type="file" accept="image/*" class="hidden" onchange="uploadImg(this,\''+k+'\')"></label>'+(val?'<img class="thumb" style="object-fit:contain" src="'+esc(val)+'" alt=""><div class="row"><button type="button" class="btn btn-red btn-sm" onclick="removeImg(\''+k+'\')">Remove image (use default)</button></div>':'<p class="empty">Using default image. Upload to replace it.</p>');
   return h;
 }
 const PAY_NAMES=['SadaPay','JazzCash','Easypaisa','Bank Transfer'];
@@ -784,6 +784,7 @@ function compress(file,cb){
     cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/webp',.8));};
   img.src=URL.createObjectURL(file);
 }
+function removeImg(key){cms.images[key]='';saveAll(false);renderGroups();toast('Image removed — default will show');}
 function uploadImg(input,key){if(!input.files[0])return;compress(input.files[0],url=>{cms.images[key]=url;saveAll(false);renderGroups();toast('Image uploaded & saved');});}
 function uploadCourseImg(input,i){if(!input.files[0])return;compress(input.files[0],url=>{cms.courses=collectCourses();cms.courses[i].img=url;saveAll(false);renderCourses();toast('Image uploaded & saved');});}
 function saveAll(show=true){
@@ -1071,7 +1072,7 @@ var FIELDS={
  posts:[['type','Post Type','posttype'],['title','Title *','text'],['date','Date','date'],
   ['batchId','Batch (optional, blank = public)','batch'],['pinned','Pinned','checkbox'],
   ['image','Image (upload)','image'],['body','Body','textarea']],
- gallery:[['title','Caption','text'],['image','Image (upload)','image']],
+ gallery:[['title','Caption','text'],['category','Category (e.g. Classes, Projects, Achievements)','text'],['order','Order (smaller = first)','number'],['image','Image (upload)','image']],
  testimonials:[['name','Student Name *','text'],['course','Course','text'],['rating','Rating (1-5)','number'],
   ['photo','Photo (upload)','image'],['text','Testimonial (real students only)','textarea']]};
 var TITLES={teachers:'Teachers',batches:'Batches',assignments:'Assignments',materials:'Course Materials',
@@ -1144,14 +1145,15 @@ function itemCard(col,x){
     '<div class="row"><button class="btn btn-gold btn-sm" data-grade="'+E(s.id)+'">Save Grade</button></div></div>';}).join('');}
  else if(col==='posts'){head='<span class="ac-badge">'+E(x.type)+'</span>'+E(x.title)+(x.pinned?' <span class="ac-badge red">Pinned</span>':'');
   body=(x.image?'<img class="ac-thumb" src="'+E(x.image)+'" alt="">':'')+'<p>'+E(x.date||'')+'</p><p>'+E(x.body||'')+'</p>';}
- else if(col==='gallery'){head=E(x.title||'Gallery image');
+ else if(col==='gallery'){head=E(x.title||'Gallery image')+(x.category?' <span class="ac-badge">'+E(x.category)+'</span>':'');
   body=x.image?'<img class="ac-thumb" src="'+E(x.image)+'" alt="">':'';}
  else if(col==='testimonials'){head=E(x.name)+' · '+'★'.repeat(x.rating||5);
   body='<p>'+E(x.course||'')+'</p><p>'+E(x.text||'')+'</p>';}
  else{head=E(x.title||x.name||'Item');body='<p>'+E(x.course||'')+'</p><p>'+E(x.note||x.instructions||'')+'</p>'+
   (x.link?'<p><a href="'+E(x.link)+'" target="_blank" rel="noopener" style="color:var(--gold)">'+E(x.link)+'</a></p>':'');}
  return '<div class="ac-item"><h3>'+head+'</h3>'+body+
-  '<div class="row"><button class="btn btn-outline btn-sm" data-edit="'+col+':'+E(x.id)+'">Edit</button>'+
+  '<div class="row">'+(col==='gallery'?'<button class="btn btn-outline btn-sm" data-galup="'+E(x.id)+'">&#8593; Move Up</button><button class="btn btn-outline btn-sm" data-galdown="'+E(x.id)+'">&#8595; Move Down</button>':'')+
+  '<button class="btn btn-outline btn-sm" data-edit="'+col+':'+E(x.id)+'">Edit</button>'+
   '<button class="btn btn-red btn-sm" data-del="'+col+':'+E(x.id)+'">Delete</button></div></div>';}
 
 function renderCrud(col,extra){
@@ -1177,6 +1179,8 @@ function bindActions(root){
   window.scrollTo({top:0,behavior:'smooth'});});});
  root.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
   var p=b.getAttribute('data-del').split(':');delItem(p[0],p[1]);});});
+ root.querySelectorAll('[data-galup]').forEach(function(b){b.addEventListener('click',function(){moveGallery(b.getAttribute('data-galup'),-1);});});
+ root.querySelectorAll('[data-galdown]').forEach(function(b){b.addEventListener('click',function(){moveGallery(b.getAttribute('data-galdown'),1);});});
  root.querySelectorAll('[data-grade]').forEach(function(b){b.addEventListener('click',async function(){
   var id=b.getAttribute('data-grade');
   try{await api('/admin/grade','POST',{submissionId:id,
@@ -1284,8 +1288,40 @@ function renderTickets(){
    toast('Ticket updated');await loadAcademy();renderTickets();}
   catch(e){toast(e.message);}});});}
 
+async function moveGallery(id,dir){
+ var items=(data.gallery||[]).slice();
+ var i=items.findIndex(function(x){return x.id===id;});
+ var j=i+dir;if(i<0||j<0||j>=items.length)return;
+ items.forEach(function(x,k){if(x.order===undefined||x.order===null||x.order==='')x.order=(k+1)*10;});
+ var tmp=items[i].order;items[i].order=items[j].order;items[j].order=tmp;
+ if(items[i].order===items[j].order){items[i].order+=dir;}
+ try{await api('/admin/col','POST',{name:'gallery',item:items[i]});
+  await api('/admin/col','POST',{name:'gallery',item:items[j]});
+  toast('Order updated');await loadAcademy();renderGallery();}
+ catch(e){toast(e.message);}}
 function renderGallery(){
  renderCrud('gallery');
+ var gel=document.getElementById('ac-gallery');
+ var up=document.createElement('div');up.className='card';
+ up.innerHTML='<h2>Upload Multiple Photos</h2><p class="sub">Select many images at once. They are compressed automatically and added to the website gallery.</p>'+
+  '<div class="ac-grid2"><div><label>Photos (multiple)</label><input type="file" id="galMultiFiles" accept="image/jpeg,image/png,image/webp" multiple></div>'+
+  '<div><label>Category</label><input type="text" id="galMultiCat" placeholder="e.g. Classes"></div>'+
+  '<div><label>Caption (optional, same for all)</label><input type="text" id="galMultiTitle" placeholder="e.g. Live class moments"></div></div>'+
+  '<div class="row"><button class="btn btn-gold" id="galMultiBtn">Upload Photos</button></div><p class="sub" id="galMultiStatus"></p>';
+ gel.insertBefore(up,gel.firstChild);
+ document.getElementById('galMultiBtn').addEventListener('click',async function(){
+  var files=[].slice.call(document.getElementById('galMultiFiles').files||[]);
+  if(!files.length)return toast('Select photos first');
+  var cat=document.getElementById('galMultiCat').value.trim()||'Gallery';
+  var cap=document.getElementById('galMultiTitle').value.trim();
+  var st=document.getElementById('galMultiStatus');
+  var maxOrder=(data.gallery||[]).reduce(function(m,x){return Math.max(m,+x.order||0);},0);
+  for(var i=0;i<files.length;i++){
+   st.textContent='Uploading '+(i+1)+' of '+files.length+'…';
+   try{var url=await compress(files[i]);
+    await api('/admin/col','POST',{name:'gallery',item:{title:cap||files[i].name.replace(/\.[^.]+$/,''),category:cat,order:maxOrder+(i+1)*10,image:url}});}
+   catch(e){toast(e.message);break;}}
+  toast('Gallery photos uploaded');await loadAcademy();renderGallery();});
  var el=document.getElementById('ac-gallery');
  var extra=document.createElement('div');extra.id='ac-testimonials-wrap';
  el.appendChild(extra);
