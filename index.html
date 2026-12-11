@@ -1653,7 +1653,7 @@ var FALLBACK={
   {name:'Student Review',course:'Web Development',rating:5,text:'Live classes made everything easy. I built my first complete website during the course.'},
   {name:'Student Review',course:'Video Editing',rating:5,text:'Practical editing workflows, captions and client tips — exactly what I needed to start freelancing.'},
   {name:'Student Review',course:'Graphic Design',rating:5,text:'Step-by-step design teaching with real projects. My portfolio is ready now.'}]};
-function teacherPhoto(t){if(t.photo)return t.photo;var x=((t.subject||'')+' '+(t.courses||'')).toLowerCase();
+function teacherPhoto(t){if(t.photo&&t.photo.indexOf('assets/teacher-')>-1)return 'assets/'+t.photo.split('assets/')[1];if(t.photo)return t.photo;var x=((t.subject||'')+' '+(t.courses||'')).toLowerCase();
   if(x.indexOf('design')>-1)return 'assets/teacher-design.webp';
   if(x.indexOf('video')>-1)return 'assets/teacher-video.webp';
   return 'assets/teacher-web.webp';}
@@ -1662,7 +1662,7 @@ function teacherCard(t){
   if(soc.youtube)links+='<a class="ac-soc" href="'+esc(soc.youtube)+'" target="_blank" rel="noopener" aria-label="YouTube" style="background:#FF0000">&#9654;</a>';
   if(soc.whatsapp)links+='<a class="ac-soc" href="'+esc(soc.whatsapp)+'" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25D366">W</a>';
   if(soc.instagram)links+='<a class="ac-soc" href="'+esc(soc.instagram)+'" target="_blank" rel="noopener" aria-label="Instagram" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)">IG</a>';
-  return '<article class="ac-card ac-teacher"><img class="ac-photo" loading="lazy" src="'+esc(teacherPhoto(t))+'" alt="'+esc(t.name)+' — '+esc(t.subject||'Teacher')+' at LWS Skills Academy">'+
+  return '<article class="ac-card ac-teacher"><img class="ac-photo" loading="lazy" onerror="this.onerror=null;this.src='assets/teacher-web.webp'" src="'+esc(teacherPhoto(t))+'" alt="'+esc(t.name)+' — '+esc(t.subject||'Teacher')+' at LWS Skills Academy">'+
   '<h3>'+esc(t.name)+'</h3><p class="ac-sub">'+esc(t.subject||t.courses||'')+'</p>'+
   '<p style="margin-top:8px">'+esc(t.bio||'')+'</p>'+(links?'<p style="margin-top:16px">'+links+'</p>':'')+'</article>';}
 function testiCard(t){var stars='';for(var i=0;i<(t.rating||5);i++)stars+='&#9733;';
