@@ -27,7 +27,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 20px 44px -18px rgba(0,0,0,.7)}
 .card h2{font-size:19px;margin-bottom:8px;color:var(--gold)}
 .card .sub{color:var(--muted);font-size:14px;margin-bottom:8px}
-.note{background:rgba(255,180,0,.08);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:#E8D9B0;font-size:14px;margin:0 0 22px}
 .thumb{height:80px;max-width:100%;border-radius:10px;margin-top:10px;object-fit:cover}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--gold);color:#0B1430;font-weight:800;padding:14px 26px;border-radius:999px;transition:.4s;z-index:200;box-shadow:0 18px 40px rgba(255,180,0,.5);max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%)}
@@ -218,8 +217,6 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
         <div><h1 id="pageTitle">Dash<span>board</span></h1><p id="pageSub">Welcome back. Here is your academy at a glance.</p></div>
         <button class="btn btn-gold" onclick="saveAll()">Save Changes</button>
       </div>
-
-      <div id="defaultPwWarn" class="note hidden" style="border-color:#F87171;background:rgba(248,113,113,.1)"><b>Security warning:</b> You are still using the default admin password. Change it now in <b>Settings → Login Settings</b>, then generate a recovery code.</div>
       <!-- DASHBOARD -->
       <section class="tabpage active" id="tab-dashboard">
         <div class="stats" id="dashStats"></div>
@@ -231,16 +228,14 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
           <button class="btn btn-outline" onclick="exportJSON()">Export</button>
         </div></div>
         <div class="grid2">
-          <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views from all visitors (backend).</p><div class="chart" id="dashChart"></div></div>
+          <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views from all visitors.</p><div class="chart" id="dashChart"></div></div>
           <div class="card"><h2>Recent Students</h2><p class="sub">Latest students added to your records.</p><div id="recentStudents"></div>
             <div class="row"><button class="btn btn-outline btn-sm" onclick="showTab('students')">View All Students</button></div></div>
         </div>
-        <div class="note"><b>Backend connected:</b> Registrations, students, analytics and website content sync across all devices. Changes you save here go live for all visitors. Use <b>Export</b> for a backup.</div>
       </section>
 
       <!-- ANALYTICS -->
       <section class="tabpage" id="tab-analytics">
-        <div class="note">Analytics from all visitors, synced via the backend.</div>
         <div class="stats" id="anaStats"></div>
         <div class="card"><h2>Site Views — Last 7 Days</h2><p class="sub">Daily page views.</p><div class="chart" id="anaChart"></div></div>
         <div class="grid2">
@@ -252,7 +247,6 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
       <!-- STUDENTS -->
       <section class="tabpage" id="tab-students">
         <div class="stats" id="stuStats"></div>
-        <div class="note">Your public site stats show <b>800+ students</b> and <b>300+ certified</b>. Records below sync across all devices via the backend.</div>
         <div class="card">
           <h2>Students</h2><p class="sub">Add, edit, search and export your student records.</p>
           <div class="toolbar" style="margin-top:16px">
@@ -273,7 +267,6 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
       <!-- REGISTRATIONS -->
       <section class="tabpage" id="tab-registrations">
         <div class="stats" id="regStats"></div>
-        <div class="note">Online registration submissions from the website form. Approve a registration to move the student to <b>Learning</b> status. Submissions sync from every device via the backend.</div>
         <div class="card"><h2>Password Reset Requests</h2><p class="sub">Students who forgot their password. Share the 6-digit code with the student on WhatsApp — it expires in 30 minutes. No email is sent.</p><div id="resetReqList"><p class="empty">Loading…</p></div></div>
         <div class="card">
           <h2>Registration Submissions</h2><p class="sub">Review, approve or reject new online registrations.</p>
@@ -315,7 +308,7 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
           <input type="text" data-type="text" data-key="ticker_text" id="tickerText" placeholder="Admissions open — join the WhatsApp group today">
           <div class="row"><button class="btn btn-gold" onclick="saveAll()">Save Settings</button></div>
         </div>
-        <div class="card"><h2>Payment Methods</h2><p class="sub">Account details shown to students during registration. Leave blank until you add your real account — students will see “Contact on WhatsApp for payment details”.</p><div id="payMethodsEditor"></div><div class="row"><button class="btn btn-gold" onclick="saveAll()">Save Payment Methods</button></div></div>
+        <div class="card"><h2>Payment Methods</h2><p class="sub">Account details shown to students during registration.</p><div id="payMethodsEditor"></div><div class="row"><button class="btn btn-gold" onclick="saveAll()">Save Payment Methods</button></div></div>
         <div class="card"><h2>Recovery Code</h2><p class="sub">Generate a one-time recovery code for admin forgot-password. Save it somewhere safe — it is shown only once.</p><div class="row"><button class="btn btn-outline" onclick="genRecovery()">Generate Recovery Code</button></div><p id="recoveryOut" style="font-weight:900;color:var(--gold);font-size:18px;margin-top:12px;overflow-wrap:anywhere"></p></div>
         <div class="card"><h2>Login Settings</h2>
           <label>New username</label><input type="text" id="newUn" placeholder="New username" autocomplete="username">
@@ -399,12 +392,12 @@ const FIELDS=[
   ['link','youtube_link','YouTube Channel Link','https://www.youtube.com/@sigmapackofficial']]}
 ];
 const DEFAULT_COURSES=[
- {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.',fee:8000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
- {icon:'clapper',title:'Video Editing',sub:'Edit videos that get watched',img:'assets/course-video2.webp',desc:'Cut, caption and polish videos for YouTube, Reels and clients with professional, practical workflows.',fee:6000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
- {icon:'palette',title:'Graphic Design',sub:'Design that stands out',img:'assets/course-design2.webp',desc:'Posters, brands and social media creatives — from design basics to portfolio-ready pieces.',fee:6000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
- {icon:'bot',title:'Vibe Coding',sub:'Build with AI, fast',img:'assets/course-ai2.webp',desc:'Use AI coding tools to build real websites and apps, even if you are starting from zero.',fee:8000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
- {icon:'trend',title:'SEO',sub:'Rank on Google',img:'assets/course-ai2.webp',desc:'Keyword research, on-page SEO and content strategy that helps websites get found and grow.',fee:5000,duration:'',instructions:'Dummy fee — change in Admin → Courses'},
- {icon:'spark',title:'AI Tools & More',sub:'Many more courses inside',img:'assets/course-ai2.webp',desc:'AI tools, freelancing skills and new courses added regularly — see the full list in the group.',fee:5000,duration:'',instructions:'Dummy fee — change in Admin → Courses'}];
+ {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.',fee:8000,duration:'',instructions:''},
+ {icon:'clapper',title:'Video Editing',sub:'Edit videos that get watched',img:'assets/course-video2.webp',desc:'Cut, caption and polish videos for YouTube, Reels and clients with professional, practical workflows.',fee:6000,duration:'',instructions:''},
+ {icon:'palette',title:'Graphic Design',sub:'Design that stands out',img:'assets/course-design2.webp',desc:'Posters, brands and social media creatives — from design basics to portfolio-ready pieces.',fee:6000,duration:'',instructions:''},
+ {icon:'bot',title:'Vibe Coding',sub:'Build with AI, fast',img:'assets/course-ai2.webp',desc:'Use AI coding tools to build real websites and apps, even if you are starting from zero.',fee:8000,duration:'',instructions:''},
+ {icon:'trend',title:'SEO',sub:'Rank on Google',img:'assets/course-ai2.webp',desc:'Keyword research, on-page SEO and content strategy that helps websites get found and grow.',fee:5000,duration:'',instructions:''},
+ {icon:'spark',title:'AI Tools & More',sub:'Many more courses inside',img:'assets/course-ai2.webp',desc:'AI tools, freelancing skills and new courses added regularly — see the full list in the group.',fee:5000,duration:'',instructions:''}];
 const ICONS={
  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  analytics:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -479,7 +472,7 @@ async function changeLogin(){
   if(un)localStorage.setItem(UNKEY,await hash(un));
   if(pw)localStorage.setItem(PWKEY,await hash(pw));
   document.getElementById('newUn').value='';document.getElementById('newPw').value='';
-  if(pw)document.getElementById('defaultPwWarn').classList.add('hidden');
+  if(pw)
   toast('Login details changed');}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 /* Navigation */
@@ -579,7 +572,7 @@ function renderStudents(){
     if(q&&!((x.name||'')+' '+(x.phone||'')+' '+(x.notes||'')+' '+(x.course||'')).toLowerCase().includes(q))return false;
     return true;});
   const list=document.getElementById('stuList');
-  if(!s.length){list.innerHTML='<p class="empty">No students yet. Tap <b style="color:var(--gold)">Add Student</b> to add your first admission — name, WhatsApp number, course and status. Records sync across devices; use Export CSV for a backup.</p>';return}
+  if(!s.length){list.innerHTML='<p class="empty">No students yet.</p>';return}
   if(!rows.length){list.innerHTML='<p class="empty">No students match your search or filters.</p>';return}
   list.innerHTML='<div class="tblwrap"><table><thead><tr><th>Name</th><th>Phone / WhatsApp</th><th>Course</th><th>Status</th><th>Payment</th><th>Joined</th><th>Notes</th><th>Actions</th></tr></thead><tbody>'+
     rows.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.phone||'—')+'</td><td>'+esc(x.course||'—')+'</td><td><span class="badge b-'+esc(x.status||'Learning')+'">'+esc(x.status||'Learning')+'</span></td><td>'+payBadge(x)+'<br><small style="color:var(--muted)">'+esc(payInfo(x))+'</small></td><td>'+esc(x.joined||'—')+'</td><td>'+esc(x.notes||'—')+'</td><td><span class="acts"><button class="btn btn-outline btn-sm" onclick="openStudentForm(\''+x.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="deleteStudent(\''+x.id+'\')">Delete</button></span></td></tr>').join('')+
@@ -716,7 +709,7 @@ function fieldHTML(type,k,label,def){
   let h='<label>'+label+'</label>';
   if(type==='text'&&(k==='founder_quote'||String(val).length>90))h+='<textarea rows="4" data-type="'+type+'" data-key="'+k+'">'+esc(val)+'</textarea>';
   else h+='<input data-type="'+type+'" data-key="'+k+'" value="'+esc(val)+'">';
-  if(type==='img')h+='<label style="cursor:pointer;color:var(--gold)">Upload new image<input type="file" accept="image/*" class="hidden" onchange="uploadImg(this,\''+k+'\')"></label>'+(val?'<img class="thumb" style="object-fit:contain" src="'+esc(val)+'" alt=""><div class="row"><button type="button" class="btn btn-red btn-sm" onclick="removeImg(\''+k+'\')">Remove image (use default)</button></div>':'<p class="empty">Using default image. Upload to replace it.</p>');
+  if(type==='img')h+='<label style="cursor:pointer;color:var(--gold)">Upload new image<input type="file" accept="image/*" class="hidden" onchange="uploadImg(this,\''+k+'\')"></label>'+(val?'<img class="thumb" style="object-fit:contain" src="'+esc(val)+'" alt=""><div class="row"><button type="button" class="btn btn-red btn-sm" onclick="removeImg(\''+k+'\')">Remove image</button></div>':'<p class="empty">No image uploaded.</p>');
   return h;
 }
 const PAY_NAMES=['SadaPay','JazzCash','Easypaisa','Bank Transfer'];
@@ -766,7 +759,7 @@ function renderCourses(){
    '<label style="cursor:pointer;color:var(--gold)">Upload course image<input type="file" accept="image/*" class="hidden" onchange="uploadCourseImg(this,'+i+')"></label>'+
    (c.img?'<img class="thumb" src="'+esc(c.img)+'" alt="">':'')+
    '<label>Description (What you will build)</label><textarea rows="3" data-ci="'+i+'" data-cf="desc">'+esc(c.desc)+'</textarea>'+
-   '<label>Course Fee (PKR) — dummy fees are pre-filled, change to your real fee; leave blank to show “Fee: ask on WhatsApp”</label><input type="number" min="0" step="1" data-ci="'+i+'" data-cf="fee" value="'+esc(c.fee||'')+'" placeholder="e.g. 5000">'+
+   '<label>Course Fee (PKR)</label><input type="number" min="0" step="1" data-ci="'+i+'" data-cf="fee" value="'+esc(c.fee||'')+'" placeholder="e.g. 5000">'+
    '<label>Duration</label><input data-ci="'+i+'" data-cf="duration" value="'+esc(c.duration||'')+'" placeholder="e.g. 6 weeks">'+
    '<label>Payment Instructions (shown for this course)</label><textarea rows="2" data-ci="'+i+'" data-cf="instructions">'+esc(c.instructions||'')+'</textarea></div>').join('');
 }
@@ -895,7 +888,6 @@ buildNav();
             if(!r.ok)throw new Error(x.error||'Login failed');return x;});});
       token=d.token;localStorage.setItem('lws_admin_token',token);
       err.textContent='';
-      document.getElementById('defaultPwWarn').classList.toggle('hidden',!!d.passwordChanged);
       document.getElementById('loginWrap').classList.add('hidden');
       document.getElementById('app').classList.remove('hidden');
       renderAll();showTab('dashboard');syncFromServer();
@@ -1128,7 +1120,7 @@ async function delItem(col,id){
 
 function itemCard(col,x){
  var head='',body='';
- if(col==='teachers'){head=E(x.name)+(x.dummy?' <span class="ac-badge red">DUMMY — replace</span>':'')+
+ if(col==='teachers'){head=E(x.name)+
    (x.hasLogin?' <span class="ac-badge green">Panel login: @'+E(x.username||'')+'</span>':' <span class="ac-badge">No panel login</span>')+
    (x.resetCode?' <span class="ac-badge red">Reset code: '+E(x.resetCode)+'</span>':'');
   body='<p><b style="color:var(--gold)">'+E(x.subject||'')+'</b> · '+E(x.courses||'')+'</p><p>'+E(x.bio||'')+'</p>';}
@@ -1161,7 +1153,6 @@ function renderCrud(col,extra){
  var items=data[col]||[];
  var editing=editId[col]?items.find(function(x){return x.id===editId[col];}):null;
  el.innerHTML='<div class="card"><h2>'+(editing?'Edit':'Add')+' — '+TITLES[col]+'</h2>'+
-  '<p class="sub">Saved to the academy backend and shown on the website / panels automatically.</p>'+
   '<div class="ac-grid2">'+FIELDS[col].map(function(f){return fieldHtml(col,f,editing);}).join('')+'</div>'+
   '<div class="row"><button class="btn btn-gold" id="acSave-'+col+'">'+(editing?'Save Changes':'Add')+'</button>'+
   (editing?'<button class="btn btn-ghost" id="acCancel-'+col+'">Cancel</button>':'')+'</div></div>'+
