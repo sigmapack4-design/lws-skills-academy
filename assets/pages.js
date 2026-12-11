@@ -346,7 +346,7 @@ if(gpaBtn)gpaBtn.addEventListener("click",function(){var rows=$("gpa-rows").valu
 var invAdd=$("inv-add");
 if(invAdd){
   var rowsEl=$("inv-rows");
-  function addRow(name,qty,price){var d=document.createElement("div");d.className="inv-row";d.innerHTML='<input type="text" placeholder="Item / service" value="'+esc(name||"")+'"><input type="number" min="0" step="any" placeholder="Qty" value="'+(qty||1)+'"><input type="number" min="0" step="any" placeholder="Price Rs" value="'+(price||"")+'"><button type="button" class="btn btn-navy btn-sm inv-del">Remove</button>';d.querySelector(".inv-del").addEventListener("click",function(){d.remove();});rowsEl.appendChild(d);}
+  function addRow(name,qty,price){var d=document.createElement("div");d.className="inv-row";d.innerHTML='<input type="text" aria-label="Item / service" value="'+esc(name||"")+'"><input type="number" min="0" step="any" aria-label="Qty" value="'+(qty||1)+'"><input type="number" min="0" step="any" aria-label="Price Rs" value="'+(price||"")+'"><button type="button" class="btn btn-navy btn-sm inv-del">Remove</button>';d.querySelector(".inv-del").addEventListener("click",function(){d.remove();});rowsEl.appendChild(d);}
   addRow("Web Development course",1,8000);addRow("",1,"");
   invAdd.addEventListener("click",function(){addRow("",1,"");});
   $("inv-go").addEventListener("click",function(){
@@ -400,7 +400,7 @@ if(quizEl){
     var ranked=Object.keys(scores).sort(function(a,b){return scores[b]-scores[a];});
     var top=COURSES[ranked[0]],second=COURSES[ranked[1]];
     qEl.textContent="Your best match: "+top.name;
-    optsEl.innerHTML='<div class="tool-out" style="margin-top:0">'+esc(top.why)+'<br>Course fee: <b>'+top.fee+'</b> (admin-editable) &middot; Live online classes &middot; Certificate<br><br>Also a strong match: <b>'+second.name+"</b> ("+second.fee+')</div>'
+    optsEl.innerHTML='<div class="tool-out" style="margin-top:0">'+esc(top.why)+'<br>Course fee: <b>'+top.fee+'</b> &middot; Live online classes &middot; Certificate<br><br>Also a strong match: <b>'+second.name+"</b> ("+second.fee+')</div>'
       +'<div class="hero-ctas" style="margin-top:22px"><a class="btn btn-gold" href="'+top.url+'">View '+top.name+' Course</a><a class="btn btn-outline" href="free-demo.html">Try Free Demo</a><a class="btn btn-wa" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener">Ask on WhatsApp</a></div>'
       +'<button type="button" class="btn btn-outline btn-sm" id="quiz-restart" style="margin-top:18px">Retake Quiz</button>';
     var r=$("quiz-restart");if(r)r.addEventListener("click",function(){step=0;Object.keys(scores).forEach(function(k){scores[k]=0;});renderQ();});

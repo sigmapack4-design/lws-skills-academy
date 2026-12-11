@@ -35,7 +35,7 @@ h2 .g{background:var(--goldgrad);-webkit-background-clip:text;background-clip:te
 .pill{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.14em;padding:4px 10px;border-radius:999px;vertical-align:middle}
 .pill-new{background:rgba(255,180,0,.15);border:1px solid rgba(255,180,0,.55);color:var(--gold)}
 .pill-free{background:rgba(37,211,102,.16);border:1px solid rgba(37,211,102,.6);color:#4ADE80}
-.pill-sample{background:rgba(255,180,0,.12);border:1px dashed rgba(255,180,0,.6);color:var(--gold)}
+.pill-tag{background:rgba(255,180,0,.16);border:1px solid rgba(255,180,0,.55);color:var(--gold)}
 .note{font-size:13.5px;color:var(--muted)}
 .light-sec .note{color:var(--slate)}
 /* header */
@@ -253,3 +253,12 @@ footer.site ul a:hover{color:var(--gold)}
 .review-head span{font-size:13px;color:var(--muted)}
 .light-sec .review-head span{color:var(--slate)}
 @media print{header.site,footer.site,.drawer,.drawer-bg,.page-hero,.cta-band,.no-print{display:none!important}body{background:#fff;color:#000}section{padding:10px 0}}
+
+/* people photos: keep heads in frame */
+.card img.ph{object-position:center 30%}
+.card img.ph-portrait{aspect-ratio:4/4.4;object-fit:cover;object-position:center 10%}
+.avatar{object-position:center 15%}
+.hero-img img,.split-img img{object-position:center 28%}
+img[src*="teacher-"],img[src*="founder"],img[src*="ceo"]{object-position:center 12%}
+
+.card img.ph{max-width:none}

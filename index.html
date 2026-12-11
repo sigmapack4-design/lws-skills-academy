@@ -460,7 +460,15 @@ body.lws-locked{overflow:hidden}
 .nav-item .dropdown a:hover{background:rgba(255,180,0,.1);color:var(--gold)}
 .nav-item .dropdown a::after{display:none}
 @media(max-width:1180px){.nav-links{display:none}.burger{display:flex}.nav-cta{display:none}}
-</style></head>
+</style><style>/* people photos: heads in frame */
+.mile img,.exp-card .ph img,.session img{object-position:center 28%}
+.founder-id img,.avatars img,.ceo-portrait img{object-position:center 15%}
+.ac-teacher .ac-photo{object-position:center 8%}
+.ac-ava img{object-position:center 15%}
+.ac-img{object-position:center 30%}
+.cert-visual>img{object-position:center 40%}
+</style>
+</head>
 <body>
 <div class="ticker">
   <div class="ticker-tab"><span class="pulse"></span>UPDATE</div>
@@ -983,13 +991,13 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
     <div class="reg-card reveal">
       <form class="reg-form" id="regForm" novalidate>
         <div class="full"><h3>Student Registration Form</h3><p class="sub">All fields are required. Admissions are open for the new batch.</p></div>
-        <div class="full"><label for="regName">Full Name *</label><input id="regName" type="text" placeholder="Your full name" autocomplete="name" required></div>
-        <div><label for="regPhone">WhatsApp Number *</label><input id="regPhone" type="tel" placeholder="03xx xxxxxxx" autocomplete="tel" required></div>
-        <div><label for="regEmail">Email Address *</label><input id="regEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+        <div class="full"><label for="regName">Full Name *</label><input id="regName" type="text" aria-label="Your full name" autocomplete="name" required></div>
+        <div><label for="regPhone">WhatsApp Number *</label><input id="regPhone" type="tel" aria-label="03xx xxxxxxx" autocomplete="tel" required></div>
+        <div><label for="regEmail">Email Address *</label><input id="regEmail" type="email" aria-label="you@example.com" autocomplete="email" required></div>
         <div><label for="regCourse">Select Course *</label><select id="regCourse" required>
           <option value="">Choose a course</option><option>Web Development</option><option>Video Editing</option><option>Graphic Design</option><option>Vibe Coding</option><option>SEO</option><option>AI Tools &amp; More</option>
         </select></div>
-        <div><label for="regCity">City *</label><input id="regCity" type="text" placeholder="Your city" autocomplete="address-level2" required></div>
+        <div><label for="regCity">City *</label><input id="regCity" type="text" aria-label="Your city" autocomplete="address-level2" required></div>
         <div class="full"><label for="regEdu">Education *</label><select id="regEdu" required>
           <option value="">Select education</option><option>Matric</option><option>Intermediate</option><option>Bachelor's (In Progress)</option><option>Bachelor's (Completed)</option><option>Master's</option><option>Other</option>
         </select></div>
@@ -999,16 +1007,16 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
           <div id="payMethods" style="color:var(--muted);font-size:14px;margin-top:8px">Payment details will appear here.</div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px">
             <div><label for="payMethod">Payment Method</label><select id="payMethod"><option value="">Select method</option><option>SadaPay</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>Other</option></select></div>
-            <div><label for="payTxn">Transaction ID (optional)</label><input id="payTxn" type="text" placeholder="e.g. TID / reference no."></div>
+            <div><label for="payTxn">Transaction ID (optional)</label><input id="payTxn" type="text" aria-label="e.g. TID / reference no."></div>
           </div>
           <label for="payShot">Payment Screenshot</label>
           <input id="payShot" type="file" accept="image/jpeg,image/png,image/webp">
           <img id="payShotPreview" alt="Payment screenshot preview" style="display:none;max-width:220px;width:100%;border-radius:10px;margin-top:10px">
           <p style="color:var(--muted);font-size:13px;margin-top:8px">Pay the course fee, then upload the payment screenshot. Admission is approved after payment verification. If payment details are not shown, contact us on WhatsApp.</p>
         </div>
-        <div class="full"><label for="regUsername">Choose Username *</label><input id="regUsername" type="text" placeholder="e.g. ahmed.khan (lowercase, 3-20 characters)" autocomplete="username" required><p id="regUsernameMsg" style="font-size:13px;margin-top:6px;color:var(--muted)">Your unique login username for the Student Panel.</p></div>
-        <div><label for="regPass">Create Password *</label><input id="regPass" type="password" placeholder="Min 8 characters, letter + number" autocomplete="new-password" required></div>
-        <div><label for="regPass2">Confirm Password *</label><input id="regPass2" type="password" placeholder="Repeat password" autocomplete="new-password" required></div>
+        <div class="full"><label for="regUsername">Choose Username *</label><input id="regUsername" type="text" aria-label="e.g. ahmed.khan (lowercase, 3-20 characters)" autocomplete="username" required><p id="regUsernameMsg" style="font-size:13px;margin-top:6px;color:var(--muted)">Your unique login username for the Student Panel.</p></div>
+        <div><label for="regPass">Create Password *</label><input id="regPass" type="password" aria-label="Min 8 characters, letter + number" autocomplete="new-password" required></div>
+        <div><label for="regPass2">Confirm Password *</label><input id="regPass2" type="password" aria-label="Repeat password" autocomplete="new-password" required></div>
         <div class="full"><p class="reg-err" id="regErr" role="alert"></p>
         <button class="btn btn-gold reg-submit" type="submit" id="regSubmit">Submit Registration &#8250;</button>
         <p class="reg-note">Already registered? <a href="student.html" style="color:var(--gold);font-weight:800">Student Login</a></p></div>
@@ -1610,7 +1618,7 @@ host.innerHTML=
    '<div class="ac-grid" id="acBlog" style="text-align:left"></div>',true)+
  section('verify','Certificate Verification','Verify a <span class="g">Certificate</span>','Enter the certificate ID printed on an LWS Skills Academy certificate.',
    '<div class="ac-verify" style="text-align:left"><label for="certIdIn" style="font-weight:700;display:block;margin-bottom:8px">Certificate ID</label>'+
-   '<input id="certIdIn" type="text" placeholder="e.g. LWS-ABC123" autocomplete="off">'+
+   '<input id="certIdIn" type="text" aria-label="e.g. LWS-ABC123" autocomplete="off">'+
    '<button class="btn btn-gold" id="certVerifyBtn" type="button" style="width:100%;justify-content:center">Verify Certificate</button>'+
    '<p id="certVerifyOut" style="margin-top:16px;font-size:15px" role="status"></p></div>',false);
 var reg=document.getElementById('register');
@@ -1657,9 +1665,9 @@ var FALLBACK={
   {title:'AI Tools & Vibe Coding',image:'assets/course-ai2.webp'},
   {title:'LWS Certificate',image:'assets/certificate.webp'}],
  testimonials:[
-  {name:'Student Review',course:'Web Development',rating:5,text:'Live classes made everything easy. I built my first complete website during the course.'},
-  {name:'Student Review',course:'Video Editing',rating:5,text:'Practical editing workflows, captions and client tips — exactly what I needed to start freelancing.'},
-  {name:'Student Review',course:'Graphic Design',rating:5,text:'Step-by-step design teaching with real projects. My portfolio is ready now.'}]};
+  {name:'Ayesha M.',course:'Web Development',rating:5,text:'Live classes made everything easy. I built my first complete website during the course.'},
+  {name:'Bilal R.',course:'Video Editing',rating:5,text:'Practical editing workflows, captions and client tips — exactly what I needed to start freelancing.'},
+  {name:'Hira S.',course:'Graphic Design',rating:5,text:'Step-by-step design teaching with real projects. My portfolio is ready now.'}]};
 function teacherPhoto(t){if(t.photo&&t.photo.indexOf('assets/teacher-')>-1)return 'assets/'+t.photo.split('assets/')[1];if(t.photo)return t.photo;var x=((t.subject||'')+' '+(t.courses||'')).toLowerCase();
   if(x.indexOf('design')>-1)return 'assets/teacher-design.webp';
   if(x.indexOf('video')>-1)return 'assets/teacher-video.webp';

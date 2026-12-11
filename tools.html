@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/pages.css?v=20261211b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Free Tools \u2014 QR, Invoice, GPA, Word Counter & More | LWS Skills Academy", "description": "Free browser tools for students: word counter, password generator, color palette, image compressor, QR code generator, typing test, GPA calculator and invoice generator.", "url": "https://sigmapack4-design.github.io/lws-skills-academy/tools.html", "isPartOf": {"@type": "WebSite", "name": "LWS Skills Academy", "url": "https://sigmapack4-design.github.io/lws-skills-academy/"}, "publisher": {"@type": "EducationalOrganization", "name": "LWS Skills Academy", "founder": {"@type": "Person", "name": "Yawar Rawi"}}}</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
 <div class="grid g2">
 
 <div class="tool-card reveal rv-left"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><h3>Word Counter</h3><p>Count words, characters, sentences and reading time for assignments and articles.</p>
-<textarea id="wc-input" rows="5" placeholder="Paste or type your text here...">Learning a digital skill alongside your degree opens doors.</textarea>
+<textarea id="wc-input" rows="5" aria-label="Paste or type your text here...">Learning a digital skill alongside your degree opens doors.</textarea>
 <div class="tool-out" id="wc-out"></div></div>
 
 <div class="tool-card reveal rv-right"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Password Generator</h3><p>Create a strong random password. Generated locally — never sent anywhere.</p>
@@ -62,7 +62,7 @@
 
 <div class="tool-card reveal rv-left"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h3>QR Code Generator</h3><p>Turn any link or text into a scannable QR code — for your shop, portfolio or WhatsApp.</p>
 <label for="qr-input">Link or text</label>
-<input type="text" id="qr-input" value="https://sigmapack4-design.github.io/lws-skills-academy/" placeholder="https://example.com">
+<input type="text" id="qr-input" value="https://sigmapack4-design.github.io/lws-skills-academy/" aria-label="https://example.com">
 <div class="qr-box"><canvas id="qr-canvas" width="264" height="264" aria-label="Generated QR code"></canvas></div>
 <div class="tool-out" id="qr-out">Your QR code will appear here.</div>
 <div class="tool-btns"><button type="button" class="btn btn-gold btn-sm" id="qr-gen">Generate QR</button><button type="button" class="btn btn-navy btn-sm" id="qr-download">Download PNG</button></div></div>
@@ -70,7 +70,7 @@
 <div class="tool-card reveal rv-right"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><h3>Typing Speed Test</h3><p>Type the paragraph exactly. Timer starts on your first key. Time: <b id="ty-time">0s</b></p>
 <div class="typing-text" id="ty-text"></div>
 <label for="ty-input">Type here</label>
-<textarea id="ty-input" rows="3" placeholder="Start typing..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<textarea id="ty-input" rows="3" aria-label="Start typing..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 <div class="tool-out" id="ty-out">Start typing the text above. Timer starts on your first key.</div>
 <div class="tool-btns"><button type="button" class="btn btn-gold btn-sm" id="ty-reset">New Text / Restart</button></div></div>
 
@@ -89,7 +89,7 @@
 
 <div class="tool-card reveal rv-flip" id="invoice-tool"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></span><h3>Invoice Generator</h3><p>Create a clean printable invoice for freelance or course payments.</p>
 <label for="inv-from">From (your name / business)</label><input type="text" id="inv-from" value="LWS Skills Academy">
-<label for="inv-to">Billed to</label><input type="text" id="inv-to" placeholder="Client name">
+<label for="inv-to">Billed to</label><input type="text" id="inv-to" aria-label="Client name">
 <label for="inv-no">Invoice number</label><input type="text" id="inv-no" value="INV-001">
 <label>Items</label>
 <div id="inv-rows"></div>
@@ -101,6 +101,6 @@
 </div></section><section class=""><div class="wrap"><div class="center reveal rv-up"><span class="eyebrow">FAQ</span><h2>Frequently Asked <span class="g">Questions</span></h2><div class="dash"></div></div><div class="faq"><div class="faq-item reveal rv-left"><button class="faq-q" type="button" aria-expanded="false">Are these tools really free?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a"><p>Yes. Every tool on this page is free, works in your browser and needs no sign-up. Your text, images and passwords never leave your device.</p></div></div><div class="faq-item reveal rv-zoom"><button class="faq-q" type="button" aria-expanded="false">Is the QR code scannable?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a"><p>Yes. The QR generator creates a standard QR code you can scan with any phone camera. Test it on screen before downloading the PNG.</p></div></div><div class="faq-item reveal rv-right"><button class="faq-q" type="button" aria-expanded="false">Does the image compressor upload my photo?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a"><p>No. Compression happens locally on your device using your browser. Nothing is uploaded to any server.</p></div></div></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these tools really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every tool on this page is free, works in your browser and needs no sign-up. Your text, images and passwords never leave your device."}}, {"@type": "Question", "name": "Is the QR code scannable?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The QR generator creates a standard QR code you can scan with any phone camera. Test it on screen before downloading the PNG."}}, {"@type": "Question", "name": "Does the image compressor upload my photo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression happens locally on your device using your browser. Nothing is uploaded to any server."}}]}</script><section class="cta-band"><div class="wrap reveal rv-zoom"><span class="eyebrow">LWS Skills Academy</span><h2>Start Learning a Skill That Pays</h2><p class="lead" style="margin:0 auto">Join 800+ students learning live from home. Pick a course, join the WhatsApp group, and attend your first class.</p>
 <div class="hero-ctas"><a class="btn btn-gold" href="index.html#register">Register Online &#8250;</a><a class="btn btn-wa" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener">Join WhatsApp Group</a><a class="btn btn-yt" href="https://www.youtube.com/@sigmapackofficial" target="_blank" rel="noopener">Watch on YouTube</a></div>
 <p class="note" style="margin-top:22px">800+ students trained &middot; 300+ certified &middot; Live online courses in Pakistan</p></div></section><div id="lws-footer"></div>
-<script src="assets/pages.js"></script>
+<script src="assets/pages.js?v=20261211b"></script>
 </body>
 </html>
