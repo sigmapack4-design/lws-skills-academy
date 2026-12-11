@@ -451,7 +451,7 @@ body.lws-locked{overflow:hidden}
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="LWS Skills Academy"><img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy logo"></a>
     <nav class="nav-links">
-      <a href="#courses">Courses</a><a href="#finder">Course Finder</a><a href="#why">Why LWS</a><a href="#live">Live Classes</a><a href="#teachers">Teachers</a><a href="#gallery">Gallery</a><a href="#register">Register</a><a href="student.html">Student Login</a><a href="#faq">FAQ</a>
+      <a href="#courses">Courses</a><a href="#finder">Course Finder</a><a href="#why">Why LWS</a><a href="#live">Live Classes</a><a href="#teachers">Teachers</a><a href="#register">Register</a><a href="student.html">Student Login</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-gold nav-cta" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" data-cms-link="group_link" target="_blank" rel="noopener">Join WhatsApp Group →</a>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -1086,7 +1086,7 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
       </div>
     </div>
     <div class="acc-cols">
-      <div class="acc"><h4>Useful Links<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#finder">Course Finder</a></li><li><a href="#process">How to Enroll</a></li><li><a href="#live">Live Classes</a><a href="#teachers">Teachers</a><a href="#gallery">Gallery</a></li><li><a href="#certificate">Certificate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#register">Register Online</a></li><li><a href="student.html">Student Login</a></li></ul></div>
+      <div class="acc"><h4>Useful Links<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#finder">Course Finder</a></li><li><a href="#process">How to Enroll</a></li><li><a href="#live">Live Classes</a><a href="#teachers">Teachers</a></li><li><a href="#certificate">Certificate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#register">Register Online</a></li><li><a href="student.html">Student Login</a></li></ul></div>
       <div class="acc"><h4>Courses<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="#courses">Web Development</a></li><li><a href="#courses">Video Editing</a></li><li><a href="#courses">Graphic Design</a></li><li><a href="#courses">Vibe Coding</a></li><li><a href="#courses">SEO</a></li><li><a href="#courses">AI Tools &amp; More</a></li></ul></div>
       <div class="acc"><h4>Community<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h4><ul><li><a href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" data-cms-link="group_link" target="_blank" rel="noopener">WhatsApp Community</a></li><li><a href="https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I" data-cms-link="channel_link" target="_blank" rel="noopener">WhatsApp Channel</a></li><li><a href="https://www.youtube.com/@sigmapackofficial" data-cms-link="youtube_link" target="_blank" rel="noopener">YouTube Channel</a></li></ul></div>
     </div>
@@ -1619,7 +1619,7 @@ function blogCard(b){return '<article class="ac-card"><span class="ac-tag">Blog<
 document.getElementById('acBlog').innerHTML=staticBlog.map(blogCard).join('');
 document.getElementById('blog').style.display='';
 
-function postCard(x){return '<article class="ac-card">'+(x.image?'<img class="ac-img" loading="lazy" src="'+esc(x.image)+'" alt="'+esc(x.title)+'">':'')+
+function postCard(x){return '<article class="ac-card">'+(x.image?'<img class="ac-img" loading="eager" src="'+esc(x.image)+'" alt="'+esc(x.title)+'">':'')+
  '<span class="ac-tag">'+esc(x.type)+'</span>'+(x.pinned?' <span class="ac-tag" style="background:#DC2626;color:#fff;border-color:#DC2626">Pinned</span>':'')+
  '<h3>'+esc(x.title)+'</h3>'+(x.date?'<p style="color:var(--gold);font-weight:700">'+esc(x.date)+'</p>':'')+
  '<p style="white-space:pre-line">'+esc(x.body)+'</p></article>';}
@@ -1662,14 +1662,14 @@ function teacherCard(t){
   if(soc.youtube)links+='<a class="ac-soc" href="'+esc(soc.youtube)+'" target="_blank" rel="noopener" aria-label="YouTube" style="background:#FF0000">&#9654;</a>';
   if(soc.whatsapp)links+='<a class="ac-soc" href="'+esc(soc.whatsapp)+'" target="_blank" rel="noopener" aria-label="WhatsApp" style="background:#25D366">W</a>';
   if(soc.instagram)links+='<a class="ac-soc" href="'+esc(soc.instagram)+'" target="_blank" rel="noopener" aria-label="Instagram" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)">IG</a>';
-  return '<article class="ac-card ac-teacher"><img class="ac-photo" loading="lazy" onerror="this.onerror=null;this.src='assets/teacher-web.webp'" src="'+esc(teacherPhoto(t))+'" alt="'+esc(t.name)+' — '+esc(t.subject||'Teacher')+' at LWS Skills Academy">'+
+  return '<article class="ac-card ac-teacher"><img class="ac-photo" loading="eager" onerror="this.onerror=null;this.src=&quot;assets/teacher-web.webp&quot;" src="'+esc(teacherPhoto(t))+'" alt="'+esc(t.name)+' — '+esc(t.subject||'Teacher')+' at LWS Skills Academy">'+
   '<h3>'+esc(t.name)+'</h3><p class="ac-sub">'+esc(t.subject||t.courses||'')+'</p>'+
   '<p style="margin-top:8px">'+esc(t.bio||'')+'</p>'+(links?'<p style="margin-top:16px">'+links+'</p>':'')+'</article>';}
 function testiCard(t){var stars='';for(var i=0;i<(t.rating||5);i++)stars+='&#9733;';
   return '<article class="ac-card"><p style="color:var(--gold);font-size:18px;letter-spacing:3px">'+stars+'</p>'+
   '<p style="margin:10px 0;color:#E6EBF7">&ldquo;'+esc(t.text)+'&rdquo;</p><h3 style="font-size:17px">'+esc(t.name)+'</h3><p>'+esc(t.course||'')+'</p></article>';}
 function galleryCard(g){return '<figure class="ac-card" style="padding:14px">'+
-  (g.image?'<img class="ac-img" loading="lazy" src="'+esc(g.image)+'" alt="'+esc(g.title||'LWS Skills Academy gallery')+'" style="margin:0">':'')+
+  (g.image?'<img class="ac-img" loading="eager" src="'+esc(g.image)+'" alt="'+esc(g.title||'LWS Skills Academy gallery')+'" style="margin:0">':'')+
   (g.title?'<figcaption style="margin-top:10px;font-weight:700">'+esc(g.title)+'</figcaption>':'')+'</figure>';}
 function renderFallback(){
   fill('acTeachers',FALLBACK.teachers,teacherCard);
