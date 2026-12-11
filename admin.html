@@ -144,11 +144,35 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
  .grid2,.toolbar,.formgrid{grid-template-columns:minmax(0,1fr)}
  .stat{padding:16px 13px}.stat .num{font-size:clamp(20px,6vw,26px)}.stat .lbl{font-size:11.5px}
 }
+/* Back / Home */
+.backbtn{display:inline-flex;align-items:center;gap:6px;flex:none;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:rgba(10,17,40,.88);color:var(--gold);font-weight:800;font-size:13.5px;line-height:1;white-space:nowrap;transition:.2s}
+.backbtn:hover{border-color:var(--gold);background:rgba(255,180,0,.14);color:var(--gold2)}
+.backbtn:active{transform:scale(.97)}
+.login-backbar{position:fixed;top:16px;left:16px;z-index:120;display:flex;gap:8px;align-items:center}
+.sidebar .backrow{display:flex;gap:8px;align-items:center;padding:0 2px 14px}
+.sidebar .brand a{display:flex;align-items:center;gap:12px;min-width:0}
+.mobilebar .mhead .backbtn{padding:7px 11px;font-size:12.5px}
+.mobilebar .mhead a.mlogo{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+@media(max-width:640px){
+ .login-backbar{top:12px;left:12px}
+ #loginWrap{padding-top:64px}
+ .mobilebar .mhead{gap:7px;padding-left:12px;padding-right:12px}
+ .mobilebar .mhead img{height:32px}
+ .mobilebar .mhead a.mlogo{gap:7px;overflow:hidden}
+ .mobilebar .mhead b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mobilebar .mhead .backbtn{padding:6px 10px;font-size:12px}
+ .mobilebar .mhead .btn{padding:7px 10px;font-size:12.5px;flex:none}
+}
+@media(max-width:420px){.mobilebar .mhead b{display:none}}
 </style></head><body>
 
 <div id="loginWrap">
+  <div class="login-backbar">
+    <a class="backbtn" href="index.html" aria-label="Go back" onclick="if(history.length>1){history.back();return false}">← Back</a>
+    <a class="backbtn" href="index.html" aria-label="Go to home page">Home</a>
+  </div>
   <div id="login" class="card">
-    <img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy">
+    <a href="index.html" aria-label="LWS Skills Academy — home"><img src="assets/lws-logo-transparent.png" alt="LWS Skills Academy"></a>
     <h1>LWS <span>Admin Panel</span></h1>
     <p style="color:var(--muted);margin:10px 0 6px">Enter username and password to manage your academy.</p>
     <label style="text-align:left">Username</label>
@@ -170,7 +194,11 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
 
 <div id="app" class="hidden">
   <aside class="sidebar">
-    <div class="brand"><img src="assets/lws-logo-transparent.png" alt="LWS"><div><b>LWS Skills Academy</b><small>Admin Dashboard</small></div></div>
+    <div class="backrow">
+      <a class="backbtn" href="index.html" aria-label="Go back" onclick="if(history.length>1){history.back();return false}">← Back</a>
+      <a class="backbtn" href="index.html" aria-label="Go to home page">Home</a>
+    </div>
+    <div class="brand"><a href="index.html" aria-label="LWS Skills Academy — home"><img src="assets/lws-logo-transparent.png" alt="LWS"><div><b>LWS Skills Academy</b><small>Admin Dashboard</small></div></a></div>
     <nav id="sideNav"></nav>
     <div class="spacer"></div>
     <a class="navbtn" href="index.html" target="_blank" id="viewSiteSide"></a>
@@ -179,7 +207,7 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
 
   <div style="flex:1;min-width:0">
     <div class="mobilebar">
-      <div class="mhead"><img src="assets/lws-logo-transparent.png" alt="LWS"><b>LWS <span>Admin</span></b>
+      <div class="mhead"><a class="backbtn" href="index.html" aria-label="Go back" onclick="if(history.length>1){history.back();return false}">← Back</a><a class="mlogo" href="index.html" aria-label="LWS Skills Academy — home"><img src="assets/lws-logo-transparent.png" alt="LWS"><b>LWS <span>Admin</span></b></a>
         <a class="btn btn-outline btn-sm" href="index.html" target="_blank">View Site</a>
         <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button></div>
       <nav class="tabbar" id="mobileNav"></nav>
@@ -1007,6 +1035,7 @@ if(topbar){var burger=document.createElement('button');
 
 /* ---- tabs ---- */
 var NEW_TABS=[
+ ['applications','Applications','award','Appli<span>cations</span>','Scholarship and free demo class applications from the website.'],
  ['teachers','Teachers','students','Teach<span>ers</span>','Teacher profiles, website cards and teacher panel logins.'],
  ['batches','Batches','courses','Batch<span>es</span>','Batches, timetable, teachers and live class links.'],
  ['assignments','Assignments','content','Assign<span>ments</span>','Create assignments, view submissions, grade with feedback.'],
@@ -1267,7 +1296,108 @@ function renderGallery(){
  var holder=document.createElement('div');holder.id='ac-testimonials';extra.appendChild(holder);
  renderCrud('testimonials');}
 
+/* ---- applications (scholarship + demo) ---- */
+var apps=null,appTypeFilter='',appStatusFilter='',appSearch='';
+function waLink(a){
+ var d=String(a.phone||a.whatsapp||'').replace(/[^\d]/g,'');
+ if(d.charAt(0)==='0')d='92'+d.slice(1);
+ var label=a.type==='scholarship'?'scholarship':'free demo class';
+ var text='Assalamualaikum '+(a.name||'')+', this is LWS Skills Academy. '+
+  'We received your '+label+' application'+(a.course?' for '+a.course:'')+'.';
+ return 'https://wa.me/'+d+'?text='+encodeURIComponent(text);}
+function extraHtml(extra){
+ if(!extra)return '';
+ if(typeof extra==='string')return '<p>'+E(extra)+'</p>';
+ var keys=Object.keys(extra);
+ if(!keys.length)return '';
+ return keys.map(function(k){return '<p><b style="color:var(--gold)">'+E(k)+':</b> '+E(extra[k])+'</p>';}).join('');}
+function appCard(a){
+ var isSch=a.type==='scholarship';
+ var statusBadge=a.status==='Approved'?'green':a.status==='Rejected'?'red':'';
+ return '<div class="ac-item"><h3>'+E(a.name||'—')+
+  ' <span class="ac-badge '+(isSch?'':'green')+'">'+(isSch?'Scholarship':'Free Demo')+'</span>'+
+  ' <span class="ac-badge '+statusBadge+'">'+E(a.status||'New')+'</span></h3>'+
+  '<p><b style="color:var(--gold)">'+E(a.course||'—')+'</b>'+
+  (a.city?' · '+E(a.city):'')+(a.education?' · '+E(a.education):'')+
+  '<br>'+E((a.createdAt||'').slice(0,10))+'</p>'+
+  '<p>WhatsApp: <a href="'+E(waLink(a))+'" target="_blank" rel="noopener" style="color:var(--gold);font-weight:800">'+
+   E(a.phone||a.whatsapp||'—')+' — Chat on WhatsApp</a>'+
+  (a.email?'<br>Email: <a href="mailto:'+E(a.email)+'" style="color:var(--gold)">'+E(a.email)+'</a>':'')+'</p>'+
+  (a.message?'<p style="margin:8px 0">'+E(a.message)+'</p>':'')+extraHtml(a.extra)+
+  '<div class="ac-grid2"><div><label>Status</label><select data-app-status="'+E(a.id)+'">'+
+   ['New','Contacted','Approved','Rejected'].map(function(s){
+    return '<option '+(a.status===s?'selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'+
+  '<div><label>Admin Notes</label><input type="text" data-app-notes="'+E(a.id)+'" value="'+E(a.notes||'')+'" placeholder="Notes (only you see these)"></div></div>'+
+  '<div class="row"><button class="btn btn-gold btn-sm" data-app-save="'+E(a.id)+'">Save Notes</button>'+
+  '<a class="btn btn-outline btn-sm" href="'+E(waLink(a))+'" target="_blank" rel="noopener">WhatsApp</a>'+
+  '<button class="btn btn-red btn-sm" data-app-del="'+E(a.id)+'">Delete</button></div></div>';}
+function renderApplications(){
+ var el=document.getElementById('ac-applications');if(!el)return;
+ if(apps===null){el.innerHTML='<p class="empty">Loading…</p>';
+  api('/admin/applications').then(function(d){apps=d.applications||[];renderApplications();})
+   .catch(function(e){el.innerHTML='<div class="card"><h2>Applications</h2><p class="empty">'+
+    E(e.message)+'</p><div class="row"><button class="btn btn-outline btn-sm" id="appRetry">Retry</button></div></div>';
+    document.getElementById('appRetry').addEventListener('click',function(){
+     apps=null;renderApplications();});});
+  return;}
+ var q=appSearch.toLowerCase();
+ var rows=apps.filter(function(a){
+  if(appTypeFilter&&a.type!==appTypeFilter)return false;
+  if(appStatusFilter&&a.status!==appStatusFilter)return false;
+  if(q&&JSON.stringify(a).toLowerCase().indexOf(q)<0)return false;
+  return true;});
+ var counts={scholarship:0,demo:0,'New':0};
+ apps.forEach(function(a){if(counts[a.type]!=null)counts[a.type]++;
+  if(a.status==='New')counts['New']++;});
+ el.innerHTML='<div class="card"><h2>Applications ('+apps.length+')</h2>'+
+  '<p class="sub">Scholarship: '+counts.scholarship+' · Free Demo: '+counts.demo+
+  ' · New (not contacted yet): '+counts['New']+'</p>'+
+  '<div class="toolbar" style="margin-top:16px">'+
+  '<div><label>Search</label><input type="search" id="appSearch" placeholder="Search name, phone, course, city" value="'+E(appSearch)+'"></div>'+
+  '<div><label>Type</label><select id="appTypeFilter"><option value="">All Types</option>'+
+   '<option value="scholarship" '+(appTypeFilter==='scholarship'?'selected':'')+'>Scholarship</option>'+
+   '<option value="demo" '+(appTypeFilter==='demo'?'selected':'')+'>Free Demo</option></select></div>'+
+  '<div><label>Status</label><select id="appStatusFilter"><option value="">All Statuses</option>'+
+   ['New','Contacted','Approved','Rejected'].map(function(s){
+    return '<option '+(appStatusFilter===s?'selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'+
+  '<div><label>&nbsp;</label><button class="btn btn-outline" style="width:100%" id="appRefresh">Refresh</button></div></div>'+
+  (rows.length?rows.map(appCard).join('')
+   :'<p class="empty">No applications'+(apps.length?' match this filter':' yet')+'.</p>')+'</div>';
+ document.getElementById('appSearch').addEventListener('input',function(){
+  appSearch=this.value;var pos=this.selectionStart;renderApplications();
+  var s=document.getElementById('appSearch');s.focus();s.setSelectionRange(pos,pos);});
+ document.getElementById('appTypeFilter').addEventListener('change',function(){
+  appTypeFilter=this.value;renderApplications();});
+ document.getElementById('appStatusFilter').addEventListener('change',function(){
+  appStatusFilter=this.value;renderApplications();});
+ document.getElementById('appRefresh').addEventListener('click',function(){
+  apps=null;renderApplications();});
+ el.querySelectorAll('[data-app-status]').forEach(function(sel){
+  sel.addEventListener('change',async function(){
+   var id=sel.getAttribute('data-app-status');
+   try{var d=await api('/admin/applications','PATCH',{id:id,status:sel.value});
+    var a=apps.find(function(x){return x.id===id;});if(a)a.status=d.application.status;
+    toast('Status updated');renderApplications();}
+   catch(e){toast(e.message);renderApplications();}});});
+ el.querySelectorAll('[data-app-save]').forEach(function(b){
+  b.addEventListener('click',async function(){
+   var id=b.getAttribute('data-app-save');
+   var inp=el.querySelector('[data-app-notes="'+CSS.escape(id)+'"]');
+   try{var d=await api('/admin/applications','PATCH',{id:id,notes:inp?inp.value:''});
+    var a=apps.find(function(x){return x.id===id;});if(a)a.notes=d.application.notes;
+    toast('Notes saved');}
+   catch(e){toast(e.message);}});});
+ el.querySelectorAll('[data-app-del]').forEach(function(b){
+  b.addEventListener('click',async function(){
+   var id=b.getAttribute('data-app-del');
+   if(!confirm('Delete this application?'))return;
+   try{await api('/admin/applications?id='+encodeURIComponent(id),'DELETE');
+    apps=apps.filter(function(x){return x.id!==id;});
+    toast('Application deleted');renderApplications();}
+   catch(e){toast(e.message);}});});}
+
 function renderTab(name){
+ if(name==='applications'){renderApplications();return;}
  if(!data){loadAcademy().then(function(){renderTab(name);});return;}
  if(name==='quizzes')renderQuizzes();
  else if(name==='attendance')renderAttendance();

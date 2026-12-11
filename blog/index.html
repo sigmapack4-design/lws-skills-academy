@@ -56,6 +56,12 @@ img.hero{width:100%;border-radius:18px;margin:20px 0;border:1px solid var(--bord
 </style>
 </head>
 <body>
+<!-- LWS back button -->
+<style>.lws-backbar{position:relative;z-index:60;display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0A1128;font-family:Inter,system-ui,sans-serif}.lws-backbar button,.lws-backbar a{display:inline-flex;align-items:center;gap:7px;background:rgba(10,17,40,.95);border:1.5px solid rgba(255,180,0,.7);color:#FFB400;font-weight:800;font-size:14.5px;padding:9px 18px;border-radius:999px;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px -8px rgba(0,0,0,.65);text-decoration:none;transition:.25s}.lws-backbar button:hover,.lws-backbar a:hover{background:#FFB400;color:#0A1128;transform:translateY(-2px)}@media(max-width:620px){.lws-backbar button,.lws-backbar a{font-size:13.5px;padding:8px 15px}}</style>
+<script>window.lwsBack=function(){try{var ref=document.referrer;var same=false;if(ref){same=(new URL(ref).origin===location.origin);}if(window.history.length>1&&(same||!ref)){window.history.back();return;}}catch(e){}location.href="../index.html";};</script>
+<div class="lws-backbar"><button type="button" onclick="lwsBack()" aria-label="Go back">&#8592; Back</button><a href="../index.html">Home</a></div>
+<!-- /LWS back button -->
+
 <header><div class="hwrap">
 <a href="../index.html"><img src="../assets/lws-logo-transparent.png" alt="LWS Skills Academy logo"></a>
 <b>LWS <span>Skills Academy</span></b>
