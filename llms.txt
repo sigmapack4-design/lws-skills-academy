@@ -3,13 +3,13 @@
 > Online skills academy in Pakistan. Live courses in Web Development, Video Editing, Graphic Design, Vibe Coding, SEO and AI Tools. 800+ students, 300+ certified. Founder: Yawar Rawi.
 
 ## Main pages
-- Home / courses / registration: https://sigmapack4-design.github.io/lws-skills-academy/
-- About: https://sigmapack4-design.github.io/lws-skills-academy/about.html
-- Contact: https://sigmapack4-design.github.io/lws-skills-academy/contact.html
-- Blog: https://sigmapack4-design.github.io/lws-skills-academy/blog/index.html
-- Verify certificate: https://sigmapack4-design.github.io/lws-skills-academy/verify.html
-- Privacy: https://sigmapack4-design.github.io/lws-skills-academy/privacy.html
-- Terms: https://sigmapack4-design.github.io/lws-skills-academy/terms.html
+- Home / courses / registration: https://lwsskillsacademy.cv/
+- About: https://lwsskillsacademy.cv/about.html
+- Contact: https://lwsskillsacademy.cv/contact.html
+- Blog: https://lwsskillsacademy.cv/blog/index.html
+- Verify certificate: https://lwsskillsacademy.cv/verify.html
+- Privacy: https://lwsskillsacademy.cv/privacy.html
+- Terms: https://lwsskillsacademy.cv/terms.html
 
 ## Community
 - WhatsApp Community: https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk
@@ -17,17 +17,17 @@
 - YouTube: https://www.youtube.com/@sigmapackofficial
 
 ## Digital Skills & Courses
-- Scholarship (merit & need-based, sample tiers): https://sigmapack4-design.github.io/lws-skills-academy/scholarship.html
-- Online Trainings: https://sigmapack4-design.github.io/lws-skills-academy/trainings.html
-- Skill Finder quiz: https://sigmapack4-design.github.io/lws-skills-academy/skill-finder.html
-- Multi-Skill bundles (sample pricing): https://sigmapack4-design.github.io/lws-skills-academy/multi-skill.html
-- Free Demo (Lecture 01 free): https://sigmapack4-design.github.io/lws-skills-academy/free-demo.html
-- Student Portal: https://sigmapack4-design.github.io/lws-skills-academy/student-portal.html
-- Free Tools (QR, invoice, GPA, word counter, password, palette, image compressor, typing test): https://sigmapack4-design.github.io/lws-skills-academy/tools.html
-- Reviews & Results (sample reviews marked): https://sigmapack4-design.github.io/lws-skills-academy/reviews-results.html
-- Web Development course (Rs 8,000 sample fee): https://sigmapack4-design.github.io/lws-skills-academy/courses/web-development.html
-- Video Editing course (Rs 6,000 sample fee): https://sigmapack4-design.github.io/lws-skills-academy/courses/video-editing.html
-- Graphic Design course (Rs 6,000 sample fee): https://sigmapack4-design.github.io/lws-skills-academy/courses/graphic-design.html
-- Vibe Coding course (Rs 8,000 sample fee): https://sigmapack4-design.github.io/lws-skills-academy/courses/vibe-coding.html
-- SEO course (Rs 5,000 sample fee): https://sigmapack4-design.github.io/lws-skills-academy/courses/seo.html
-- AI Tools & More course (Rs 5,000 sample fee): https://sigmapack4-design.github.io/lws-skills-academy/courses/ai-tools.html
+- Scholarship (merit & need-based, sample tiers): https://lwsskillsacademy.cv/scholarship.html
+- Online Trainings: https://lwsskillsacademy.cv/trainings.html
+- Skill Finder quiz: https://lwsskillsacademy.cv/skill-finder.html
+- Multi-Skill bundles (sample pricing): https://lwsskillsacademy.cv/multi-skill.html
+- Free Demo (Lecture 01 free): https://lwsskillsacademy.cv/free-demo.html
+- Student Portal: https://lwsskillsacademy.cv/student-portal.html
+- Free Tools (QR, invoice, GPA, word counter, password, palette, image compressor, typing test): https://lwsskillsacademy.cv/tools.html
+- Reviews & Results (sample reviews marked): https://lwsskillsacademy.cv/reviews-results.html
+- Web Development course (Rs 8,000 sample fee): https://lwsskillsacademy.cv/courses/web-development.html
+- Video Editing course (Rs 6,000 sample fee): https://lwsskillsacademy.cv/courses/video-editing.html
+- Graphic Design course (Rs 6,000 sample fee): https://lwsskillsacademy.cv/courses/graphic-design.html
+- Vibe Coding course (Rs 8,000 sample fee): https://lwsskillsacademy.cv/courses/vibe-coding.html
+- SEO course (Rs 5,000 sample fee): https://lwsskillsacademy.cv/courses/seo.html
+- AI Tools & More course (Rs 5,000 sample fee): https://lwsskillsacademy.cv/courses/ai-tools.html
