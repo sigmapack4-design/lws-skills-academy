@@ -1,6 +1,6 @@
 # LWS Skills Academy
 
-> Online skills academy in Pakistan. SEO and Blogging Beginner to Advanced Level Course with Muse, launching 15 January 2027. Live classes (2 months) Rs 12,000, recorded lectures (9 days) Rs 6,000, free domain and hosting bonus. Mentor: Shahmeer, SEO Expert, Founder of Shahmeer Labs. 800+ students, 300+ certified. Founder: Yawar Rawi.
+> Online skills academy in Pakistan. SEO and Blogging Beginner to Advanced Level Course with Muse, launching 15 January 2027. Live classes (2 months) Rs 15,000, recorded lectures (9 days) Rs 8,000, free domain and hosting bonus. Mentor: Shahmeer, SEO Expert, Founder of Shahmeer Labs. 800+ students, 300+ certified. Founder: Yawar Rawi.
 
 ## Main pages
 - Home / courses / registration: https://lwsskillsacademy.cv/
@@ -25,4 +25,4 @@
 - Student Portal: https://lwsskillsacademy.cv/student-portal.html
 - Free Tools (QR, invoice, GPA, word counter, password, palette, image compressor, typing test): https://lwsskillsacademy.cv/tools.html
 - Reviews & Results (sample reviews marked): https://lwsskillsacademy.cv/reviews-results.html
-- SEO and Blogging Beginner to Advanced Level Course with Muse (Live Rs 12,000 / Recorded Rs 6,000, starts 15 January 2027): https://lwsskillsacademy.cv/courses/seo.html
+- SEO and Blogging Beginner to Advanced Level Course with Muse (Live Rs 15,000 / Recorded Rs 8,000, starts 15 January 2027): https://lwsskillsacademy.cv/courses/seo.html
