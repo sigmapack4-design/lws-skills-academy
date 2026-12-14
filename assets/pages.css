@@ -264,3 +264,5 @@ img[src*="teacher-"],img[src*="founder"],img[src*="ceo"]{object-position:center 
 .card img.ph{max-width:none}
 
 .split-img-contain{background:#d9d9d9}.split-img-contain img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+
+img[src*="teacher-shahmeer"]{object-position:center 6%!important}
