@@ -151,7 +151,7 @@ footer{text-align:center;color:var(--muted);padding:26px 20px 40px;font-size:14p
 var API='https://lws-api-chi.vercel.app/api';
 var token=localStorage.getItem('lws_teacher_token')||'';
 var me=null,data=null;
-var COURSES=['SEO and Blogging — Live Classes','SEO and Blogging — Recorded Lectures'];
+var COURSES=['SEO and Blogging — Live Classes','SEO and Blogging — Recorded Lectures','Facebook Blogging — Free 7-Day Course','Facebook Blogging — Full Course'];
 function courseMatch(a,b){function w(v){return String(v||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(x){return x&&['and','the','with','course','classes','class','level','to'].indexOf(x)<0;});}var wa=w(a),wb=w(b);if(!wa.length||!wb.length)return false;if((wa.indexOf('live')>=0&&wb.indexOf('recorded')>=0)||(wa.indexOf('recorded')>=0&&wb.indexOf('live')>=0))return false;var inter=wa.filter(function(x){return wb.indexOf(x)>=0;});if(inter.length>=2)return true;var small=wa.length<=wb.length?wa:wb,big=wa.length<=wb.length?wb:wa;return small.length===1&&big.indexOf(small[0])>=0;}
 function E(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');

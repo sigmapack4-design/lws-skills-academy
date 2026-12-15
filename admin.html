@@ -970,7 +970,7 @@ function api(path,method,body){return fetch(API+path,{method:method||'GET',
   return r.json().catch(function(){return{};}).then(function(d){
    if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;});});}
 function E(v){return esc(v);}
-var COURSES=['SEO and Blogging — Live Classes','SEO and Blogging — Recorded Lectures'];
+var COURSES=['SEO and Blogging — Live Classes','SEO and Blogging — Recorded Lectures','Facebook Blogging — Free 7-Day Course','Facebook Blogging — Full Course'];
 function courseMatch(a,b){function w(v){return String(v||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(x){return x&&['and','the','with','course','classes','class','level','to'].indexOf(x)<0;});}var wa=w(a),wb=w(b);if(!wa.length||!wb.length)return false;if((wa.indexOf('live')>=0&&wb.indexOf('recorded')>=0)||(wa.indexOf('recorded')>=0&&wb.indexOf('live')>=0))return false;var inter=wa.filter(function(x){return wb.indexOf(x)>=0;});if(inter.length>=2)return true;var small=wa.length<=wb.length?wa:wb,big=wa.length<=wb.length?wb:wa;return small.length===1&&big.indexOf(small[0])>=0;}
 var data=null;
 var css=document.createElement('style');css.textContent=
