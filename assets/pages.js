@@ -347,7 +347,7 @@ var invAdd=$("inv-add");
 if(invAdd){
   var rowsEl=$("inv-rows");
   function addRow(name,qty,price){var d=document.createElement("div");d.className="inv-row";d.innerHTML='<input type="text" aria-label="Item / service" value="'+esc(name||"")+'"><input type="number" min="0" step="any" aria-label="Qty" value="'+(qty||1)+'"><input type="number" min="0" step="any" aria-label="Price Rs" value="'+(price||"")+'"><button type="button" class="btn btn-navy btn-sm inv-del">Remove</button>';d.querySelector(".inv-del").addEventListener("click",function(){d.remove();});rowsEl.appendChild(d);}
-  addRow("Web Development course",1,8000);addRow("",1,"");
+  addRow("SEO and Blogging — Live Classes",1,12000);addRow("",1,"");
   invAdd.addEventListener("click",function(){addRow("",1,"");});
   $("inv-go").addEventListener("click",function(){
     var from=$("inv-from").value.trim()||"Your Name",to=$("inv-to").value.trim()||"Client Name",no=$("inv-no").value.trim()||"INV-001";
