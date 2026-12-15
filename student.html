@@ -111,11 +111,11 @@ footer{border-top:1px solid var(--border);padding:26px 20px 40px;text-align:cent
     <p id="loginErr" style="color:#F87171;margin-top:12px;font-size:14px"></p>
     <p style="margin-top:14px"><button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('forgotBox').classList.toggle('hidden')">Forgot password?</button></p>
     <div id="forgotBox" class="hidden" style="text-align:left;margin-top:10px">
-      <p style="color:var(--muted);font-size:13.5px">Enter your username, WhatsApp number or email. A 6-digit reset code will be created — contact LWS Skills Academy on WhatsApp to receive it (no email is sent). Code expires in 30 minutes.</p>
+      <p style="color:var(--muted);font-size:13.5px">Enter your username, WhatsApp number or email. A 6-digit reset code will be sent to the Gmail you signed up with. Code expires in 30 minutes.</p>
       <label for="forgotId">Username, WhatsApp Number or Email</label>
       <input type="text" id="forgotId" placeholder="03xx xxxxxxx or you@example.com" autocomplete="username">
       <div class="row"><button class="btn btn-outline" style="flex:1" onclick="requestReset()">Request Reset Code</button></div>
-      <label for="resetCode">6-Digit Code (from academy on WhatsApp)</label>
+      <label for="resetCode">6-Digit Code (sent to your Gmail)</label>
       <input type="text" id="resetCode" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code">
       <label for="resetNewPw">New Password (min 8, letter + number)</label>
       <input type="password" id="resetNewPw" autocomplete="new-password">

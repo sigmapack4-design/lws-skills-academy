@@ -1000,7 +1000,7 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
         <div class="full"><h3>Student Registration Form</h3><p class="sub">All fields are required. Admissions are open for the new batch.</p></div>
         <div class="full"><label for="regName">Full Name *</label><input id="regName" type="text" aria-label="Your full name" autocomplete="name" required></div>
         <div><label for="regPhone">WhatsApp Number *</label><input id="regPhone" type="tel" aria-label="03xx xxxxxxx" autocomplete="tel" required></div>
-        <div><label for="regEmail">Email Address *</label><input id="regEmail" type="email" aria-label="you@example.com" autocomplete="email" required></div>
+        <div><label for="regEmail">Email Address *</label><input id="regEmail" type="email" aria-label="you@example.com" autocomplete="email" required><button type="button" id="regSendCode" style="margin-top:8px;background:var(--gold);color:#111;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">Send Verification Code</button><p id="regCodeMsg" style="font-size:13px;margin-top:6px;color:var(--muted)">A 6-digit code will be sent to your Gmail. Temporary emails are not allowed.</p></div><div><label for="regEmailCode">Email Verification Code *</label><input id="regEmailCode" type="text" inputmode="numeric" maxlength="6" aria-label="123456" autocomplete="one-time-code" required></div>
         <div><label for="regCourse">Select Course *</label><select id="regCourse" required><option value="">Choose a course</option><option>SEO and Blogging — Live Classes</option><option>SEO and Blogging — Recorded Lectures</option></select></div>
         <div><label for="regCity">City *</label><input id="regCity" type="text" aria-label="Your city" autocomplete="address-level2" required></div>
         <div class="full"><label for="regEdu">Education *</label><select id="regEdu" required>
@@ -1397,6 +1397,16 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
   function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
   async function hash(t){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
     return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'plain:'+t}}
+  document.getElementById('regSendCode').addEventListener('click',async function(){
+    var email=document.getElementById('regEmail').value.trim().toLowerCase();
+    var msg=document.getElementById('regCodeMsg');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email first.';return;}
+    this.disabled=true;this.textContent='Sending...';
+    try{var r=await fetch('https://lws-api-chi.vercel.app/api/register/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})});
+      var d=await r.json().catch(function(){return{}});
+      msg.textContent=d.message||d.error||'Code sent. Check your Gmail inbox and spam folder.';}
+    catch(e){msg.textContent='Could not send code. Please try again.';}
+    this.disabled=false;this.textContent='Send Verification Code';});
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     var err=document.getElementById('regErr');
@@ -1429,7 +1439,7 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     var btn=document.getElementById('regSubmit'); btn.disabled=true; btn.textContent='Submitting...';
     try{
       var resp=await fetch('https://lws-api-chi.vercel.app/api/register',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({name:name,username:username,phone:phone,email:email,course:course,city:city,education:edu,password:pass,payment:payment})});
+        body:JSON.stringify({name:name,username:username,phone:phone,email:email,emailCode:document.getElementById('regEmailCode').value.trim(),course:course,city:city,education:edu,password:pass,payment:payment})});
       var data=await resp.json().catch(function(){return{}});
       if(resp.ok&&data.student){
         try{localStorage.setItem('lws_student_token',data.token||'');
