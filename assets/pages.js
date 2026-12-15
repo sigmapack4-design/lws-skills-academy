@@ -19,7 +19,7 @@ var MEGA_SVG='<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="curren
 
 var ABOUT=[["Who We Are","Our story, mission and vision","about.html#who"],["Our Journey","2 months of live courses, honestly","about.html#journey"],["Founder","Meet Yawar Rawi","about.html#founder"],["Our Team","Teachers who teach live","about.html#team"],["Legal Status","Online academy in Pakistan","about.html#legal"]];
 var SKILLS=[["Scholarship","Merit & need-based support","scholarship.html"],["Online Trainings","How live training works","trainings.html"],["Skill Finder","Answer questions, get matched","skill-finder.html"],["Multi-Skill","Bundle courses and save","multi-skill.html","NEW"],["Free Demo","Lecture 01 of every course","free-demo.html","FREE"],["Student Portal","Dashboard, assignments, certificate","student-portal.html"]];
-var COURSES=[["SEO and Blogging — Live Classes","Rs 15,000 · 2 Months · Starts 15 Jan 2027","courses/seo.html"],["SEO and Blogging — Recorded Lectures","Rs 8,000 · 9 Days · Starts 15 Jan 2027","courses/seo.html"]];
+var COURSES=[["SEO and Blogging — Live Classes","Rs 12,000 · 2 Months · Starts 15 Jan 2027","courses/seo.html"],["SEO and Blogging — Recorded Lectures","Rs 6,000 · 9 Days · Starts 15 Jan 2027","courses/seo.html"]];
 var RESOURCES=[["Free Tools","QR, invoice, GPA & more","tools.html"],["Blog","Guides and career tips","blog/index.html"],["Reviews & Results","Student stories and results","reviews-results.html"],["Verify Certificate","Check a certificate ID","verify.html"]];
 
 function ddLinks(items){return items.map(function(x){return '<a href="'+L(x[2])+'">'+x[0]+(x[3]?(' <span class="pill '+(x[3]==="FREE"?"pill-free":"pill-new")+'">'+x[3]+"</span>"):"")+"<small>"+x[1]+"</small></a>";}).join("");}
@@ -366,7 +366,7 @@ if(quizEl){
   var COURSES={
     video:{name:"Video Editing",fee:"Rs 8,000",url:"courses/video-editing.html",why:"You think in visuals and stories. Every brand and YouTuber needs an editor."},
     design:{name:"Graphic Design",fee:"Rs 8,000",url:"courses/graphic-design.html",why:"You have an eye for colour and layout. Design work is everywhere, from posts to logos."},
-    seo:{name:"SEO and Blogging",fee:"Rs 15,000 live / Rs 8,000 recorded",url:"courses/seo.html",why:"You like strategy and data. SEO helps businesses get found on Google."}
+    seo:{name:"SEO and Blogging",fee:"Rs 12,000 live / Rs 6,000 recorded",url:"courses/seo.html",why:"You like strategy and data. SEO helps businesses get found on Google."}
   };
   var Q=[
     {q:"What sounds most fun to you?",opts:[["Building a website people can visit",{web:3,vibe:1}],["Cutting a video that gets views",{video:3}],["Designing a logo or Instagram post",{design:3}],["Helping a business rank on Google",{seo:3,ai:1}]]},
