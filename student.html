@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--border);padding:26px 20px 40px;text-align:cent
       <div id="payMethodsInfo" style="color:var(--muted);font-size:14px;margin-top:12px"></div>
       <div id="payUploadBox">
         <div class="formgrid">
-          <div><label for="payMethodSel">Payment Method</label><select id="payMethodSel"><option value="">Select method</option><option>SadaPay</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>Other</option></select></div>
+          <div><label for="payMethodSel">Payment Method</label><select id="payMethodSel"><option value="SadaPay" selected>SadaPay</option></select></div>
           <div><label for="payTxnIn">Transaction ID (optional)</label><input id="payTxnIn" type="text" placeholder="TID / reference no."></div>
         </div>
         <label for="payShotIn">Payment Screenshot</label>
@@ -310,11 +310,7 @@ function renderPayment(){
   document.getElementById('payFee').textContent=pay.fee?('Rs '+Number(pay.fee).toLocaleString('en-PK')):'Fee: ask on WhatsApp';
   document.getElementById('payMethodInfo').textContent=(pay.method||'—')+(pay.txnId?' · '+pay.txnId:'');
   document.getElementById('payUploadBox').style.display=pay.status==='Verified'?'none':'block';
-  var methods=(window.LWS_CMS&&window.LWS_CMS.paymentMethods||[]).filter(function(m){return m.accountNumber;});
-  var esc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
-  document.getElementById('payMethodsInfo').innerHTML=methods.length?methods.map(function(m){
-    return '<div><b style="color:#fff">'+esc(m.name)+'</b> — '+esc(m.accountName||'')+' <b style="color:var(--gold)">'+esc(m.accountNumber)+'</b>'+(m.instructions?' · '+esc(m.instructions):'')+'</div>';}).join('')
-    :'Contact on WhatsApp for payment details.';
+  document.getElementById('payMethodsInfo').innerHTML='<div><b style="color:#fff">SadaPay</b> — Yawar Abbas <b style="color:var(--gold);font-size:18px">03555052009</b> <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'03555052009\');this.textContent=\'Copied!\'" style="margin-left:6px;background:var(--gold);color:#111;border:0;border-radius:8px;padding:5px 10px;font-weight:800;cursor:pointer">Copy Number</button></div>';
 }
 function updateMe(patch){
   const all=load(STUKEY);const i=all.findIndex(s=>String(s.id)===String(me.id));

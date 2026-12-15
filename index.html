@@ -1009,15 +1009,15 @@ header{box-shadow:0 14px 36px -18px rgba(0,0,0,.8)}
         <div class="full" id="payBox" style="background:rgba(255,180,0,.07);border:1px solid rgba(255,180,0,.35);border-radius:14px;padding:16px">
           <h4 style="color:var(--gold);margin-bottom:6px">Course Fee &amp; Payment</h4>
           <p id="payFee" style="font-weight:800">Select a course to see its fee.</p>
-          <div id="payMethods" style="color:var(--muted);font-size:14px;margin-top:8px">Payment details will appear here.</div>
+          <div id="payMethods" style="color:var(--muted);font-size:15px;margin-top:10px"><div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,180,0,.45);border-radius:12px;padding:12px 14px"><b style="color:#fff">SadaPay</b> — Yawar Abbas<br><b style="color:var(--gold);font-size:20px;letter-spacing:.5px">03555052009</b> <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('03555052009');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy Number',1500)" style="margin-left:8px;background:var(--gold);color:#111;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">Copy Number</button><br><span>Send the course fee to this SadaPay account, then upload the payment screenshot below.</span></div></div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px">
-            <div><label for="payMethod">Payment Method</label><select id="payMethod"><option value="">Select method</option><option>SadaPay</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option>Other</option></select></div>
+            <div><label for="payMethod">Payment Method</label><select id="payMethod"><option value="SadaPay" selected>SadaPay</option></select></div>
             <div><label for="payTxn">Transaction ID (optional)</label><input id="payTxn" type="text" aria-label="e.g. TID / reference no."></div>
           </div>
           <label for="payShot">Payment Screenshot</label>
           <input id="payShot" type="file" accept="image/jpeg,image/png,image/webp">
           <img id="payShotPreview" alt="Payment screenshot preview" style="display:none;max-width:220px;width:100%;border-radius:10px;margin-top:10px">
-          <p style="color:var(--muted);font-size:13px;margin-top:8px">Pay the course fee, then upload the payment screenshot. Admission is approved after payment verification. If payment details are not shown, contact us on WhatsApp.</p>
+          <p style="color:var(--muted);font-size:13px;margin-top:8px">Pay the course fee, then upload the payment screenshot. Admission is approved after payment verification.</p>
         </div>
         <div class="full"><label for="regUsername">Choose Username *</label><input id="regUsername" type="text" aria-label="e.g. ahmed.khan (lowercase, 3-20 characters)" autocomplete="username" required><p id="regUsernameMsg" style="font-size:13px;margin-top:6px;color:var(--muted)">Your unique login username for the Student Panel.</p></div>
         <div><label for="regPass">Create Password *</label><input id="regPass" type="password" aria-label="Min 8 characters, letter + number" autocomplete="new-password" required></div>
@@ -1374,13 +1374,7 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     document.getElementById('payFee').textContent=!course?'Select a course to see its fee.':
       (fee?('Course Fee: Rs '+fee.toLocaleString('en-PK')+(info&&info.duration?' · '+info.duration:'')):
            'Fee: ask on WhatsApp for this course.');
-    var methods=(window.LWS_CMS&&window.LWS_CMS.paymentMethods||[]).filter(function(m){return m.accountNumber;});
-    document.getElementById('payMethods').innerHTML=methods.length?methods.map(function(m){
-      return '<div style="margin:6px 0"><b style="color:#fff">'+esc(m.name)+'</b> — '+esc(m.accountName||'')+
-        ' <b style="color:var(--gold)">'+esc(m.accountNumber)+'</b>'+
-        (m.instructions?'<br><span>'+esc(m.instructions)+'</span>':'')+'</div>';}).join(''):
-      'Contact on WhatsApp for payment details.'+
-      (info&&info.instructions?'<br>'+esc(info.instructions):'');
+    document.getElementById('payMethods').innerHTML='<div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,180,0,.45);border-radius:12px;padding:12px 14px"><b style="color:#fff">SadaPay</b> — Yawar Abbas<br><b style="color:var(--gold);font-size:20px;letter-spacing:.5px">03555052009</b> <button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'03555052009\');this.textContent=\'Copied!\';setTimeout(()=>this.textContent=\'Copy Number\',1500)" style="margin-left:8px;background:var(--gold);color:#111;border:0;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer">Copy Number</button><br><span>Send the course fee to this SadaPay account, then upload the payment screenshot below.</span></div>';
   }
   document.getElementById('regCourse').addEventListener('change',refreshPayBox);
   document.getElementById('payShot').addEventListener('change',function(){
