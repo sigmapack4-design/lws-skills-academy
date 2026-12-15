@@ -364,8 +364,6 @@ if(invAdd){
 var quizEl=$("quiz");
 if(quizEl){
   var COURSES={
-    video:{name:"Video Editing",fee:"Rs 8,000",url:"courses/video-editing.html",why:"You think in visuals and stories. Every brand and YouTuber needs an editor."},
-    design:{name:"Graphic Design",fee:"Rs 8,000",url:"courses/graphic-design.html",why:"You have an eye for colour and layout. Design work is everywhere, from posts to logos."},
     seo:{name:"SEO and Blogging",fee:"Rs 12,000 live / Rs 6,000 recorded",url:"courses/seo.html",why:"You like strategy and data. SEO helps businesses get found on Google."}
   };
   var Q=[
@@ -395,7 +393,7 @@ if(quizEl){
   function renderResult(){
     bar.style.width="100%";prog.textContent="Your result";
     var ranked=Object.keys(scores).sort(function(a,b){return scores[b]-scores[a];});
-    var top=COURSES[ranked[0]],second=COURSES[ranked[1]];
+    var top=COURSES[ranked[0]]||COURSES.seo,second=COURSES[ranked[1]]||COURSES.seo;
     qEl.textContent="Your best match: "+top.name;
     optsEl.innerHTML='<div class="tool-out" style="margin-top:0">'+esc(top.why)+'<br>Course fee: <b>'+top.fee+'</b> &middot; Live online classes &middot; Certificate<br><br>Also a strong match: <b>'+second.name+"</b> ("+second.fee+')</div>'
       +'<div class="hero-ctas" style="margin-top:22px"><a class="btn btn-gold" href="'+top.url+'">View '+top.name+' Course</a><a class="btn btn-outline" href="free-demo.html">Try Free Demo</a><a class="btn btn-wa" href="https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk" target="_blank" rel="noopener">Ask on WhatsApp</a></div>'
