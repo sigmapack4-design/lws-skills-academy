@@ -68,7 +68,7 @@ if(headerMount){
   +'<a class="dlink" href="'+L("student.html")+'">Student Login</a>'
   +'<a class="big-btn soc-yt" href="'+YT+'" target="_blank" rel="noopener">'+YT_SVG+"<span>Subscribe on YouTube<small>Free lessons every week</small></span></a>"
   +'<a class="big-btn soc-wa" href="'+WA_GROUP+'" target="_blank" rel="noopener">'+WA_SVG+"<span>Join WhatsApp Group<small>Classes, guidance and updates</small></span></a>"
-  +'<a class="big-btn soc-channel" href="'+WA_CHANNEL+'" target="_blank" rel="noopener">'+MEGA_SVG+"<span>Follow WhatsApp Channel<small>Jobs, tips and batch updates first</small></span></a>"
+  +'<a class="big-btn soc-channel" href="'+WA_CHANNEL+'" target="_blank" rel="noopener">'+WA_SVG+"<span>Follow WhatsApp Channel<small>Jobs, tips and batch updates first</small></span></a>"
   +'<div class="dfoot">800+ students trained &bull; 300+ certified<br>LWS Skills Academy</div>'
   +"</aside>";
 }
@@ -98,7 +98,7 @@ if(footMount){
   footMount.innerHTML='<footer class="site"><div class="wrap"><div class="foot-grid">'
   +'<div class="foot-brand"><a href="'+L("index.html")+'"><img src="'+L("assets/lws-logo-transparent.png")+'" alt="LWS Skills Academy logo"></a>'
   +"<p>Learn a professional skill alongside your degree. Live online courses from home, anywhere in Pakistan.</p>"
-  +'<div class="social-row"><a class="soc-wa" href="'+WA_GROUP+'" target="_blank" rel="noopener" aria-label="WhatsApp group">'+WA_SVG+'</a><a class="soc-channel" href="'+WA_CHANNEL+'" target="_blank" rel="noopener" aria-label="WhatsApp channel">'+MEGA_SVG+'</a><a class="soc-yt" href="'+YT+'" target="_blank" rel="noopener" aria-label="YouTube">'+YT_SVG+"</a></div></div>"
+  +'<div class="social-row"><a class="soc-wa" href="'+WA_GROUP+'" target="_blank" rel="noopener" aria-label="WhatsApp group">'+WA_SVG+'</a><a class="soc-channel" href="'+WA_CHANNEL+'" target="_blank" rel="noopener" aria-label="WhatsApp channel" title="WhatsApp Channel">'+WA_SVG+'</a><a class="soc-yt" href="'+YT+'" target="_blank" rel="noopener" aria-label="YouTube">'+YT_SVG+"</a></div></div>"
   +"<div><h4>Digital Skills</h4>"+fl(SKILLS)+"</div>"
   +"<div><h4>Courses</h4>"+fl(COURSES)+"</div>"
   +"<div><h4>Academy</h4>"+fl(ABOUT.concat(RESOURCES).concat([["Contact","","contact.html"],["Privacy Policy","","privacy.html"],["Terms","","terms.html"]]))+"</div>"
