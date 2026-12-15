@@ -468,7 +468,7 @@ body.lws-locked{overflow:hidden}
 </style><style>/* people photos: heads in frame */
 .mile img,.exp-card .ph img,.session img{object-position:center 28%}
 .founder-id img,.avatars img,.ceo-portrait img{object-position:center 15%}
-.ac-teacher .ac-photo{object-position:center 8%}img[src*="teacher-shahmeer"]{object-position:center 6%!important}
+.ac-teacher .ac-photo{object-position:center 8%}img[src*="teacher-shahmeer"]{object-fit:contain!important;object-position:center top!important;background:#0B1430}
 .ac-ava img{object-position:center 15%}
 .ac-img{object-position:center 30%}
 .cert-visual>img{object-position:center 40%}
@@ -1191,8 +1191,8 @@ interests.forEach((it,i)=>{
 });
 // courses
 const courses=[
-["trend","SEO and Blogging — Live Classes","Beginner to Advanced with Muse · Starts 15 January 2027","assets/teacher-shahmeer.webp","100% practical: learn blogging and SEO basics, Muse account, keyword research, domain and hosting, website designing, content writing, on-page, technical and off-page SEO with backlinks — and grow your own site alongside the course. Bonus: FREE domain and hosting for every student. Mentor: Shahmeer, SEO Expert, Founder of Shahmeer Labs.",15000,"2 Months · Live Classes","Advance booking open. Pay the course fee and upload your payment screenshot to confirm your seat."],
-["trend","SEO and Blogging — Recorded Lectures","Beginner to Advanced with Muse · Starts 15 January 2027","assets/teacher-shahmeer.webp","The complete 9-module course in recorded lectures: blogging and SEO basics, Muse, keyword research, domain and hosting, website designing, content writing, on-page, technical and off-page SEO. Bonus: FREE domain and hosting for every student. Mentor: Shahmeer, SEO Expert, Founder of Shahmeer Labs.",8000,"9 Days · Recorded Lectures","Advance booking open. Pay the course fee and upload your payment screenshot to confirm your seat."]];
+["trend","SEO and Blogging — Live Classes","Beginner to Advanced with Muse · Starts 15 January 2027","assets/teacher-shahmeer.webp?v=20261215head","100% practical: learn blogging and SEO basics, Muse account, keyword research, domain and hosting, website designing, content writing, on-page, technical and off-page SEO with backlinks — and grow your own site alongside the course. Bonus: FREE domain and hosting for every student. Mentor: Shahmeer, SEO Expert, Founder of Shahmeer Labs.",15000,"2 Months · Live Classes","Advance booking open. Pay the course fee and upload your payment screenshot to confirm your seat."],
+["trend","SEO and Blogging — Recorded Lectures","Beginner to Advanced with Muse · Starts 15 January 2027","assets/teacher-shahmeer.webp?v=20261215head","The complete 9-module course in recorded lectures: blogging and SEO basics, Muse, keyword research, domain and hosting, website designing, content writing, on-page, technical and off-page SEO. Bonus: FREE domain and hosting for every student. Mentor: Shahmeer, SEO Expert, Founder of Shahmeer Labs.",8000,"9 Days · Recorded Lectures","Advance booking open. Pay the course fee and upload your payment screenshot to confirm your seat."]];
 window.escHtml=function(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")};
 window.feeText=function(fee){return fee&&Number(fee)>0?"Rs "+Number(fee).toLocaleString("en-PK"):"Fee: ask on WhatsApp";};
 window.renderCourses=function(list){document.getElementById("courseGrid").innerHTML=list.map(c=>{
@@ -1200,7 +1200,7 @@ const fee=c[5],dur=c[6],ins=c[7];
 return `<article class="course reveal"><div class="course-head"><img src="${escHtml(c[3])}" alt="${escHtml(c[1])} course"><div class="inner"><div class="icon-tile">${icon(c[0])}</div><h3>${escHtml(c[1])}</h3><div class="trainer">Mentor: <b>Shahmeer</b> · ${escHtml(c[2])}</div><div class="pills"><span>Live Classes</span><span>Practical</span><span>Certificate</span></div></div></div><div class="course-body"><div class="inset"><div class="build"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span><b>What you will build:</b> ${escHtml(c[4])}</span></div></div><p style="margin:14px 2px 8px"><span style="display:inline-block;background:linear-gradient(135deg,#FFB400,#FFC933);color:#0B1430;font-weight:900;font-size:18px;padding:7px 16px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(255,180,0,.8)">${escHtml(feeText(fee))}</span>${dur?` <span style="color:var(--slate);font-weight:700">· ${escHtml(dur)}</span>`:""}</p>${ins?`<p style="color:var(--slate);font-size:13.5px;margin:0 2px 10px">${escHtml(ins)}</p>`:""}<a class="btn btn-gold" href="#register">Register for This Course →</a></div></article>`;}).join("");};
 window.DEFAULT_COURSES=courses;window.renderCourses(courses);
 // live sessions strip
-const sessions=[["SEO and Blogging Live Session","assets/teacher-shahmeer.webp"],["Keyword Research Live Session","assets/course-ai2.webp"],["On-Page SEO Live Session","assets/course-ai2.webp"],["Technical SEO Live Session","assets/course-ai2.webp"],["Off-Page SEO Live Session","assets/course-ai2.webp"],["Student Community Live Session","assets/students-group.webp"]];
+const sessions=[["SEO and Blogging Live Session","assets/teacher-shahmeer.webp?v=20261215head"],["Keyword Research Live Session","assets/course-ai2.webp"],["On-Page SEO Live Session","assets/course-ai2.webp"],["Technical SEO Live Session","assets/course-ai2.webp"],["Off-Page SEO Live Session","assets/course-ai2.webp"],["Student Community Live Session","assets/students-group.webp"]];
 const track=document.getElementById("liveTrack");
 const cards=sessions.map(s=>`<div class="session"><div class="ph"><img src="${s[1]}" alt="${s[0]}"><span class="live-pill">LIVE</span></div><div class="cap"><b>${s[0]}</b><span>WhatsApp Group</span></div></div>`).join("");
 track.innerHTML=cards+cards;
@@ -1658,7 +1658,7 @@ function fill(id,items,fn){var el=document.getElementById(id);if(!el)return;
 
 var FALLBACK={
  teachers:[
-  {name:'Shahmeer',subject:'SEO Expert (Founder, Shahmeer Labs)',courses:'SEO and Blogging Beginner to Advanced Level Course with Muse',photo:'assets/teacher-shahmeer.webp',bio:'SEO Expert and Founder of Shahmeer Labs. Shahmeer creates SEO content on Facebook and YouTube, builds rank-and-rent and info-based websites, gets them AdSense approved and flips them, runs SEO audits, manages client SEO, and helps sites recover after Google core updates. His expertise includes SEO audits, Google core update recovery, AdSense approval and site flipping, and AI prompts with Moz automation.',socials:{whatsapp:'https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk'}}],
+  {name:'Shahmeer',subject:'SEO Expert (Founder, Shahmeer Labs)',courses:'SEO and Blogging Beginner to Advanced Level Course with Muse',photo:'assets/teacher-shahmeer.webp?v=20261215head',bio:'SEO Expert and Founder of Shahmeer Labs. Shahmeer creates SEO content on Facebook and YouTube, builds rank-and-rent and info-based websites, gets them AdSense approved and flips them, runs SEO audits, manages client SEO, and helps sites recover after Google core updates. His expertise includes SEO audits, Google core update recovery, AdSense approval and site flipping, and AI prompts with Moz automation.',socials:{whatsapp:'https://chat.whatsapp.com/DL4lwOCT4bGCfaIrNIeCOk'}}],
  posts:[
   {type:'Announcement',title:'New Batches Open — Enroll Now',date:'Admissions Open',image:'assets/students-group.webp',body:'Advance booking is open for SEO and Blogging Beginner to Advanced Level Course with Muse, launching 15 January 2027. Live classes Rs 15,000, recorded lectures Rs 8,000, with free domain and hosting.'},
   {type:'Achievement',title:'300+ Students Certified',date:'In just 2 months',image:'assets/certificate.webp',body:'300+ LWS students have completed their courses and received verified certificates. Your name can be next.'},
@@ -1670,7 +1670,7 @@ var FALLBACK={
   {type:'Collaboration',title:'Guest Sessions With Industry Mentors',date:'LWS Skills Academy',image:'assets/course-video2.webp',body:'Guest mentors join our live classes to share real client workflows in design, video and web development.'}],
  gallery:[
   {title:'Live Online Classes',category:'Classes',image:'assets/students-group.webp'},
-  {title:'SEO and Blogging Course',category:'Classes',image:'assets/teacher-shahmeer.webp'},
+  {title:'SEO and Blogging Course',category:'Classes',image:'assets/teacher-shahmeer.webp?v=20261215head'},
   
   
   {title:'Keyword Research & SEO Tools',category:'Classes',image:'assets/course-ai2.webp'},
