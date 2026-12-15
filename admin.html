@@ -267,7 +267,7 @@ td .acts{display:flex;gap:8px;flex-wrap:wrap}
       <!-- REGISTRATIONS -->
       <section class="tabpage" id="tab-registrations">
         <div class="stats" id="regStats"></div>
-        <div class="card"><h2>Password Reset Requests</h2><p class="sub">Students who forgot their password. Share the 6-digit code with the student on WhatsApp — it expires in 30 minutes. No email is sent.</p><div id="resetReqList"><p class="empty">Loading…</p></div></div>
+        <div class="card"><h2>Password Reset Requests</h2><p class="sub">Students who forgot their password. The 6-digit code is sent to the student's signup Gmail — it expires in 30 minutes. Admin never sees the code.</p><div id="resetReqList"><p class="empty">Loading…</p></div></div>
         <div class="card">
           <h2>Registration Submissions</h2><p class="sub">Review, approve or reject new online registrations.</p>
           <div class="toolbar" style="margin-top:16px">
@@ -391,13 +391,7 @@ const FIELDS=[
   ['link','channel_link','WhatsApp Channel Link','https://whatsapp.com/channel/0029VbE0bx5BKfhvceuZrE1I'],
   ['link','youtube_link','YouTube Channel Link','https://www.youtube.com/@sigmapackofficial']]}
 ];
-const DEFAULT_COURSES=[
- {icon:'code',title:'Web Development',sub:'Build modern websites',img:'assets/course-web2.webp',desc:'Learn HTML, CSS, JavaScript and real client-project workflows — from your first page to a complete website.',fee:8000,duration:'',instructions:''},
- {icon:'clapper',title:'Video Editing',sub:'Edit videos that get watched',img:'assets/course-video2.webp',desc:'Cut, caption and polish videos for YouTube, Reels and clients with professional, practical workflows.',fee:6000,duration:'',instructions:''},
- {icon:'palette',title:'Graphic Design',sub:'Design that stands out',img:'assets/course-design2.webp',desc:'Posters, brands and social media creatives — from design basics to portfolio-ready pieces.',fee:6000,duration:'',instructions:''},
- {icon:'bot',title:'Vibe Coding',sub:'Build with AI, fast',img:'assets/course-ai2.webp',desc:'Use AI coding tools to build real websites and apps, even if you are starting from zero.',fee:8000,duration:'',instructions:''},
- {icon:'trend',title:'SEO',sub:'Rank on Google',img:'assets/course-ai2.webp',desc:'Keyword research, on-page SEO and content strategy that helps websites get found and grow.',fee:5000,duration:'',instructions:''},
- {icon:'spark',title:'AI Tools & More',sub:'Many more courses inside',img:'assets/course-ai2.webp',desc:'AI tools, freelancing skills and new courses added regularly — see the full list in the group.',fee:5000,duration:'',instructions:''}];
+const DEFAULT_COURSES=[{icon:'trend',title:'SEO and Blogging — Live Classes',sub:'Beginner to Advanced with Muse',img:'assets/teacher-shahmeer.webp',desc:'100% practical SEO and Blogging course by Shahmeer. Free domain and hosting for every student.',fee:15000,duration:'2 months',instructions:''},{icon:'trend',title:'SEO and Blogging — Recorded Lectures',sub:'Beginner to Advanced with Muse',img:'assets/teacher-shahmeer.webp',desc:'Recorded SEO and Blogging lectures by Shahmeer.',fee:8000,duration:'9 days',instructions:''}];
 const ICONS={
  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  analytics:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -655,7 +649,7 @@ function renderRegistrations(){
   if(!rows.length){list.innerHTML='<p class="empty">No registrations match your search or filter.</p>';return}
   list.innerHTML='<div class="tblwrap"><table><thead><tr><th>Name</th><th>WhatsApp</th><th>Course</th><th>City</th><th>Status</th><th>Payment</th><th>Submitted</th><th>Actions</th></tr></thead><tbody>'+
     rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b><br><small style="color:var(--muted)">'+esc(r.email||'')+'</small></td><td>'+esc(r.phone||'—')+'</td><td>'+esc(r.course||'—')+'</td><td>'+esc(r.city||'—')+'</td><td><span class="badge b-'+esc(r.status||'Pending')+'">'+esc(r.status||'Pending')+'</span></td><td>'+payBadge(r)+'<br><small style="color:var(--muted)">'+esc(payInfo(r))+'</small></td><td>'+esc((r.submittedAt||'').slice(0,10)||'—')+'</td><td><span class="acts"><button class="btn btn-outline btn-sm" onclick="viewReg(\''+r.id+'\')">View</button>'+
-    (r.status==='Pending'?'<button class="btn btn-gold btn-sm" onclick="approveReg(\''+r.id+'\')">Approve</button><button class="btn btn-red btn-sm" onclick="rejectReg(\''+r.id+'\')">Reject</button>':'')+
+    (r.status==='Pending'?'<button class="btn btn-gold btn-sm" onclick="approveReg(\''+r.id+'\')">Approve</button><button class="btn btn-red btn-sm" onclick="rejectReg(\''+r.id+'\')">Cancel</button>':'')+
     '<button class="btn btn-red btn-sm" onclick="deleteReg(\''+r.id+'\')">Delete</button></span></td></tr>').join('')+
     '</tbody></table></div><p class="empty">Showing '+rows.length+' of '+regs.length+' registrations.</p>';
 }
@@ -669,7 +663,7 @@ function viewReg(id){
     row('Submitted',(r.submittedAt||'').replace('T',' ').slice(0,16))+
     ((r.payment&&r.payment.hasScreenshot)?'<div id="payShotWrap" style="margin-top:14px"><p style="color:var(--muted);font-size:13px">Payment screenshot</p><img id="payShotImg" alt="Payment screenshot" style="max-width:100%;border-radius:12px;margin-top:8px"></div>':'<p class="empty">No payment screenshot uploaded.</p>')+
     '<div class="row"><button class="btn btn-gold btn-sm" onclick="verifyPayment(\''+r.id+'\')">Verify Payment</button>'+
-    '<button class="btn btn-red btn-sm" onclick="rejectPayment(\''+r.id+'\')">Reject Payment</button></div>';
+    '<button class="btn btn-red btn-sm" onclick="rejectPayment(\''+r.id+'\')">Reject Payment</button>'+(r.status==='Pending'?'<button class="btn btn-gold btn-sm" onclick="approveReg(\''+r.id+'\')">Approve Registration</button><button class="btn btn-red btn-sm" onclick="rejectReg(\''+r.id+'\')">Cancel Registration</button>':'')+'</div>';
   if(r.payment&&r.payment.hasScreenshot&&window.loadPayShot)loadPayShot(r.id);
   document.getElementById('regModal').classList.remove('hidden');
 }
@@ -916,6 +910,13 @@ buildNav();
     try{await api('/admin/registrations','PATCH',{id:id,action:'reject-payment'});
       toast('Payment rejected');await syncFromServer();viewReg(id);}
     catch(e){toast(e.message);}};
+  window.approveReg=async function(id){var r=registrations().find(function(x){return String(x.id)===String(id)});var st=(r&&r.payment&&r.payment.status)||'Unpaid';
+    if(st!=='Verified'&&!confirm('Payment is not verified ('+st+'). Approve enrollment anyway with override?'))return;
+    try{await api('/admin/registrations','PATCH',{id:id,action:'approve',overridePayment:st!=='Verified'});toast('Registration approved — student is now Learning');await syncFromServer();document.getElementById('regModal').classList.add('hidden');}
+    catch(e){toast(e.message);}};
+  window.rejectReg=async function(id){if(!confirm('Cancel this registration?'))return;
+    try{await api('/admin/registrations','PATCH',{id:id,action:'reject'});toast('Registration cancelled');await syncFromServer();document.getElementById('regModal').classList.add('hidden');}
+    catch(e){toast(e.message);}};
   window.loadResetRequests=async function(){
     var el=document.getElementById('resetReqList');if(!el||!token)return;
     try{var d=await api('/admin/reset-requests');var rows=d.requests||[];
@@ -926,7 +927,7 @@ buildNav();
     }catch(e){el.innerHTML='<p class="empty">Could not load reset requests.</p>';}};
   var _showTab=showTab;
   showTab=function(name){_showTab(name);
-    if(name==='registrations'||name==='students')loadResetRequests();};
+    if(name==='registrations'||name==='students'){syncFromServer();loadResetRequests();}};
   window.genRecovery=async function(){
     if(!token)return toast('Login with backend first');
     if(!confirm('Generate a new recovery code? Any old code will stop working.'))return;
@@ -969,7 +970,7 @@ function api(path,method,body){return fetch(API+path,{method:method||'GET',
   return r.json().catch(function(){return{};}).then(function(d){
    if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d;});});}
 function E(v){return esc(v);}
-var COURSES=['Web Development','Video Editing','Graphic Design','Vibe Coding','SEO','AI Tools & More'];
+var COURSES=['SEO and Blogging — Live Classes','SEO and Blogging — Recorded Lectures'];
 var data=null;
 var css=document.createElement('style');css.textContent=
 '.ac-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ac-grid2>*{min-width:0}'+
@@ -1354,7 +1355,7 @@ function appCard(a){
   '<div><label>Admin Notes</label><input type="text" data-app-notes="'+E(a.id)+'" value="'+E(a.notes||'')+'" placeholder="Notes (only you see these)"></div></div>'+
   '<div class="row"><button class="btn btn-gold btn-sm" data-app-save="'+E(a.id)+'">Save Notes</button>'+
   '<a class="btn btn-outline btn-sm" href="'+E(waLink(a))+'" target="_blank" rel="noopener">WhatsApp</a>'+
-  '<button class="btn btn-red btn-sm" data-app-del="'+E(a.id)+'">Delete</button></div></div>';}
+  '<button class="btn btn-gold btn-sm" data-app-approve="'+E(a.id)+'">Approve</button><button class="btn btn-red btn-sm" data-app-cancel="'+E(a.id)+'">Cancel</button><button class="btn btn-red btn-sm" data-app-del="'+E(a.id)+'">Delete</button></div></div>';}
 function renderApplications(){
  var el=document.getElementById('ac-applications');if(!el)return;
  if(apps===null){el.innerHTML='<p class="empty">Loading…</p>';
@@ -1410,6 +1411,14 @@ function renderApplications(){
    try{var d=await api('/admin/applications','PATCH',{id:id,notes:inp?inp.value:''});
     var a=apps.find(function(x){return x.id===id;});if(a)a.notes=d.application.notes;
     toast('Notes saved');}
+   catch(e){toast(e.message);}});});
+ el.querySelectorAll('[data-app-approve],[data-app-cancel]').forEach(function(b){
+  b.addEventListener('click',async function(){
+   var id=b.getAttribute('data-app-approve')||b.getAttribute('data-app-cancel');
+   var st=b.hasAttribute('data-app-approve')?'Approved':'Rejected';
+   try{var d=await api('/admin/applications','PATCH',{id:id,status:st});
+    var a=apps.find(function(x){return x.id===id;});if(a)a.status=d.application.status;
+    toast(st==='Approved'?'Application approved':'Application cancelled');renderApplications();}
    catch(e){toast(e.message);}});});
  el.querySelectorAll('[data-app-del]').forEach(function(b){
   b.addEventListener('click',async function(){
