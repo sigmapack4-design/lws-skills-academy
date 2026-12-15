@@ -616,6 +616,14 @@ function render(){
       (x.image?'<img class="ac-thumb" loading="lazy" src="'+E(x.image)+'" alt="">':'')+
       '<p>'+E(x.date||'')+'</p><p>'+E(x.body||'')+'</p></div>';}).join('')
     :'<p class="sub">No notices yet.</p>')+'</div>';
+ var myTeachers=data.teachers||(data.teacher?[data.teacher]:[]);
+ h+='<div class="card" id="acTeacher"><h2>My Teacher</h2>'+
+   (myTeachers.length?myTeachers.map(function(t){
+     return '<div class="ac-item" style="display:flex;gap:14px;align-items:center">'+
+      (t.photo?'<img src="'+E(t.photo)+'" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center top">':'')+
+      '<span><b style="font-size:18px">'+E(t.name)+'</b><br><small style="color:var(--muted)">'+E(t.subject||'')+
+      (t.courses?'<br>'+E(t.courses):'')+'</small></span></div>';}).join('')
+    :'<p class="sub">Your teacher will appear here once the academy assigns your course teacher.</p>')+'</div>';
  h+='<div class="card" id="acBatch"><h2>My Batch, Timetable & Live Class</h2>'+
    (data.batches.length?data.batches.map(function(b){
      return '<div class="ac-item"><h3>'+E(b.name)+'</h3><p>'+E(b.course||'')+' · '+E(b.days||'')+' '+E(b.timing||'')+

@@ -151,7 +151,8 @@ footer{text-align:center;color:var(--muted);padding:26px 20px 40px;font-size:14p
 var API='https://lws-api-chi.vercel.app/api';
 var token=localStorage.getItem('lws_teacher_token')||'';
 var me=null,data=null;
-var COURSES=['Web Development','Video Editing','Graphic Design','Vibe Coding','SEO','AI Tools & More'];
+var COURSES=['SEO and Blogging — Live Classes','SEO and Blogging — Recorded Lectures'];
+function courseMatch(a,b){function w(v){return String(v||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(x){return x&&['and','the','with','course','classes','class','level','to'].indexOf(x)<0;});}var wa=w(a),wb=w(b);if(!wa.length||!wb.length)return false;if((wa.indexOf('live')>=0&&wb.indexOf('recorded')>=0)||(wa.indexOf('recorded')>=0&&wb.indexOf('live')>=0))return false;var inter=wa.filter(function(x){return wb.indexOf(x)>=0;});if(inter.length>=2)return true;var small=wa.length<=wb.length?wa:wb,big=wa.length<=wb.length?wb:wa;return small.length===1&&big.indexOf(small[0])>=0;}
 function E(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
  setTimeout(function(){t.classList.remove('show');},2800);}
@@ -238,8 +239,11 @@ async function load(){
  catch(e){toast(e.message);}}
 function batchOptions(sel){return '<option value="">All my batches</option>'+
  (data.batches||[]).map(function(b){return '<option value="'+E(b.id)+'" '+(sel===b.id?'selected':'')+'>'+E(b.name)+'</option>';}).join('');}
-function courseOptions(sel){return '<option value="">Select course</option>'+
- COURSES.map(function(c){return '<option '+(sel===c?'selected':'')+'>'+c+'</option>';}).join('');}
+function courseOptions(sel){var mine=String((me&&me.courses)||'').split(/[,;]/).map(function(x){return x.trim();}).filter(Boolean);
+ var list=mine.length?COURSES.filter(function(c){return mine.some(function(m){return courseMatch(m,c);});}):COURSES;
+ if(!list.length)list=mine;
+ return '<option value="">Select course</option>'+
+ list.map(function(c){return '<option '+(sel===c?'selected':'')+'>'+E(c)+'</option>';}).join('');}
 
 function render(){
  document.getElementById('wName').textContent=me.name||'Teacher';
@@ -320,6 +324,7 @@ function render(){
   :'<p class="sub" style="margin-top:14px">No materials yet.</p>')+'</div>';
  var today=new Date().toISOString().slice(0,10);
  h+='<div class="card" id="tAttendance"><h2>Mark Attendance</h2>'+
+  (data.batches.length?'':'<p class="sub">No batch assigned to you yet — attendance is marked per batch. Ask the admin: Admin Panel → Batches → create batch, select you as teacher, then assign students to that batch. Your course students are already listed in My Students above.</p>')+
   '<div class="grid2"><div><label>Batch</label><select id="attBatch">'+
    data.batches.map(function(b){return '<option value="'+E(b.id)+'">'+E(b.name)+'</option>';}).join('')+
   '</select></div><div><label>Date</label><input type="date" id="attDate" value="'+today+'"></div></div>'+
@@ -393,7 +398,7 @@ function bind(){
  function attList(){
   var bid=document.getElementById('attBatch').value;
   var batch=data.batches.find(function(x){return x.id===bid;});
-  var studs=data.students.filter(function(s){return s.batchId===bid||(batch&&!s.batchId&&s.course===batch.course);});
+  var studs=data.students.filter(function(s){return s.batchId===bid||(batch&&!s.batchId&&courseMatch(s.course,batch.course));});
   var date=document.getElementById('attDate').value;
   var rec=data.attendance.find(function(r){return r.batchId===bid&&r.date===date;});
   document.getElementById('attList').innerHTML=studs.length?studs.map(function(s){
